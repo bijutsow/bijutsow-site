@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bijutsow | Morpho, much more than a stool</title>
+<meta name="description" content="Morpho is a modular storage stool made of 3D-printed PETG and cork. No screws, no tools: the next one just slides into the first. Made in Portugal, when you ask for it.">
+<link rel="canonical" href="https://www.bijutsow.com/">
+<meta name="theme-color" content="#1b1a16">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bijutsow"><meta property="og:url" content="https://www.bijutsow.com/">
+<meta property="og:title" content="Bijutsow | Morpho, much more than a stool"><meta property="og:description" content="Morpho is a modular storage stool made of 3D-printed PETG and cork. No screws, no tools: the next one just slides into the first. Made in Portugal, when you ask for it.">
+<meta property="og:image" content="https://www.bijutsow.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/exo-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Exo;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/exo-latin-400.woff2) format('woff2')}
+@font-face{font-family:Exo;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/exo-latin-500.woff2) format('woff2')}
+@font-face{font-family:Exo;font-weight:700;font-style:italic;font-display:swap;src:url(fonts/exo-latin-700i.woff2) format('woff2')}
+@font-face{font-family:Caveat;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/caveat-latin-600.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#1b1a16;--ink:#fffaf1;
+/* The squared paper: 60px cells of five 12px steps, with a line on the middle of the page (--cx, set by the script to a whole pixel).
+   Everything on the sheet sits on it. --wide is the widest even run of cells that fits. */
+--c:60px;--s:12px;--cx:50vw;--wide:round(down,100vw - 36px,120px)}
+::selection{background:var(--ink);color:#000}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Exo,system-ui,sans-serif;overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* The bar never changes size or place. As the end of the film passes, --p goes from 0 to 1 and the glass appears around it. */
+.bar{--p:0;position:fixed;z-index:5;top:24px;left:calc(var(--cx) - var(--wide)/2);width:var(--wide);height:72px;padding:0 12px 0 36px;display:flex;align-items:center;gap:0}
+.bar::before{content:"";position:absolute;inset:-24px -50vw -60px;background:linear-gradient(rgb(12 11 9/.62),rgb(12 11 9/0));pointer-events:none;opacity:calc(1 - var(--p)*1.4)}
+.bar a{position:relative;color:inherit;text-decoration:none;height:48px;display:flex;align-items:center;border-radius:24px;white-space:nowrap}
+:is(.why,.many,.who) ::selection{background:#000;color:#fffaf1}.want::selection{background:#000;color:#fffaf1}.two text::selection{background:#fffaf1;fill:#000}[tabindex="-1"]:focus{outline:0}.logo{margin-right:auto}.logo img{width:144px;height:auto;display:block}
+.link{padding:0 24px}
+.link span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .3s cubic-bezier(.2,.7,.2,1)}
+.bar:not(.glass) .link:hover span{background-size:100% 1px}
+/* the one colour of the site, taken from the cork, for the one thing we would like you to do */
+.bar .want{margin-left:12px;padding:0 24px;background:#cea578;color:#140b03;font-weight:500;transition:background-color .2s}.want:active{scale:.97}.bar .want:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(hover:hover){.bar .want:hover{background:#dcbb93}}
+.pane,.lens{position:absolute;pointer-events:none}
+.pane{inset:0;border-radius:36px;opacity:var(--p)}
+.pane{background:rgb(255 250 241/.05);backdrop-filter:var(--bend,blur(10px) saturate(1.2));-webkit-backdrop-filter:blur(10px) saturate(1.2);
+box-shadow:inset 0 0 0 1px rgb(255 250 241/.13),inset 1px 1.5px 1px rgb(255 250 241/.42),inset -1px -1.5px 1px rgb(255 250 241/.2),inset 0 0 20px rgb(255 250 241/.06),0 14px 40px rgb(0 0 0/.4)}
+.lens{left:0;top:calc(50% - 24px);height:48px;border-radius:24px;opacity:0;background:rgb(255 250 241/.12);transition:transform .42s cubic-bezier(.25,1.25,.4,1),width .42s cubic-bezier(.25,1.25,.4,1),opacity .18s;
+box-shadow:inset 0 0 0 1px rgb(255 250 241/.12),inset 1px 1.5px 1px rgb(255 250 241/.5),inset -1px -1px 1px rgb(255 250 241/.22),0 3px 10px rgb(0 0 0/.22)}
+.lens.on{opacity:1}
+/* over the light paper the bar turns to black ink */
+.bar{transition:color .3s}.pane{transition:background-color .3s,box-shadow .3s}.logo img{transition:filter .3s}
+.day{color:#000}.day .logo img{filter:brightness(0)}
+.day .pane{background-color:rgb(255 250 241/.5);box-shadow:inset 0 0 0 1px rgb(0 0 0/.22),inset 1px 1.5px 1px rgb(255 255 255/.95),inset -1px -1.5px 1px rgb(0 0 0/.16),inset 0 0 20px rgb(255 255 255/.5),0 12px 32px rgb(0 0 0/.14)}
+.day .lens{background:rgb(0 0 0/.07);box-shadow:inset 0 0 0 1px rgb(0 0 0/.14),inset 1px 1.5px 1px rgb(255 255 255/.9),0 3px 10px rgb(0 0 0/.08)}
+@media(max-width:560px){:root{--wide:round(down,100vw - 12px,120px)}}@media(max-width:371px){:root{--wide:round(down,100vw - 8px,24px)}.logo img{width:80px!important}.link{padding:0 8px!important}}
+@media(max-width:560px){.bar{top:12px;height:60px;padding:0 6px 0 18px}.pane{border-radius:30px}.logo img{width:92px}.link{padding:0 11px;font-size:14px}.bar .want{margin-left:4px;padding:0 16px;font-size:14px}}
+</style>
+<svg class="sr" aria-hidden="true"><defs id="bends"></defs></svg>
+<nav class="bar" aria-label="Main"><div class="pane"></div><div class="lens"></div>
+<a class="logo" href="#top" aria-label="Bijutsow, home"><img src="logo.png" width="1207" height="236" alt=""></a>
+<a class="link" href="#who"><span>Who are we?</span></a>
+<a class="want" href="#talk" data-topic="waitlist">I want it!</a>
+</nav>
+
+<style>
+.hero{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:480px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+<header class="hero" id="top">
+<h1 class="sr">Morpho, modular furniture by Bijutsow</h1>
+<video autoplay muted loop playsinline aria-label="Morpho drawn in line, becoming cork, then joining and stacking"></video>
+<script>{const v=document.querySelector('.hero video'),m=matchMedia('(max-aspect-ratio:4/5)'),pick=()=>{const t=m.matches?'-tall':'';v.poster='poster'+t+'.jpg';v.src='hero'+t+'.mp4'};pick();
+m.onchange=()=>{const t=v.currentTime,p=v.paused;pick();v.currentTime=t;if(!p)v.play().catch(()=>{})}}</script>
+</header>
+
+<style>
+/* The drawing sheet rises out of the floor of the film. The part over the film is a strip of its own: a mask as tall as the whole sheet is too much for some phones. */
+.sheet{position:relative;isolation:isolate;background:linear-gradient(#000,#000)}
+.sheet::before,.sheet::after{content:"";position:absolute;z-index:-1;left:0;right:0;pointer-events:none;background-color:#000;
+background-image:linear-gradient(rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(rgb(255 250 241/.036) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.036) 1px,transparent 1px);
+background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(--cx) 0;}
+.sheet::before{top:0;bottom:0}
+.sheet::after{bottom:100%;height:300px;height:round(46vh,var(--c));opacity:var(--rise,0);
+-webkit-mask:linear-gradient(transparent,rgb(0 0 0/.35) 35%,#000);mask:linear-gradient(transparent,rgb(0 0 0/.35) 35%,#000)}
+/* Phones and upright screens: the same strip, taller, so that it reaches the piece as it does on a wide screen. It is painted once on a canvas (see paper()), with no mask to go wrong. */
+.rise{display:none;position:absolute;z-index:-1;left:0;bottom:100%;pointer-events:none;opacity:0}
+@media(max-aspect-ratio:4/5),(pointer:coarse){.rise{display:block}.sheet::after{display:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:14%;pointer-events:none;background:linear-gradient(rgb(0 0 0/0),rgb(0 0 0/.5) 55%,#000)}}
+.take{position:relative;height:round(down,100vh,var(--c));height:round(down,100svh,var(--c));min-height:600px;margin-top:-60px;overflow-x:clip}
+.take canvas{position:absolute;inset:0;width:100%;height:100%}
+.size{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.size path{fill:none;stroke:var(--ink);stroke-width:1}.size text{fill:var(--ink);font-size:18px;text-anchor:middle}@media(max-width:560px){.size text{font-size:16px}}
+/* Controls share one horizontal line of the paper, --y above the end of the section. */
+.desk{--y:120px;position:absolute;inset:0;pointer-events:none}.desk>*{position:absolute;pointer-events:auto}
+/* Version: four cells by one, one cell below the ruler, at every width. A plain drawn box, not glass, so it never reads as a second navigation bar. */
+.pick{border:0;margin:0;padding:0;display:flex;height:61px;width:241px;left:calc(var(--cx) - 120px);bottom:-1px;background:#000;border-radius:24px;overflow:hidden}
+.pick::after{content:"";position:absolute;inset:0;border:1px solid var(--ink);border-radius:inherit;pointer-events:none}
+.pick::before{content:"";position:absolute;inset:0 auto 0 0;width:121px;background:var(--ink);transition:transform .32s cubic-bezier(.3,.9,.3,1)}
+.pick:has(#vault:checked)::before{transform:translateX(120px)}
+.pick label{position:relative;width:50%;display:grid;place-items:center;cursor:pointer;font-size:18px;transition:color .2s}
+.pick label:has(:checked){color:#000}.pick label:not(:has(:checked)):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.pick:has(:focus-visible){outline:2px solid var(--ink);outline-offset:4px}
+/* The ruler. On the phone it runs the full width of the page. */
+.desk{--l:360px}.rule{height:1px;width:calc(var(--l)*2 + 1px);left:calc(var(--cx) - var(--l));bottom:calc(var(--y) - 1px);background:var(--ink)}
+/* a slow, faint glow says the ruler can be used; it rests between breaths and ends for good at the first touch */
+.rule{animation:breathe 5s ease-in-out infinite}.used .rule{animation:none}
+@keyframes breathe{0%,55%,100%{box-shadow:0 0 0 0 rgb(255 250 241/0)}28%{box-shadow:0 0 5px .5px rgb(255 250 241/.45),0 0 18px 2px rgb(255 250 241/.26)}}
+.pull{--h:var(--l);-webkit-appearance:none;appearance:none;left:calc(var(--cx) - var(--h) - 24px);width:calc(var(--h)*2 + 48px);height:48px;bottom:calc(var(--y) - 24px);margin:0;background:none;cursor:grab;touch-action:pan-y;outline-offset:0}
+.pull:active{cursor:grabbing}
+/* Until the first touch: arrows run along the ruler and the thumb leans the same way. */
+/* it lies over the marks of the ruler, and starts where the leaning thumb ends */
+.hint{z-index:1;left:calc(var(--cx) - var(--l) + 34px);bottom:calc(var(--y) - 12px);background:#000;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.hint path{opacity:.25;animation:run 1.8s infinite}.hint path:nth-child(2){animation-delay:.16s}.hint path:nth-child(3){animation-delay:.32s}
+.hint{pointer-events:none!important;transition:opacity .3s}.used .hint{opacity:0}.used .hint path{animation:none}
+@keyframes run{0%,60%,100%{opacity:.25}22%{opacity:1}}
+@keyframes lean{0%,45%,100%{translate:0}18%{translate:9px}}
+.take:not(.used) .pull::-webkit-slider-thumb{animation:lean 1.8s cubic-bezier(.4,0,.2,1) infinite}
+.take:not(.used) .pull::-moz-range-thumb{animation:lean 1.8s cubic-bezier(.4,0,.2,1) infinite}
+.pull::-webkit-slider-runnable-track{height:48px;background:var(--ticks)}
+.pull::-moz-range-track{height:48px;background:var(--ticks)}
+.pull::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;border:0;background:var(--morpho) center/var(--t,42px) auto no-repeat;transition:scale .25s cubic-bezier(.25,1.25,.4,1)}
+.pull::-moz-range-thumb{width:48px;height:48px;border:0;border-radius:0;background:var(--morpho) center/var(--t,42px) auto no-repeat}
+.pull:hover::-webkit-slider-thumb{scale:1.12}
+/* a slow, faint glow says the ruler can be used; it rests between breaths and ends for good at the first touch */
+@media(max-width:890px) and (min-width:561px){.desk{--l:240px}}
+@media(prefers-reduced-motion:reduce){.hint path,.take:not(.used) .pull::-webkit-slider-thumb,.take:not(.used) .pull::-moz-range-thumb{animation:none;opacity:1}}
+@media(max-width:890px) and (min-width:561px){.take{max-height:840px}}
+@media(max-width:560px){.take{height:720px;margin-top:-180px}.hint{left:calc(var(--cx) - var(--l) + 27px);width:46px}.desk{--l:180px}.pull{--t:30px}}
+@media(max-width:371px){.hint{left:calc(var(--cx) - var(--l) + 26px);width:40px}.desk{--l:144px}}
+</style>
+<main class="sheet">
+<canvas class="rise" aria-hidden="true"></canvas>
+<style>
+.say{position:relative;height:240px}
+/* the letters stand on a line of the paper: --up is the distance from it to the bottom of the section */
+.say h2{--up:60px;--d:-24px;position:absolute;margin:0;left:calc(var(--cx) - var(--wide)/2);bottom:calc(var(--up) - 60px);width:var(--wide);text-align:center;font-weight:500;font-size:72px;line-height:120px;letter-spacing:-.02em;translate:0 var(--d)}
+.say span{font-family:Caveat,cursive;font-weight:600;font-size:1.5em;line-height:0;letter-spacing:0;margin-right:.05em}
+.say i{font-style:normal}
+/* the line never wraps: it steps down in size instead, so it can never climb onto the film */
+.say h2{white-space:nowrap}
+@media(max-width:1235px){.say h2{font-size:64px;--d:-21px}}
+@media(max-width:1115px){.say h2{font-size:46px;--d:-15px}}
+@media(max-width:760px){.say h2{font-size:32px;line-height:60px;bottom:30px;--d:-11px}.say span{font-size:2.6em}.say h2 i{display:block}}
+@media(max-width:371px){.say h2{font-size:28px;--d:-9px}}
+</style>
+<section class="say">
+<h2><span>Morpho</span>, <i>much more than a stool</i></h2>
+</section>
+
+<section class="take" aria-label="Take Morpho apart">
+<canvas role="img" aria-label="Line drawing of Morpho, 47.5 cm wide, 38 cm deep and 44 cm high, taken apart by the slider"></canvas>
+<svg class="size" aria-hidden="true"><path/><text>47.5 cm</text><text>38 cm</text><text>44 cm</text></svg>
+<div class="desk">
+<div class="rule"></div>
+<svg class="hint" aria-hidden="true" viewBox="0 0 60 24" width="60" height="24"><path d="M8 5l7 7-7 7"/><path d="M25 5l7 7-7 7"/><path d="M42 5l7 7-7 7"/></svg>
+<input class="pull" id="pull" type="range" min="0" max="1000" value="0" aria-label="Take apart and put back together">
+<fieldset class="pick"><legend class="sr">Version</legend>
+<label for="vista"><input class="sr" type="radio" name="v" id="vista" checked>Vista</label>
+<label for="vault"><input class="sr" type="radio" name="v" id="vault">Vault</label></fieldset>
+</div>
+</section>
+
+<style>
+/* Key to the drawing: two cells square, each with its name beside it. */
+.key{position:relative;height:300px;font-size:18px;line-height:24px}
+.key ul{list-style:none;margin:0;padding:0}
+.key li{position:absolute;top:60px;width:min(360px,var(--wide));left:calc(var(--cx) - var(--wide)/2);display:grid;grid-template-columns:121px 1fr;gap:23px}
+.key li:nth-child(2){left:calc(var(--cx) - 180px)}.key li:nth-child(3){left:calc(var(--cx) + var(--wide)/2 - 360px)}
+.key svg{display:block;width:121px;height:121px;border:1px solid var(--ink);background:#000;overflow:hidden}
+.key p{margin:0}.key li p{padding-top:6px;color:rgb(255 250 241/.72)}
+.key b{display:block;margin-bottom:12px;font-weight:500;color:var(--ink)}
+@media(max-width:1139px){.key{height:660px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
+</style>
+<section class="key" aria-label="Materials">
+<ul><li><svg viewBox="0 0 240 240" aria-hidden="true"><defs><path id="flank" d="M-4.1 -6.5L0.0 6.7L1.0 15.9L1.5 31.3L4.7 46.8L8.7 57.0L18.0 73.5L22.0 85.2L23.1 93.5L22.4 105.9L14.3 133.4L12.4 149.7L13.7 166.1L16.3 176.7L20.2 186.9L25.3 196.5L31.6 205.4L43.1 217.2L51.8 223.7L61.4 229.1L71.4 233.3L86.4 238.1L95.7 242.5L101.5 247.1L104.1 251.3"/></defs><g fill="none" stroke="currentColor" stroke-width="1" opacity=".6"><use href="#flank" x="-36"/><use href="#flank" x="-24"/><use href="#flank" x="-12"/><use href="#flank" x="0"/><use href="#flank" x="12"/><use href="#flank" x="24"/><use href="#flank" x="36"/><use href="#flank" x="48"/><use href="#flank" x="60"/><use href="#flank" x="72"/><use href="#flank" x="84"/><use href="#flank" x="96"/><use href="#flank" x="108"/><use href="#flank" x="120"/><use href="#flank" x="132"/><use href="#flank" x="144"/><use href="#flank" x="156"/><use href="#flank" x="168"/><use href="#flank" x="180"/><use href="#flank" x="192"/><use href="#flank" x="204"/><use href="#flank" x="216"/><use href="#flank" x="228"/><use href="#flank" x="240"/><use href="#flank" x="252"/></g></svg><p><b>PETG structure</b>3D printed from pellets. One day our own, made from city and sea waste.</p></li>
+<li><svg viewBox="0 0 240 240" aria-hidden="true"><g fill="currentColor" opacity=".85"><ellipse cx="3.5" cy="7.1" rx="1.0" ry="0.5" transform="rotate(96 3.5 7.1)"/><ellipse cx="2.8" cy="18.1" rx="0.9" ry="0.4" transform="rotate(78 2.8 18.1)"/><ellipse cx="8.4" cy="51.3" rx="1.3" ry="0.6" transform="rotate(113 8.4 51.3)"/><ellipse cx="6.6" cy="65.3" rx="2.9" ry="1.4" transform="rotate(8 6.6 65.3)"/><ellipse cx="4.5" cy="75.4" rx="1.0" ry="0.5" transform="rotate(56 4.5 75.4)"/><ellipse cx="3.7" cy="90.6" rx="2.1" ry="1.1" transform="rotate(67 3.7 90.6)"/><ellipse cx="2.9" cy="98.8" rx="1.2" ry="0.6" transform="rotate(122 2.9 98.8)"/><ellipse cx="4.7" cy="114.6" rx="1.8" ry="0.9" transform="rotate(54 4.7 114.6)"/><ellipse cx="7.4" cy="124.2" rx="2.0" ry="1.0" transform="rotate(95 7.4 124.2)"/><ellipse cx="7.7" cy="136.5" rx="2.9" ry="1.4" transform="rotate(21 7.7 136.5)"/><ellipse cx="7.9" cy="147.5" rx="1.8" ry="0.9" transform="rotate(7 7.9 147.5)"/><ellipse cx="7.9" cy="162.5" rx="2.6" ry="1.3" transform="rotate(56 7.9 162.5)"/><ellipse cx="6.7" cy="174.6" rx="1.8" ry="0.9" transform="rotate(151 6.7 174.6)"/><ellipse cx="5.8" cy="187.2" rx="0.9" ry="0.5" transform="rotate(126 5.8 187.2)"/><ellipse cx="9.6" cy="200.3" rx="1.4" ry="0.7" transform="rotate(69 9.6 200.3)"/><ellipse cx="2.6" cy="209.7" rx="1.2" ry="0.6" transform="rotate(21 2.6 209.7)"/><ellipse cx="3.3" cy="232.2" rx="1.6" ry="0.8" transform="rotate(157 3.3 232.2)"/><ellipse cx="18.4" cy="20.8" rx="2.5" ry="1.3" transform="rotate(156 18.4 20.8)"/><ellipse cx="17.4" cy="29.0" rx="2.7" ry="1.3" transform="rotate(172 17.4 29.0)"/><ellipse cx="18.6" cy="88.3" rx="0.8" ry="0.4" transform="rotate(75 18.6 88.3)"/><ellipse cx="18.5" cy="105.3" rx="2.3" ry="1.1" transform="rotate(93 18.5 105.3)"/><ellipse cx="19.3" cy="110.8" rx="2.7" ry="1.3" transform="rotate(140 19.3 110.8)"/><ellipse cx="20.1" cy="125.2" rx="1.6" ry="0.8" transform="rotate(19 20.1 125.2)"/><ellipse cx="14.8" cy="134.9" rx="1.2" ry="0.6" transform="rotate(29 14.8 134.9)"/><ellipse cx="14.8" cy="146.4" rx="1.1" ry="0.6" transform="rotate(18 14.8 146.4)"/><ellipse cx="14.6" cy="164.7" rx="2.1" ry="1.0" transform="rotate(27 14.6 164.7)"/><ellipse cx="16.9" cy="173.0" rx="1.1" ry="0.5" transform="rotate(153 16.9 173.0)"/><ellipse cx="17.8" cy="185.9" rx="1.0" ry="0.5" transform="rotate(18 17.8 185.9)"/><ellipse cx="16.3" cy="200.4" rx="1.1" ry="0.6" transform="rotate(4 16.3 200.4)"/><ellipse cx="18.2" cy="207.5" rx="1.9" ry="1.0" transform="rotate(5 18.2 207.5)"/><ellipse cx="21.4" cy="224.6" rx="2.3" ry="1.1" transform="rotate(47 21.4 224.6)"/><ellipse cx="15.6" cy="236.0" rx="1.9" ry="1.0" transform="rotate(140 15.6 236.0)"/><ellipse cx="28.0" cy="8.2" rx="2.9" ry="1.4" transform="rotate(153 28.0 8.2)"/><ellipse cx="32.3" cy="19.7" rx="1.3" ry="0.6" transform="rotate(93 32.3 19.7)"/><ellipse cx="26.6" cy="26.6" rx="1.4" ry="0.7" transform="rotate(47 26.6 26.6)"/><ellipse cx="33.3" cy="41.6" rx="2.8" ry="1.4" transform="rotate(178 33.3 41.6)"/><ellipse cx="29.0" cy="52.0" rx="1.3" ry="0.6" transform="rotate(35 29.0 52.0)"/><ellipse cx="32.9" cy="80.5" rx="1.8" ry="0.9" transform="rotate(118 32.9 80.5)"/><ellipse cx="27.0" cy="91.2" rx="2.7" ry="1.4" transform="rotate(141 27.0 91.2)"/><ellipse cx="29.8" cy="99.7" rx="2.5" ry="1.2" transform="rotate(60 29.8 99.7)"/><ellipse cx="33.4" cy="113.3" rx="1.6" ry="0.8" transform="rotate(170 33.4 113.3)"/><ellipse cx="27.6" cy="123.3" rx="1.1" ry="0.6" transform="rotate(163 27.6 123.3)"/><ellipse cx="27.5" cy="140.4" rx="2.9" ry="1.4" transform="rotate(118 27.5 140.4)"/><ellipse cx="30.4" cy="147.3" rx="0.8" ry="0.4" transform="rotate(175 30.4 147.3)"/><ellipse cx="30.2" cy="165.1" rx="1.7" ry="0.9" transform="rotate(157 30.2 165.1)"/><ellipse cx="27.9" cy="172.2" rx="1.4" ry="0.7" transform="rotate(43 27.9 172.2)"/><ellipse cx="28.3" cy="185.4" rx="1.1" ry="0.5" transform="rotate(164 28.3 185.4)"/><ellipse cx="29.7" cy="198.6" rx="2.7" ry="1.3" transform="rotate(76 29.7 198.6)"/><ellipse cx="30.0" cy="210.2" rx="1.9" ry="0.9" transform="rotate(3 30.0 210.2)"/><ellipse cx="27.7" cy="218.4" rx="2.5" ry="1.2" transform="rotate(31 27.7 218.4)"/><ellipse cx="31.6" cy="234.4" rx="1.5" ry="0.7" transform="rotate(93 31.6 234.4)"/><ellipse cx="44.0" cy="3.2" rx="2.0" ry="1.0" transform="rotate(45 44.0 3.2)"/><ellipse cx="44.0" cy="18.1" rx="2.0" ry="1.0" transform="rotate(137 44.0 18.1)"/><ellipse cx="41.6" cy="30.8" rx="1.9" ry="0.9" transform="rotate(92 41.6 30.8)"/><ellipse cx="41.7" cy="42.2" rx="1.8" ry="0.9" transform="rotate(169 41.7 42.2)"/><ellipse cx="44.7" cy="57.2" rx="1.3" ry="0.7" transform="rotate(101 44.7 57.2)"/><ellipse cx="44.4" cy="63.4" rx="1.1" ry="0.5" transform="rotate(80 44.4 63.4)"/><ellipse cx="44.0" cy="116.9" rx="1.1" ry="0.6" transform="rotate(129 44.0 116.9)"/><ellipse cx="39.4" cy="128.8" rx="2.8" ry="1.4" transform="rotate(40 39.4 128.8)"/><ellipse cx="41.3" cy="137.9" rx="2.9" ry="1.4" transform="rotate(150 41.3 137.9)"/><ellipse cx="42.1" cy="160.8" rx="1.2" ry="0.6" transform="rotate(57 42.1 160.8)"/><ellipse cx="38.5" cy="174.4" rx="1.7" ry="0.9" transform="rotate(3 38.5 174.4)"/><ellipse cx="42.9" cy="186.1" rx="0.9" ry="0.5" transform="rotate(177 42.9 186.1)"/><ellipse cx="45.4" cy="195.2" rx="1.4" ry="0.7" transform="rotate(7 45.4 195.2)"/><ellipse cx="40.3" cy="207.3" rx="1.7" ry="0.8" transform="rotate(164 40.3 207.3)"/><ellipse cx="40.3" cy="219.5" rx="2.7" ry="1.4" transform="rotate(103 40.3 219.5)"/><ellipse cx="39.0" cy="230.8" rx="2.2" ry="1.1" transform="rotate(77 39.0 230.8)"/><ellipse cx="55.0" cy="20.2" rx="1.0" ry="0.5" transform="rotate(154 55.0 20.2)"/><ellipse cx="53.7" cy="40.8" rx="2.0" ry="1.0" transform="rotate(167 53.7 40.8)"/><ellipse cx="51.3" cy="54.2" rx="1.3" ry="0.7" transform="rotate(20 51.3 54.2)"/><ellipse cx="52.6" cy="103.9" rx="1.4" ry="0.7" transform="rotate(90 52.6 103.9)"/><ellipse cx="50.5" cy="124.2" rx="0.8" ry="0.4" transform="rotate(132 50.5 124.2)"/><ellipse cx="51.8" cy="137.8" rx="2.8" ry="1.4" transform="rotate(19 51.8 137.8)"/><ellipse cx="53.5" cy="150.0" rx="2.6" ry="1.3" transform="rotate(71 53.5 150.0)"/><ellipse cx="55.4" cy="165.5" rx="1.5" ry="0.8" transform="rotate(150 55.4 165.5)"/><ellipse cx="55.0" cy="173.3" rx="1.5" ry="0.8" transform="rotate(10 55.0 173.3)"/><ellipse cx="52.2" cy="207.6" rx="1.0" ry="0.5" transform="rotate(151 52.2 207.6)"/><ellipse cx="55.2" cy="220.4" rx="1.3" ry="0.7" transform="rotate(53 55.2 220.4)"/><ellipse cx="51.5" cy="233.6" rx="1.4" ry="0.7" transform="rotate(173 51.5 233.6)"/><ellipse cx="66.3" cy="4.2" rx="2.8" ry="1.4" transform="rotate(56 66.3 4.2)"/><ellipse cx="62.4" cy="17.1" rx="1.8" ry="0.9" transform="rotate(90 62.4 17.1)"/><ellipse cx="62.4" cy="40.3" rx="1.0" ry="0.5" transform="rotate(72 62.4 40.3)"/><ellipse cx="64.1" cy="78.6" rx="1.9" ry="1.0" transform="rotate(135 64.1 78.6)"/><ellipse cx="67.6" cy="92.7" rx="1.6" ry="0.8" transform="rotate(59 67.6 92.7)"/><ellipse cx="63.5" cy="103.6" rx="2.2" ry="1.1" transform="rotate(8 63.5 103.6)"/><ellipse cx="68.8" cy="114.9" rx="2.3" ry="1.2" transform="rotate(146 68.8 114.9)"/><ellipse cx="66.0" cy="140.4" rx="2.5" ry="1.2" transform="rotate(149 66.0 140.4)"/><ellipse cx="68.8" cy="151.3" rx="2.3" ry="1.1" transform="rotate(41 68.8 151.3)"/><ellipse cx="63.2" cy="188.4" rx="2.0" ry="1.0" transform="rotate(113 63.2 188.4)"/><ellipse cx="67.3" cy="197.9" rx="0.8" ry="0.4" transform="rotate(144 67.3 197.9)"/><ellipse cx="66.0" cy="210.3" rx="2.2" ry="1.1" transform="rotate(12 66.0 210.3)"/><ellipse cx="64.2" cy="218.9" rx="1.4" ry="0.7" transform="rotate(131 64.2 218.9)"/><ellipse cx="81.4" cy="6.0" rx="1.6" ry="0.8" transform="rotate(86 81.4 6.0)"/><ellipse cx="79.9" cy="18.8" rx="2.1" ry="1.1" transform="rotate(14 79.9 18.8)"/><ellipse cx="79.8" cy="40.6" rx="2.0" ry="1.0" transform="rotate(2 79.8 40.6)"/><ellipse cx="79.2" cy="67.4" rx="2.2" ry="1.1" transform="rotate(52 79.2 67.4)"/><ellipse cx="77.7" cy="77.8" rx="1.0" ry="0.5" transform="rotate(161 77.7 77.8)"/><ellipse cx="81.1" cy="98.5" rx="1.8" ry="0.9" transform="rotate(148 81.1 98.5)"/><ellipse cx="77.6" cy="112.3" rx="1.2" ry="0.6" transform="rotate(170 77.6 112.3)"/><ellipse cx="75.4" cy="138.2" rx="2.8" ry="1.4" transform="rotate(24 75.4 138.2)"/><ellipse cx="78.1" cy="152.8" rx="2.3" ry="1.1" transform="rotate(42 78.1 152.8)"/><ellipse cx="77.9" cy="158.6" rx="0.8" ry="0.4" transform="rotate(89 77.9 158.6)"/><ellipse cx="76.6" cy="171.4" rx="1.5" ry="0.8" transform="rotate(57 76.6 171.4)"/><ellipse cx="74.4" cy="187.8" rx="2.6" ry="1.3" transform="rotate(22 74.4 187.8)"/><ellipse cx="79.5" cy="200.9" rx="1.4" ry="0.7" transform="rotate(67 79.5 200.9)"/><ellipse cx="81.6" cy="210.6" rx="1.6" ry="0.8" transform="rotate(77 81.6 210.6)"/><ellipse cx="74.7" cy="219.1" rx="2.6" ry="1.3" transform="rotate(51 74.7 219.1)"/><ellipse cx="76.2" cy="232.3" rx="1.9" ry="0.9" transform="rotate(34 76.2 232.3)"/><ellipse cx="93.3" cy="8.8" rx="2.5" ry="1.3" transform="rotate(114 93.3 8.8)"/><ellipse cx="93.2" cy="18.4" rx="2.3" ry="1.2" transform="rotate(9 93.2 18.4)"/><ellipse cx="89.6" cy="31.8" rx="2.2" ry="1.1" transform="rotate(52 89.6 31.8)"/><ellipse cx="87.3" cy="53.8" rx="1.5" ry="0.8" transform="rotate(54 87.3 53.8)"/><ellipse cx="93.4" cy="64.3" rx="2.2" ry="1.1" transform="rotate(54 93.4 64.3)"/><ellipse cx="89.2" cy="75.6" rx="1.1" ry="0.6" transform="rotate(37 89.2 75.6)"/><ellipse cx="90.0" cy="88.0" rx="2.7" ry="1.4" transform="rotate(179 90.0 88.0)"/><ellipse cx="87.4" cy="99.8" rx="1.0" ry="0.5" transform="rotate(62 87.4 99.8)"/><ellipse cx="90.5" cy="140.8" rx="2.4" ry="1.2" transform="rotate(74 90.5 140.8)"/><ellipse cx="90.2" cy="149.1" rx="1.5" ry="0.8" transform="rotate(11 90.2 149.1)"/><ellipse cx="93.4" cy="159.3" rx="1.9" ry="0.9" transform="rotate(113 93.4 159.3)"/><ellipse cx="88.0" cy="172.4" rx="1.3" ry="0.7" transform="rotate(72 88.0 172.4)"/><ellipse cx="93.3" cy="188.5" rx="2.6" ry="1.3" transform="rotate(4 93.3 188.5)"/><ellipse cx="92.8" cy="209.8" rx="2.0" ry="1.0" transform="rotate(0 92.8 209.8)"/><ellipse cx="93.1" cy="224.3" rx="2.6" ry="1.3" transform="rotate(175 93.1 224.3)"/><ellipse cx="103.3" cy="33.2" rx="2.3" ry="1.2" transform="rotate(117 103.3 33.2)"/><ellipse cx="101.7" cy="42.4" rx="0.9" ry="0.4" transform="rotate(141 101.7 42.4)"/><ellipse cx="103.0" cy="64.6" rx="1.1" ry="0.5" transform="rotate(45 103.0 64.6)"/><ellipse cx="103.4" cy="75.2" rx="0.9" ry="0.5" transform="rotate(94 103.4 75.2)"/><ellipse cx="101.2" cy="88.0" rx="2.1" ry="1.0" transform="rotate(2 101.2 88.0)"/><ellipse cx="101.7" cy="105.3" rx="2.2" ry="1.1" transform="rotate(159 101.7 105.3)"/><ellipse cx="100.1" cy="112.2" rx="2.8" ry="1.4" transform="rotate(127 100.1 112.2)"/><ellipse cx="98.6" cy="126.0" rx="2.2" ry="1.1" transform="rotate(76 98.6 126.0)"/><ellipse cx="103.2" cy="141.1" rx="1.3" ry="0.6" transform="rotate(6 103.2 141.1)"/><ellipse cx="101.4" cy="151.3" rx="1.2" ry="0.6" transform="rotate(143 101.4 151.3)"/><ellipse cx="102.0" cy="159.9" rx="2.8" ry="1.4" transform="rotate(56 102.0 159.9)"/><ellipse cx="100.1" cy="172.0" rx="2.4" ry="1.2" transform="rotate(53 100.1 172.0)"/><ellipse cx="102.0" cy="183.7" rx="1.3" ry="0.6" transform="rotate(75 102.0 183.7)"/><ellipse cx="105.2" cy="195.5" rx="1.6" ry="0.8" transform="rotate(38 105.2 195.5)"/><ellipse cx="99.4" cy="206.8" rx="0.9" ry="0.5" transform="rotate(71 99.4 206.8)"/><ellipse cx="104.8" cy="223.7" rx="2.9" ry="1.4" transform="rotate(168 104.8 223.7)"/><ellipse cx="99.7" cy="237.1" rx="2.4" ry="1.2" transform="rotate(6 99.7 237.1)"/><ellipse cx="113.1" cy="5.1" rx="1.5" ry="0.7" transform="rotate(30 113.1 5.1)"/><ellipse cx="112.9" cy="33.3" rx="1.1" ry="0.5" transform="rotate(174 112.9 33.3)"/><ellipse cx="116.3" cy="56.3" rx="1.7" ry="0.9" transform="rotate(9 116.3 56.3)"/><ellipse cx="113.1" cy="69.0" rx="1.2" ry="0.6" transform="rotate(66 113.1 69.0)"/><ellipse cx="110.6" cy="77.4" rx="2.5" ry="1.3" transform="rotate(138 110.6 77.4)"/><ellipse cx="112.3" cy="127.8" rx="2.7" ry="1.3" transform="rotate(61 112.3 127.8)"/><ellipse cx="117.3" cy="138.8" rx="1.4" ry="0.7" transform="rotate(129 117.3 138.8)"/><ellipse cx="112.4" cy="146.4" rx="2.4" ry="1.2" transform="rotate(165 112.4 146.4)"/><ellipse cx="117.2" cy="158.6" rx="1.3" ry="0.6" transform="rotate(86 117.2 158.6)"/><ellipse cx="117.3" cy="173.2" rx="1.3" ry="0.7" transform="rotate(77 117.3 173.2)"/><ellipse cx="117.1" cy="183.7" rx="2.5" ry="1.2" transform="rotate(133 117.1 183.7)"/><ellipse cx="116.0" cy="198.8" rx="1.5" ry="0.7" transform="rotate(58 116.0 198.8)"/><ellipse cx="116.0" cy="207.0" rx="1.2" ry="0.6" transform="rotate(136 116.0 207.0)"/><ellipse cx="124.7" cy="21.5" rx="2.7" ry="1.3" transform="rotate(178 124.7 21.5)"/><ellipse cx="123.0" cy="27.1" rx="1.8" ry="0.9" transform="rotate(128 123.0 27.1)"/><ellipse cx="124.1" cy="41.4" rx="2.1" ry="1.1" transform="rotate(121 124.1 41.4)"/><ellipse cx="128.5" cy="55.2" rx="1.1" ry="0.5" transform="rotate(151 128.5 55.2)"/><ellipse cx="126.5" cy="65.1" rx="2.3" ry="1.2" transform="rotate(36 126.5 65.1)"/><ellipse cx="126.6" cy="112.7" rx="1.6" ry="0.8" transform="rotate(179 126.6 112.7)"/><ellipse cx="124.1" cy="128.2" rx="2.2" ry="1.1" transform="rotate(178 124.1 128.2)"/><ellipse cx="128.3" cy="152.5" rx="2.7" ry="1.4" transform="rotate(7 128.3 152.5)"/><ellipse cx="123.3" cy="159.8" rx="2.8" ry="1.4" transform="rotate(105 123.3 159.8)"/><ellipse cx="125.1" cy="176.6" rx="1.7" ry="0.9" transform="rotate(47 125.1 176.6)"/><ellipse cx="129.2" cy="183.2" rx="2.1" ry="1.0" transform="rotate(112 129.2 183.2)"/><ellipse cx="123.4" cy="207.9" rx="1.3" ry="0.7" transform="rotate(108 123.4 207.9)"/><ellipse cx="123.9" cy="218.5" rx="1.5" ry="0.7" transform="rotate(122 123.9 218.5)"/><ellipse cx="135.9" cy="8.1" rx="2.0" ry="1.0" transform="rotate(11 135.9 8.1)"/><ellipse cx="138.4" cy="31.0" rx="1.0" ry="0.5" transform="rotate(29 138.4 31.0)"/><ellipse cx="137.4" cy="40.4" rx="1.4" ry="0.7" transform="rotate(172 137.4 40.4)"/><ellipse cx="138.5" cy="53.0" rx="1.7" ry="0.8" transform="rotate(156 138.5 53.0)"/><ellipse cx="137.0" cy="63.8" rx="2.3" ry="1.2" transform="rotate(37 137.0 63.8)"/><ellipse cx="137.5" cy="92.3" rx="1.7" ry="0.8" transform="rotate(159 137.5 92.3)"/><ellipse cx="135.6" cy="98.5" rx="2.0" ry="1.0" transform="rotate(115 135.6 98.5)"/><ellipse cx="135.0" cy="114.9" rx="1.6" ry="0.8" transform="rotate(91 135.0 114.9)"/><ellipse cx="138.2" cy="141.1" rx="1.0" ry="0.5" transform="rotate(88 138.2 141.1)"/><ellipse cx="141.4" cy="147.8" rx="1.1" ry="0.5" transform="rotate(170 141.4 147.8)"/><ellipse cx="137.9" cy="158.8" rx="2.7" ry="1.4" transform="rotate(70 137.9 158.8)"/><ellipse cx="138.9" cy="176.3" rx="1.1" ry="0.6" transform="rotate(141 138.9 176.3)"/><ellipse cx="140.5" cy="200.4" rx="1.2" ry="0.6" transform="rotate(39 140.5 200.4)"/><ellipse cx="138.1" cy="209.2" rx="1.1" ry="0.5" transform="rotate(44 138.1 209.2)"/><ellipse cx="140.9" cy="218.7" rx="2.0" ry="1.0" transform="rotate(136 140.9 218.7)"/><ellipse cx="147.2" cy="6.7" rx="2.0" ry="1.0" transform="rotate(113 147.2 6.7)"/><ellipse cx="149.4" cy="18.6" rx="1.7" ry="0.8" transform="rotate(119 149.4 18.6)"/><ellipse cx="149.6" cy="26.6" rx="2.1" ry="1.0" transform="rotate(88 149.6 26.6)"/><ellipse cx="152.0" cy="53.7" rx="1.2" ry="0.6" transform="rotate(85 152.0 53.7)"/><ellipse cx="147.1" cy="89.6" rx="1.9" ry="0.9" transform="rotate(7 147.1 89.6)"/><ellipse cx="147.0" cy="103.7" rx="2.4" ry="1.2" transform="rotate(92 147.0 103.7)"/><ellipse cx="149.1" cy="129.2" rx="1.1" ry="0.5" transform="rotate(154 149.1 129.2)"/><ellipse cx="151.7" cy="140.3" rx="1.2" ry="0.6" transform="rotate(177 151.7 140.3)"/><ellipse cx="153.3" cy="153.0" rx="1.1" ry="0.6" transform="rotate(142 153.3 153.0)"/><ellipse cx="146.9" cy="160.9" rx="2.4" ry="1.2" transform="rotate(29 146.9 160.9)"/><ellipse cx="148.4" cy="176.3" rx="1.1" ry="0.6" transform="rotate(90 148.4 176.3)"/><ellipse cx="147.9" cy="184.3" rx="1.9" ry="0.9" transform="rotate(57 147.9 184.3)"/><ellipse cx="151.3" cy="236.8" rx="1.2" ry="0.6" transform="rotate(141 151.3 236.8)"/><ellipse cx="163.0" cy="17.0" rx="2.6" ry="1.3" transform="rotate(100 163.0 17.0)"/><ellipse cx="164.8" cy="27.2" rx="2.9" ry="1.4" transform="rotate(113 164.8 27.2)"/><ellipse cx="164.1" cy="40.3" rx="2.9" ry="1.4" transform="rotate(104 164.1 40.3)"/><ellipse cx="163.9" cy="53.6" rx="1.2" ry="0.6" transform="rotate(134 163.9 53.6)"/><ellipse cx="160.2" cy="79.0" rx="2.9" ry="1.4" transform="rotate(105 160.2 79.0)"/><ellipse cx="160.7" cy="86.4" rx="0.9" ry="0.4" transform="rotate(27 160.7 86.4)"/><ellipse cx="161.5" cy="102.1" rx="2.7" ry="1.3" transform="rotate(24 161.5 102.1)"/><ellipse cx="158.6" cy="122.4" rx="1.5" ry="0.8" transform="rotate(19 158.6 122.4)"/><ellipse cx="160.0" cy="138.6" rx="2.0" ry="1.0" transform="rotate(37 160.0 138.6)"/><ellipse cx="161.8" cy="147.4" rx="2.8" ry="1.4" transform="rotate(44 161.8 147.4)"/><ellipse cx="164.7" cy="188.0" rx="1.6" ry="0.8" transform="rotate(48 164.7 188.0)"/><ellipse cx="162.4" cy="208.9" rx="2.2" ry="1.1" transform="rotate(80 162.4 208.9)"/><ellipse cx="163.7" cy="220.2" rx="2.7" ry="1.3" transform="rotate(8 163.7 220.2)"/><ellipse cx="161.3" cy="232.1" rx="0.9" ry="0.5" transform="rotate(140 161.3 232.1)"/><ellipse cx="177.2" cy="15.4" rx="1.2" ry="0.6" transform="rotate(109 177.2 15.4)"/><ellipse cx="175.0" cy="32.3" rx="1.2" ry="0.6" transform="rotate(56 175.0 32.3)"/><ellipse cx="170.7" cy="44.8" rx="2.4" ry="1.2" transform="rotate(129 170.7 44.8)"/><ellipse cx="175.8" cy="65.7" rx="2.4" ry="1.2" transform="rotate(81 175.8 65.7)"/><ellipse cx="175.8" cy="127.4" rx="2.6" ry="1.3" transform="rotate(128 175.8 127.4)"/><ellipse cx="174.4" cy="137.5" rx="2.5" ry="1.2" transform="rotate(94 174.4 137.5)"/><ellipse cx="175.0" cy="153.3" rx="1.3" ry="0.6" transform="rotate(158 175.0 153.3)"/><ellipse cx="172.1" cy="175.8" rx="2.8" ry="1.4" transform="rotate(134 172.1 175.8)"/><ellipse cx="176.7" cy="184.8" rx="1.3" ry="0.7" transform="rotate(163 176.7 184.8)"/><ellipse cx="175.4" cy="199.2" rx="2.9" ry="1.4" transform="rotate(85 175.4 199.2)"/><ellipse cx="175.4" cy="212.6" rx="1.7" ry="0.9" transform="rotate(130 175.4 212.6)"/><ellipse cx="172.6" cy="219.9" rx="2.1" ry="1.1" transform="rotate(14 172.6 219.9)"/><ellipse cx="171.4" cy="230.6" rx="1.0" ry="0.5" transform="rotate(167 171.4 230.6)"/><ellipse cx="183.4" cy="2.6" rx="0.9" ry="0.4" transform="rotate(125 183.4 2.6)"/><ellipse cx="187.4" cy="19.7" rx="0.9" ry="0.5" transform="rotate(106 187.4 19.7)"/><ellipse cx="188.3" cy="32.3" rx="2.7" ry="1.3" transform="rotate(12 188.3 32.3)"/><ellipse cx="189.0" cy="45.2" rx="1.0" ry="0.5" transform="rotate(37 189.0 45.2)"/><ellipse cx="188.2" cy="79.0" rx="2.5" ry="1.3" transform="rotate(114 188.2 79.0)"/><ellipse cx="183.1" cy="87.1" rx="2.4" ry="1.2" transform="rotate(37 183.1 87.1)"/><ellipse cx="185.5" cy="98.6" rx="1.3" ry="0.7" transform="rotate(51 185.5 98.6)"/><ellipse cx="185.0" cy="112.7" rx="2.8" ry="1.4" transform="rotate(91 185.0 112.7)"/><ellipse cx="186.9" cy="122.6" rx="1.7" ry="0.8" transform="rotate(79 186.9 122.6)"/><ellipse cx="184.9" cy="139.5" rx="1.9" ry="1.0" transform="rotate(39 184.9 139.5)"/><ellipse cx="183.1" cy="152.3" rx="1.2" ry="0.6" transform="rotate(0 183.1 152.3)"/><ellipse cx="189.4" cy="170.4" rx="1.8" ry="0.9" transform="rotate(88 189.4 170.4)"/><ellipse cx="183.7" cy="186.0" rx="1.5" ry="0.8" transform="rotate(150 183.7 186.0)"/><ellipse cx="189.2" cy="196.4" rx="1.3" ry="0.6" transform="rotate(126 189.2 196.4)"/><ellipse cx="183.2" cy="211.0" rx="1.0" ry="0.5" transform="rotate(142 183.2 211.0)"/><ellipse cx="188.1" cy="222.9" rx="1.5" ry="0.8" transform="rotate(72 188.1 222.9)"/><ellipse cx="188.8" cy="231.0" rx="2.7" ry="1.3" transform="rotate(5 188.8 231.0)"/><ellipse cx="200.9" cy="18.0" rx="1.6" ry="0.8" transform="rotate(159 200.9 18.0)"/><ellipse cx="198.2" cy="43.8" rx="2.4" ry="1.2" transform="rotate(116 198.2 43.8)"/><ellipse cx="196.8" cy="51.5" rx="2.6" ry="1.3" transform="rotate(119 196.8 51.5)"/><ellipse cx="195.6" cy="65.6" rx="2.4" ry="1.2" transform="rotate(104 195.6 65.6)"/><ellipse cx="200.8" cy="88.1" rx="1.2" ry="0.6" transform="rotate(54 200.8 88.1)"/><ellipse cx="200.5" cy="99.5" rx="1.1" ry="0.6" transform="rotate(45 200.5 99.5)"/><ellipse cx="198.2" cy="111.6" rx="1.5" ry="0.7" transform="rotate(34 198.2 111.6)"/><ellipse cx="199.6" cy="123.1" rx="2.8" ry="1.4" transform="rotate(18 199.6 123.1)"/><ellipse cx="201.5" cy="140.1" rx="2.3" ry="1.2" transform="rotate(78 201.5 140.1)"/><ellipse cx="195.2" cy="159.9" rx="1.6" ry="0.8" transform="rotate(6 195.2 159.9)"/><ellipse cx="200.1" cy="175.4" rx="1.9" ry="0.9" transform="rotate(114 200.1 175.4)"/><ellipse cx="195.4" cy="186.7" rx="1.6" ry="0.8" transform="rotate(133 195.4 186.7)"/><ellipse cx="197.5" cy="198.5" rx="2.4" ry="1.2" transform="rotate(76 197.5 198.5)"/><ellipse cx="200.7" cy="224.0" rx="2.3" ry="1.1" transform="rotate(153 200.7 224.0)"/><ellipse cx="199.0" cy="233.7" rx="1.5" ry="0.7" transform="rotate(113 199.0 233.7)"/><ellipse cx="212.0" cy="19.5" rx="2.1" ry="1.1" transform="rotate(45 212.0 19.5)"/><ellipse cx="209.7" cy="30.9" rx="1.7" ry="0.8" transform="rotate(122 209.7 30.9)"/><ellipse cx="207.7" cy="43.1" rx="2.4" ry="1.2" transform="rotate(70 207.7 43.1)"/><ellipse cx="213.4" cy="50.7" rx="1.9" ry="1.0" transform="rotate(29 213.4 50.7)"/><ellipse cx="213.2" cy="66.1" rx="1.0" ry="0.5" transform="rotate(103 213.2 66.1)"/><ellipse cx="211.6" cy="78.1" rx="2.1" ry="1.1" transform="rotate(149 211.6 78.1)"/><ellipse cx="209.4" cy="93.2" rx="1.2" ry="0.6" transform="rotate(123 209.4 93.2)"/><ellipse cx="211.9" cy="99.3" rx="2.9" ry="1.4" transform="rotate(64 211.9 99.3)"/><ellipse cx="209.3" cy="122.5" rx="1.7" ry="0.8" transform="rotate(76 209.3 122.5)"/><ellipse cx="208.9" cy="136.3" rx="1.3" ry="0.6" transform="rotate(133 208.9 136.3)"/><ellipse cx="210.2" cy="148.0" rx="2.5" ry="1.2" transform="rotate(71 210.2 148.0)"/><ellipse cx="212.2" cy="187.0" rx="1.8" ry="0.9" transform="rotate(101 212.2 187.0)"/><ellipse cx="208.9" cy="211.0" rx="2.5" ry="1.3" transform="rotate(147 208.9 211.0)"/><ellipse cx="208.5" cy="222.3" rx="1.1" ry="0.5" transform="rotate(150 208.5 222.3)"/><ellipse cx="212.5" cy="232.3" rx="1.6" ry="0.8" transform="rotate(46 212.5 232.3)"/><ellipse cx="219.7" cy="2.4" rx="2.3" ry="1.2" transform="rotate(51 219.7 2.4)"/><ellipse cx="221.9" cy="29.5" rx="2.1" ry="1.1" transform="rotate(119 221.9 29.5)"/><ellipse cx="225.1" cy="44.6" rx="0.9" ry="0.5" transform="rotate(149 225.1 44.6)"/><ellipse cx="224.0" cy="51.4" rx="2.5" ry="1.3" transform="rotate(114 224.0 51.4)"/><ellipse cx="223.1" cy="88.2" rx="1.0" ry="0.5" transform="rotate(26 223.1 88.2)"/><ellipse cx="220.9" cy="111.5" rx="2.7" ry="1.3" transform="rotate(143 220.9 111.5)"/><ellipse cx="222.8" cy="140.0" rx="2.2" ry="1.1" transform="rotate(161 222.8 140.0)"/><ellipse cx="224.4" cy="147.8" rx="2.3" ry="1.1" transform="rotate(96 224.4 147.8)"/><ellipse cx="221.6" cy="164.8" rx="2.0" ry="1.0" transform="rotate(48 221.6 164.8)"/><ellipse cx="218.8" cy="197.8" rx="1.1" ry="0.6" transform="rotate(88 218.8 197.8)"/><ellipse cx="222.3" cy="212.6" rx="0.8" ry="0.4" transform="rotate(151 222.3 212.6)"/><ellipse cx="222.5" cy="223.2" rx="2.6" ry="1.3" transform="rotate(67 222.5 223.2)"/><ellipse cx="225.3" cy="230.9" rx="2.1" ry="1.1" transform="rotate(115 225.3 230.9)"/><ellipse cx="235.3" cy="21.1" rx="1.5" ry="0.7" transform="rotate(177 235.3 21.1)"/><ellipse cx="233.9" cy="32.9" rx="0.9" ry="0.4" transform="rotate(129 233.9 32.9)"/><ellipse cx="232.8" cy="44.6" rx="1.6" ry="0.8" transform="rotate(85 232.8 44.6)"/><ellipse cx="235.9" cy="51.9" rx="1.7" ry="0.9" transform="rotate(76 235.9 51.9)"/><ellipse cx="236.4" cy="64.5" rx="2.5" ry="1.3" transform="rotate(73 236.4 64.5)"/><ellipse cx="232.4" cy="78.0" rx="2.8" ry="1.4" transform="rotate(118 232.4 78.0)"/><ellipse cx="232.8" cy="88.7" rx="1.4" ry="0.7" transform="rotate(106 232.8 88.7)"/><ellipse cx="236.0" cy="98.7" rx="2.3" ry="1.2" transform="rotate(159 236.0 98.7)"/><ellipse cx="230.8" cy="112.6" rx="0.8" ry="0.4" transform="rotate(34 230.8 112.6)"/><ellipse cx="234.8" cy="127.1" rx="2.5" ry="1.2" transform="rotate(164 234.8 127.1)"/><ellipse cx="234.8" cy="138.9" rx="2.3" ry="1.1" transform="rotate(107 234.8 138.9)"/><ellipse cx="231.9" cy="151.2" rx="1.8" ry="0.9" transform="rotate(137 231.9 151.2)"/><ellipse cx="237.0" cy="199.1" rx="1.6" ry="0.8" transform="rotate(148 237.0 199.1)"/><ellipse cx="234.4" cy="208.3" rx="1.4" ry="0.7" transform="rotate(76 234.4 208.3)"/><ellipse cx="233.5" cy="223.0" rx="2.8" ry="1.4" transform="rotate(10 233.5 223.0)"/><ellipse cx="230.7" cy="231.3" rx="2.5" ry="1.3" transform="rotate(104 230.7 231.3)"/></g></svg><p><b>Cork panels and drawer</b>Natural and renewable. Hand-harvested in Portugal.</p></li>
+<li><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M6 2v8M2 18h8M6 26v8M2 42h8M6 50v8M2 66h8M6 74v8M2 90h8M6 98v8M2 114h8M6 122v8M2 138h8M6 146v8M2 162h8M6 170v8M2 186h8M6 194v8M2 210h8M6 218v8M14 6h8M18 14v8M14 30h8M18 38v8M14 54h8M18 62v8M14 78h8M18 86v8M14 102h8M18 110v8M14 126h8M18 134v8M14 150h8M18 158v8M14 174h8M18 182v8M14 198h8M18 206v8M30 2v8M26 18h8M30 26v8M26 42h8M30 50v8M26 66h8M30 74v8M26 90h8M30 98v8M26 114h8M30 122v8M26 138h8M30 146v8M26 162h8M30 170v8M26 186h8M30 194v8M38 6h8M42 14v8M38 30h8M42 38v8M38 54h8M42 62v8M38 78h8M42 86v8M38 102h8M42 110v8M38 126h8M42 134v8M38 150h8M42 158v8M38 174h8M42 182v8M54 2v8M50 18h8M54 26v8M50 42h8M54 50v8M50 66h8M54 74v8M50 90h8M54 98v8M50 114h8M54 122v8M50 138h8M54 146v8M50 162h8M54 170v8M62 6h8M66 14v8M62 30h8M66 38v8M62 54h8M66 62v8M62 78h8M66 86v8M62 102h8M66 110v8M62 126h8M66 134v8M62 150h8M66 158v8M78 2v8M74 18h8M78 26v8M74 42h8M78 50v8M74 66h8M78 74v8M74 90h8M78 98v8M74 114h8M78 122v8M74 138h8M78 146v8M86 6h8M90 14v8M86 30h8M90 38v8M86 54h8M90 62v8M86 78h8M90 86v8M86 102h8M90 110v8M86 126h8M90 134v8M102 2v8M98 18h8M102 26v8M98 42h8M102 50v8M98 66h8M102 74v8M98 90h8M102 98v8M98 114h8M102 122v8M110 6h8M114 14v8M110 30h8M114 38v8M110 54h8M114 62v8M110 78h8M114 86v8M110 102h8M114 110v8M126 2v8M122 18h8M126 26v8M122 42h8M126 50v8M122 66h8M126 74v8M122 90h8M126 98v8M134 6h8M138 14v8M134 30h8M138 38v8M134 54h8M138 62v8M134 78h8M138 86v8M150 2v8M146 18h8M150 26v8M146 42h8M150 50v8M146 66h8M150 74v8M158 6h8M162 14v8M158 30h8M162 38v8M158 54h8M162 62v8M174 2v8M170 18h8M174 26v8M170 42h8M174 50v8M182 6h8M186 14v8M182 30h8M186 38v8M198 2v8M194 18h8M198 26v8M206 6h8M210 14v8M222 2v8" fill="none" stroke="currentColor" stroke-width="1" opacity=".75"/><g fill="currentColor" opacity=".85"><ellipse cx="29.8" cy="222.9" rx="1.1" ry="0.5" transform="rotate(40 29.8 222.9)"/><ellipse cx="44.5" cy="212.6" rx="1.8" ry="0.9" transform="rotate(3 44.5 212.6)"/><ellipse cx="41.8" cy="224.7" rx="1.4" ry="0.7" transform="rotate(33 41.8 224.7)"/><ellipse cx="41.0" cy="231.6" rx="1.6" ry="0.8" transform="rotate(107 41.0 231.6)"/><ellipse cx="57.2" cy="197.2" rx="1.7" ry="0.8" transform="rotate(151 57.2 197.2)"/><ellipse cx="53.2" cy="213.2" rx="2.4" ry="1.2" transform="rotate(61 53.2 213.2)"/><ellipse cx="53.5" cy="237.5" rx="2.5" ry="1.2" transform="rotate(164 53.5 237.5)"/><ellipse cx="65.7" cy="186.3" rx="2.1" ry="1.0" transform="rotate(84 65.7 186.3)"/><ellipse cx="64.1" cy="196.0" rx="1.9" ry="0.9" transform="rotate(69 64.1 196.0)"/><ellipse cx="62.5" cy="208.9" rx="2.6" ry="1.3" transform="rotate(43 62.5 208.9)"/><ellipse cx="65.9" cy="220.5" rx="2.9" ry="1.4" transform="rotate(53 65.9 220.5)"/><ellipse cx="63.5" cy="230.9" rx="2.6" ry="1.3" transform="rotate(79 63.5 230.9)"/><ellipse cx="80.0" cy="174.3" rx="2.9" ry="1.4" transform="rotate(93 80.0 174.3)"/><ellipse cx="79.3" cy="185.2" rx="1.6" ry="0.8" transform="rotate(107 79.3 185.2)"/><ellipse cx="81.2" cy="199.3" rx="1.9" ry="1.0" transform="rotate(18 81.2 199.3)"/><ellipse cx="77.3" cy="210.4" rx="2.0" ry="1.0" transform="rotate(158 77.3 210.4)"/><ellipse cx="77.9" cy="221.6" rx="2.1" ry="1.1" transform="rotate(179 77.9 221.6)"/><ellipse cx="78.2" cy="236.3" rx="1.2" ry="0.6" transform="rotate(57 78.2 236.3)"/><ellipse cx="87.1" cy="164.9" rx="2.0" ry="1.0" transform="rotate(63 87.1 164.9)"/><ellipse cx="89.2" cy="170.8" rx="2.7" ry="1.3" transform="rotate(105 89.2 170.8)"/><ellipse cx="89.6" cy="186.9" rx="1.3" ry="0.7" transform="rotate(8 89.6 186.9)"/><ellipse cx="92.6" cy="196.7" rx="2.7" ry="1.3" transform="rotate(147 92.6 196.7)"/><ellipse cx="90.7" cy="213.3" rx="1.8" ry="0.9" transform="rotate(171 90.7 213.3)"/><ellipse cx="91.6" cy="232.0" rx="1.4" ry="0.7" transform="rotate(158 91.6 232.0)"/><ellipse cx="99.3" cy="150.1" rx="1.9" ry="1.0" transform="rotate(49 99.3 150.1)"/><ellipse cx="101.2" cy="163.1" rx="2.0" ry="1.0" transform="rotate(56 101.2 163.1)"/><ellipse cx="99.0" cy="171.7" rx="2.6" ry="1.3" transform="rotate(58 99.0 171.7)"/><ellipse cx="99.2" cy="186.4" rx="1.6" ry="0.8" transform="rotate(90 99.2 186.4)"/><ellipse cx="98.9" cy="196.6" rx="1.3" ry="0.6" transform="rotate(23 98.9 196.6)"/><ellipse cx="100.4" cy="209.3" rx="2.7" ry="1.4" transform="rotate(139 100.4 209.3)"/><ellipse cx="104.6" cy="219.4" rx="1.4" ry="0.7" transform="rotate(5 104.6 219.4)"/><ellipse cx="103.2" cy="232.9" rx="1.7" ry="0.8" transform="rotate(119 103.2 232.9)"/><ellipse cx="111.9" cy="165.0" rx="2.4" ry="1.2" transform="rotate(16 111.9 165.0)"/><ellipse cx="113.2" cy="175.8" rx="2.5" ry="1.3" transform="rotate(51 113.2 175.8)"/><ellipse cx="113.5" cy="201.1" rx="2.3" ry="1.1" transform="rotate(133 113.5 201.1)"/><ellipse cx="114.9" cy="209.7" rx="0.9" ry="0.5" transform="rotate(126 114.9 209.7)"/><ellipse cx="114.1" cy="225.1" rx="1.1" ry="0.5" transform="rotate(137 114.1 225.1)"/><ellipse cx="125.6" cy="135.2" rx="1.5" ry="0.7" transform="rotate(84 125.6 135.2)"/><ellipse cx="123.6" cy="146.9" rx="0.8" ry="0.4" transform="rotate(179 123.6 146.9)"/><ellipse cx="123.0" cy="163.6" rx="2.9" ry="1.4" transform="rotate(101 123.0 163.6)"/><ellipse cx="125.5" cy="183.8" rx="1.9" ry="1.0" transform="rotate(1 125.5 183.8)"/><ellipse cx="127.0" cy="198.9" rx="2.8" ry="1.4" transform="rotate(117 127.0 198.9)"/><ellipse cx="124.2" cy="207.4" rx="0.9" ry="0.4" transform="rotate(139 124.2 207.4)"/><ellipse cx="124.5" cy="219.7" rx="2.1" ry="1.1" transform="rotate(152 124.5 219.7)"/><ellipse cx="123.6" cy="236.0" rx="2.5" ry="1.3" transform="rotate(134 123.6 236.0)"/><ellipse cx="137.6" cy="126.5" rx="1.5" ry="0.8" transform="rotate(35 137.6 126.5)"/><ellipse cx="137.7" cy="153.4" rx="2.7" ry="1.4" transform="rotate(156 137.7 153.4)"/><ellipse cx="141.3" cy="162.9" rx="2.5" ry="1.3" transform="rotate(11 141.3 162.9)"/><ellipse cx="138.8" cy="172.5" rx="2.0" ry="1.0" transform="rotate(172 138.8 172.5)"/><ellipse cx="139.1" cy="184.6" rx="1.5" ry="0.8" transform="rotate(159 139.1 184.6)"/><ellipse cx="137.6" cy="219.0" rx="2.2" ry="1.1" transform="rotate(67 137.6 219.0)"/><ellipse cx="137.4" cy="234.2" rx="2.0" ry="1.0" transform="rotate(71 137.4 234.2)"/><ellipse cx="149.2" cy="111.6" rx="2.8" ry="1.4" transform="rotate(101 149.2 111.6)"/><ellipse cx="147.4" cy="128.0" rx="0.9" ry="0.5" transform="rotate(43 147.4 128.0)"/><ellipse cx="146.5" cy="138.7" rx="1.2" ry="0.6" transform="rotate(54 146.5 138.7)"/><ellipse cx="149.5" cy="152.8" rx="2.1" ry="1.1" transform="rotate(157 149.5 152.8)"/><ellipse cx="153.0" cy="164.7" rx="1.2" ry="0.6" transform="rotate(134 153.0 164.7)"/><ellipse cx="151.9" cy="175.3" rx="2.5" ry="1.3" transform="rotate(22 151.9 175.3)"/><ellipse cx="151.7" cy="189.2" rx="2.3" ry="1.2" transform="rotate(8 151.7 189.2)"/><ellipse cx="147.1" cy="198.4" rx="2.5" ry="1.2" transform="rotate(20 147.1 198.4)"/><ellipse cx="151.3" cy="208.2" rx="1.2" ry="0.6" transform="rotate(80 151.3 208.2)"/><ellipse cx="150.6" cy="219.2" rx="0.8" ry="0.4" transform="rotate(20 150.6 219.2)"/><ellipse cx="147.7" cy="234.4" rx="1.4" ry="0.7" transform="rotate(124 147.7 234.4)"/><ellipse cx="161.8" cy="90.6" rx="1.6" ry="0.8" transform="rotate(64 161.8 90.6)"/><ellipse cx="160.8" cy="110.5" rx="1.8" ry="0.9" transform="rotate(178 160.8 110.5)"/><ellipse cx="160.4" cy="148.4" rx="1.9" ry="0.9" transform="rotate(47 160.4 148.4)"/><ellipse cx="162.2" cy="165.3" rx="2.9" ry="1.4" transform="rotate(6 162.2 165.3)"/><ellipse cx="164.0" cy="176.7" rx="2.4" ry="1.2" transform="rotate(114 164.0 176.7)"/><ellipse cx="161.0" cy="184.4" rx="2.5" ry="1.2" transform="rotate(157 161.0 184.4)"/><ellipse cx="163.3" cy="196.6" rx="2.4" ry="1.2" transform="rotate(133 163.3 196.6)"/><ellipse cx="163.0" cy="208.9" rx="2.0" ry="1.0" transform="rotate(73 163.0 208.9)"/><ellipse cx="160.7" cy="237.5" rx="1.8" ry="0.9" transform="rotate(66 160.7 237.5)"/><ellipse cx="177.5" cy="77.0" rx="2.4" ry="1.2" transform="rotate(77 177.5 77.0)"/><ellipse cx="170.9" cy="89.9" rx="2.7" ry="1.3" transform="rotate(50 170.9 89.9)"/><ellipse cx="170.6" cy="99.6" rx="1.4" ry="0.7" transform="rotate(127 170.6 99.6)"/><ellipse cx="171.8" cy="126.7" rx="2.6" ry="1.3" transform="rotate(117 171.8 126.7)"/><ellipse cx="177.3" cy="150.7" rx="1.0" ry="0.5" transform="rotate(146 177.3 150.7)"/><ellipse cx="172.9" cy="159.4" rx="1.2" ry="0.6" transform="rotate(97 172.9 159.4)"/><ellipse cx="175.0" cy="177.0" rx="1.2" ry="0.6" transform="rotate(59 175.0 177.0)"/><ellipse cx="175.1" cy="185.3" rx="2.2" ry="1.1" transform="rotate(61 175.1 185.3)"/><ellipse cx="170.7" cy="210.9" rx="1.5" ry="0.8" transform="rotate(89 170.7 210.9)"/><ellipse cx="172.3" cy="221.7" rx="0.8" ry="0.4" transform="rotate(167 172.3 221.7)"/><ellipse cx="177.5" cy="230.8" rx="2.1" ry="1.0" transform="rotate(130 177.5 230.8)"/><ellipse cx="185.7" cy="64.4" rx="1.9" ry="0.9" transform="rotate(169 185.7 64.4)"/><ellipse cx="187.1" cy="104.0" rx="1.6" ry="0.8" transform="rotate(178 187.1 104.0)"/><ellipse cx="183.0" cy="122.6" rx="1.1" ry="0.5" transform="rotate(11 183.0 122.6)"/><ellipse cx="186.4" cy="135.7" rx="2.8" ry="1.4" transform="rotate(66 186.4 135.7)"/><ellipse cx="189.0" cy="171.6" rx="0.9" ry="0.4" transform="rotate(140 189.0 171.6)"/><ellipse cx="186.0" cy="199.0" rx="1.5" ry="0.8" transform="rotate(144 186.0 199.0)"/><ellipse cx="184.7" cy="212.9" rx="1.0" ry="0.5" transform="rotate(132 184.7 212.9)"/><ellipse cx="185.3" cy="236.6" rx="0.9" ry="0.5" transform="rotate(102 185.3 236.6)"/><ellipse cx="200.3" cy="52.4" rx="1.5" ry="0.7" transform="rotate(87 200.3 52.4)"/><ellipse cx="195.6" cy="67.3" rx="2.1" ry="1.0" transform="rotate(82 195.6 67.3)"/><ellipse cx="200.8" cy="75.9" rx="2.7" ry="1.3" transform="rotate(65 200.8 75.9)"/><ellipse cx="200.6" cy="87.7" rx="2.6" ry="1.3" transform="rotate(179 200.6 87.7)"/><ellipse cx="194.6" cy="99.2" rx="2.8" ry="1.4" transform="rotate(2 194.6 99.2)"/><ellipse cx="195.5" cy="115.7" rx="1.0" ry="0.5" transform="rotate(30 195.5 115.7)"/><ellipse cx="195.0" cy="124.8" rx="2.7" ry="1.4" transform="rotate(129 195.0 124.8)"/><ellipse cx="201.5" cy="134.6" rx="1.3" ry="0.6" transform="rotate(143 201.5 134.6)"/><ellipse cx="194.7" cy="150.0" rx="1.3" ry="0.6" transform="rotate(77 194.7 150.0)"/><ellipse cx="196.7" cy="188.7" rx="1.1" ry="0.5" transform="rotate(88 196.7 188.7)"/><ellipse cx="195.7" cy="211.3" rx="1.1" ry="0.6" transform="rotate(133 195.7 211.3)"/><ellipse cx="195.2" cy="220.9" rx="1.8" ry="0.9" transform="rotate(165 195.2 220.9)"/><ellipse cx="195.9" cy="237.4" rx="2.7" ry="1.3" transform="rotate(132 195.9 237.4)"/><ellipse cx="212.7" cy="43.6" rx="1.6" ry="0.8" transform="rotate(57 212.7 43.6)"/><ellipse cx="213.4" cy="53.2" rx="1.6" ry="0.8" transform="rotate(74 213.4 53.2)"/><ellipse cx="206.4" cy="78.8" rx="2.7" ry="1.4" transform="rotate(46 206.4 78.8)"/><ellipse cx="209.1" cy="88.1" rx="1.2" ry="0.6" transform="rotate(21 209.1 88.1)"/><ellipse cx="212.0" cy="104.9" rx="0.9" ry="0.5" transform="rotate(125 212.0 104.9)"/><ellipse cx="211.1" cy="114.4" rx="1.5" ry="0.7" transform="rotate(175 211.1 114.4)"/><ellipse cx="212.5" cy="138.1" rx="2.0" ry="1.0" transform="rotate(179 212.5 138.1)"/><ellipse cx="211.8" cy="161.1" rx="2.3" ry="1.1" transform="rotate(71 211.8 161.1)"/><ellipse cx="210.8" cy="175.3" rx="1.5" ry="0.7" transform="rotate(113 210.8 175.3)"/><ellipse cx="208.0" cy="186.8" rx="1.4" ry="0.7" transform="rotate(164 208.0 186.8)"/><ellipse cx="211.6" cy="198.2" rx="1.8" ry="0.9" transform="rotate(40 211.6 198.2)"/><ellipse cx="210.2" cy="222.2" rx="1.9" ry="1.0" transform="rotate(146 210.2 222.2)"/><ellipse cx="218.7" cy="29.1" rx="2.5" ry="1.3" transform="rotate(147 218.7 29.1)"/><ellipse cx="219.1" cy="65.0" rx="2.5" ry="1.2" transform="rotate(94 219.1 65.0)"/><ellipse cx="219.0" cy="77.2" rx="2.9" ry="1.4" transform="rotate(125 219.0 77.2)"/><ellipse cx="221.8" cy="92.1" rx="2.4" ry="1.2" transform="rotate(27 221.8 92.1)"/><ellipse cx="221.0" cy="102.1" rx="1.3" ry="0.6" transform="rotate(67 221.0 102.1)"/><ellipse cx="221.1" cy="110.5" rx="1.2" ry="0.6" transform="rotate(103 221.1 110.5)"/><ellipse cx="220.4" cy="148.7" rx="1.3" ry="0.7" transform="rotate(150 220.4 148.7)"/><ellipse cx="224.6" cy="171.9" rx="1.7" ry="0.8" transform="rotate(143 224.6 171.9)"/><ellipse cx="221.1" cy="182.7" rx="1.7" ry="0.9" transform="rotate(66 221.1 182.7)"/><ellipse cx="220.5" cy="197.3" rx="2.2" ry="1.1" transform="rotate(146 220.5 197.3)"/><ellipse cx="221.2" cy="210.6" rx="2.7" ry="1.4" transform="rotate(34 221.2 210.6)"/><ellipse cx="223.5" cy="221.1" rx="2.2" ry="1.1" transform="rotate(59 223.5 221.1)"/><ellipse cx="230.6" cy="18.7" rx="1.8" ry="0.9" transform="rotate(83 230.6 18.7)"/><ellipse cx="233.4" cy="29.8" rx="2.7" ry="1.3" transform="rotate(79 233.4 29.8)"/><ellipse cx="234.1" cy="44.3" rx="2.2" ry="1.1" transform="rotate(133 234.1 44.3)"/><ellipse cx="230.7" cy="55.3" rx="2.0" ry="1.0" transform="rotate(138 230.7 55.3)"/><ellipse cx="231.3" cy="64.0" rx="1.0" ry="0.5" transform="rotate(147 231.3 64.0)"/><ellipse cx="234.5" cy="98.8" rx="2.2" ry="1.1" transform="rotate(128 234.5 98.8)"/><ellipse cx="230.8" cy="115.4" rx="1.7" ry="0.8" transform="rotate(105 230.8 115.4)"/><ellipse cx="236.3" cy="128.7" rx="1.1" ry="0.6" transform="rotate(60 236.3 128.7)"/><ellipse cx="230.4" cy="141.5" rx="1.4" ry="0.7" transform="rotate(47 230.4 141.5)"/><ellipse cx="232.2" cy="152.6" rx="2.0" ry="1.0" transform="rotate(92 232.2 152.6)"/><ellipse cx="230.8" cy="160.6" rx="2.6" ry="1.3" transform="rotate(144 230.8 160.6)"/><ellipse cx="232.3" cy="171.9" rx="0.9" ry="0.5" transform="rotate(97 232.3 171.9)"/><ellipse cx="233.7" cy="185.9" rx="2.0" ry="1.0" transform="rotate(66 233.7 185.9)"/><ellipse cx="231.8" cy="201.0" rx="2.0" ry="1.0" transform="rotate(9 231.8 201.0)"/><ellipse cx="234.2" cy="209.3" rx="2.0" ry="1.0" transform="rotate(58 234.2 209.3)"/><ellipse cx="236.1" cy="220.5" rx="2.3" ry="1.1" transform="rotate(144 236.1 220.5)"/><ellipse cx="233.7" cy="237.1" rx="1.7" ry="0.9" transform="rotate(158 233.7 237.1)"/></g><path d="M240 0L0 240" stroke="currentColor"/></svg><p><b>Cotton or cork top</b>A soft cushion in 100% cotton fabric, or a hard cork surface.</p></li>
+</ul>
+</section>
+
+<!--J-->
+<style>
+.made{position:relative;width:var(--wide);margin-left:calc(var(--cx) - var(--wide)/2);padding:36px 0 156px;display:grid;grid-template-columns:1fr 1fr;gap:60px;text-align:center}
+.made h2{margin:0;font-weight:500;font-size:48px;line-height:60px;letter-spacing:-.02em;text-wrap:balance}
+.made p{margin:12px auto 0;max-width:21em;text-wrap:balance;font-size:22px;line-height:36px;color:rgb(255 250 241/.8)}
+@media(max-width:1139px){.made h2{font-size:36px;line-height:48px}.made p{font-size:20px;line-height:30px}}
+@media(max-width:760px){.made{grid-template-columns:1fr;padding-bottom:120px}}
+</style>
+<section class="made" aria-label="How it works"><div><h2>No screws and no tools</h2><p>Your first Morpho arrives ready to use. The next one just slides into it.</p></div>
+<div><h2>Made when you ask for it</h2><p>No warehouse, no leftovers.</p></div></section>
+
+<!--/J-->
+<style>
+/* The sheet turns over: light paper, black ink. First the word, then three figures counted in modules. */
+.why{--ink:#000;--paper:#fffaf1;color:var(--ink);background:var(--paper);position:relative;padding-top:120px}
+.why::before{content:"";position:absolute;left:0;right:0;height:18.93px;background:inherit;--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 39.97'%3E%3Cpath d='M380.0 9.1L378.2 9.6L376.7 10.9L376.2 12.0L375.9 13.8L373.0 20.4L368.3 26.0L364.5 29.0L360.2 31.2L355.5 32.6L350.7 33.0L345.7 32.5L326.3 27.0L316.5 25.6L306.5 25.0L296.8 25.4L286.9 26.7L277.1 29.2L266.6 32.9L263.8 32.8L262.2 32.1L260.3 30.0L259.8 28.2L259.8 26.4L260.4 24.6L261.6 23.2L265.9 20.4L268.5 17.7L269.9 14.3L270.1 9.6L268.8 6.1L265.8 2.4L263.0 0.8L259.5 0.0L255.7 0.3L242.5 5.2L224.3 10.1L205.9 12.9L193.2 13.6L180.7 13.4L162.0 11.2L143.7 7.0L124.7 0.3L121.1 0.0L118.3 0.5L116.9 1.1L113.1 3.8L111.3 6.5L110.2 9.8L110.3 13.1L112.1 17.8L114.4 20.5L118.8 23.2L119.9 24.6L120.6 26.4L120.4 29.1L119.5 30.8L118.2 32.1L116.5 32.8L113.9 32.9L103.7 29.3L94.0 26.8L78.5 25.1L68.5 25.2L58.9 26.1L48.7 28.3L36.9 32.1L32.1 33.0L24.6 32.5L19.8 31.0L15.5 28.8L11.6 25.8L8.3 22.0L5.7 17.8L3.4 10.9L1.9 9.6L0.0 9.1L0.0 40.0L380.0 40.0Z'/%3E%3C/svg%3E");-webkit-mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x;mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x}
+.why::before{bottom:calc(100% - 1px)}
+.why h2,.why>p{margin:0 auto;width:var(--wide)}
+.why h2{display:flex;justify-content:space-between;font-weight:500;font-size:calc(var(--wide)*.1);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.why>p{margin-top:36px;font-size:28px;line-height:36px;text-align:center}
+.why .root{display:block;width:var(--wide);margin:0 auto 24px;text-align:center;font-size:24px;line-height:36px}.why .root i{font-weight:700}
+.cause{width:var(--wide);margin:0 auto;padding:180px 0 60px;text-align:right}.cause p{margin:0 0 0 auto;max-width:17em;font-weight:500;font-size:clamp(36px,4.6vw,66px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}.cause small{display:block;margin-top:24px;font-size:16px;line-height:24px;color:rgb(0 0 0/.68)}
+.facts{width:var(--wide);margin:0 auto;padding:60px 0 132px}
+.fact{min-height:72vh;min-height:72svh;display:flex;flex-direction:column;justify-content:center;gap:60px}
+.fact>div{display:grid;grid-template-columns:auto minmax(0,440px);justify-content:end;align-items:end;gap:24px 48px}
+.fact b{font-weight:500;font-size:clamp(72px,11vw,168px);line-height:.9;letter-spacing:-.04em;white-space:nowrap}
+.fact p{margin:0;font-size:24px;line-height:36px}.fact small{display:block;margin-top:12px;font-size:16px;line-height:24px;color:rgb(0 0 0/.68)}
+.fact svg{display:block;width:100%;height:auto;max-height:46vh;overflow:visible}
+.cause+svg+.facts{padding-top:0}.weight{min-height:0;padding:36px 0 120px}.weight>div{justify-content:start}
+.fact use{fill:var(--paper);stroke:#000;stroke-width:1.25}
+.fact use.on{fill:#000;transition:fill .35s calc(var(--i)*70ms + .25s)}.fact.wait use.on{fill:var(--paper)}
+.why .end{text-wrap:balance;width:var(--wide);margin:0 auto;padding-bottom:180px;text-align:center;font-size:48px;line-height:60px;letter-spacing:-.02em;font-weight:500}
+@media(max-width:890px){.cause{padding:108px 0 24px;text-align:left}.cause p{margin:0}.fact{min-height:0;padding:66px 0;gap:36px}.weight{padding-top:30px}.fact>div{grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:18px}.fact p{font-size:20px;line-height:30px}.facts{padding:24px 0 48px}.why .end{font-size:32px;line-height:42px;padding-bottom:120px}}
+@media(max-width:560px){.why{padding-top:84px}.why h2{flex-direction:column;font-size:calc(var(--wide)*.288);line-height:1}.why>p{margin-top:30px;font-size:22px;line-height:30px;text-align:left}.why .root{text-align:left;font-size:20px;margin-bottom:12px}.fact b{font-size:calc(var(--wide)*.155)}.why .end{text-align:left}}
+@media(prefers-reduced-motion:reduce){.fact use.on{transition:none}}
+</style>
+<section class="why" aria-labelledby="why">
+<small class="root">From the Latin <i lang="la">mobilis</i></small>
+<h2 id="why"><span lang="pt">Móvel.</span> <span lang="fr">Meuble.</span> <span lang="de">Möbel.</span></h2>
+<p>In much of Europe, the word for furniture means movable. Ours is.</p>
+<div class="cause"><p>Furniture is often thrown away when people move, even when it still works.</p><small>European Commission, draft furniture study, 2026</small></div>
+<svg class="sr" aria-hidden="true"><defs><path id="mod" d="M16.2 -363.3L10.1 -355.5L5.8 -346.6L4 -340.2L2.9 -330.3L3.4 -323.7L5.5 -314.8L7.8 -309.2L12.6 -301.1L15.4 -295.1L17.3 -288.7L18.2 -282.2L18.1 -275.5L17 -269L12.6 -256L11.3 -249.2L10.9 -238.7L12.6 -228.4L14.9 -221.8L17.9 -215.5L21.8 -209.7L26.4 -204.4L34.5 -197.8L40.5 -194.3L47 -191.6L57.8 -188.1L64.8 -184.9L68.5 -182.3L71.5 -179L73.6 -175L74.8 -170.7L75 -166.2L74.1 -161.7L70.9 -155.8L65.9 -151.3L61.8 -149.4L57.3 -148.5L52.9 -148.6L48.6 -149.7L44.1 -151.8L39.1 -153.4L31.3 -154.2L26.1 -153.5L21.1 -151.8L14.3 -147.8L10.5 -144.2L7.4 -140L4.3 -132.8L3.3 -127.6L3.2 -122.4L4.9 -114.7L8.6 -107.7L12 -103.7L16 -100.4L23.1 -96.9L30.8 -95.3L36 -95.5L41.2 -96.5L46 -98.5L50.5 -101.3L54.4 -104.9L57.5 -109L62.6 -120.3L65.3 -123.9L68.8 -126.8L74.9 -129.4L79.3 -130L83.8 -129.5L90.1 -126.7L93.5 -123.8L96.2 -120.2L98 -116L98.7 -111.6L98.4 -107.1L96.6 -101.2L91.4 -90.2L84.4 -80.3L78.7 -74.5L72.5 -69.4L62.1 -63.2L50.7 -59L42.8 -57.3L28.2 -56.5L20.9 -55L14.3 -51.5L8.9 -46.4L6.2 -42.2L4.3 -37.6L3.3 -32.8L3.5 -25.3L5.7 -18.2L8.3 -14L11.6 -10.2L15.5 -7.2L19.9 -4.9L24.6 -3.5L32.1 -3L37 -3.9L48.9 -7.7L58.7 -9.8L68.7 -10.8L78.7 -10.9L93.7 -9.2L103.5 -6.7L113.8 -3.1L116.5 -3.2L118.2 -3.9L119.6 -5.2L120.4 -6.9L120.6 -9.6L119.9 -11.4L118.8 -12.8L114.2 -15.6L112 -18.1L110.2 -22.9L110.2 -26.4L111.3 -29.7L113.3 -32.5L117.5 -35.3L120.9 -36L124.5 -35.7L143.8 -28.9L162.1 -24.7L180.8 -22.6L193.3 -22.4L205.8 -23.1L224.4 -25.9L242.6 -30.8L255.9 -35.7L259.3 -36L262.8 -35.3L265.9 -33.6L269 -29.7L270.2 -26.4L269.9 -21.3L268.4 -18.1L266.1 -15.6L261.6 -12.8L260.4 -11.4L259.8 -9.6L259.8 -7.8L260.3 -6L262.2 -3.9L263.8 -3.2L266.6 -3.1L276.9 -6.7L286.7 -9.2L296.6 -10.6L306.7 -11L316.7 -10.4L326.6 -8.9L345.8 -3.4L350.7 -3L355.5 -3.4L360.2 -4.8L364.5 -7L368.4 -10L373 -15.6L375.9 -22.3L376.8 -27.1L377.3 -35.2L379.7 -43.1L384 -50.2L390 -56.1L394.7 -59.1L402.5 -62L408 -62.8L418.6 -63.1L426.2 -64.3L433.5 -66.4L440.6 -69.5L447.2 -73.4L453.3 -78.1L461.3 -86.4L465.7 -92.8L470.7 -103.1L472.3 -108.5L472.4 -111.9L470.9 -116.8L468.9 -119.6L464.8 -122.5L461.5 -123.5L456.4 -123.3L453.2 -122.1L450.4 -120.1L447.4 -116L445.8 -111.5L443.1 -106.1L439.5 -101.2L435.2 -97L427.5 -92.2L418.8 -89.5L412.8 -89L406.8 -89.5L400.9 -90.9L395.4 -93.4L390.4 -96.7L386 -100.9L382.3 -105.7L379.6 -111.1L377.7 -116.8L376.9 -122.8L377.6 -131.9L379.3 -137.7L381.9 -143.1L385.4 -147.9L389.7 -152.2L394.7 -155.6L400.1 -158.2L409 -160.3L415 -160.4L421 -159.5L426.7 -157.6L431 -155.5L434.4 -154.7L439.5 -155.2L442.6 -156.6L446.3 -160.1L448.4 -164.8L448.6 -169.9L447.6 -173.2L445.8 -176.1L441.8 -179.3L435.4 -182.3L425.1 -185.6L418.2 -188.5L411.6 -192.2L405.6 -196.7L397.7 -204.8L393.4 -210.9L389.9 -217.5L387.2 -224.5L385.4 -231.8L384.5 -243.1L385.8 -254.3L391.4 -273.2L391.9 -281.7L391.1 -287.4L388.4 -295.5L382 -306.8L379.2 -313.8L377 -324.5L376.7 -335.1L376 -341.4L373.2 -350.5L370.3 -356.1L364.4 -363.6L359.7 -367.8L353 -372.1L344.4 -376.5L335.5 -379.9L326.3 -382.5L312.1 -384.5L302.5 -384.7L293 -383.8L278.9 -380.8L268.1 -377L264.7 -376.7L261.2 -377.4L258.1 -379.1L255.6 -381.7L254 -384.9L253.4 -388.3L253.9 -391.9L255.4 -395.1L257.7 -397.8L262.2 -400.5L263.9 -403.5L264 -405.2L263 -407.6L261.7 -408.8L259.3 -409.7L256.7 -409.3L238.3 -402.9L219.3 -398.6L206.4 -396.9L187 -396.1L173.9 -396.9L154.7 -399.8L142 -402.9L123.7 -409.3L121.1 -409.7L118.6 -408.8L117.4 -407.6L116.6 -406.1L116.4 -403.5L118.1 -400.5L122.6 -397.8L125 -395.1L126.5 -391.9L127 -388.3L126.4 -384.9L124.8 -381.7L122.3 -379.1L119.3 -377.4L115.7 -376.7L112.2 -377L97.4 -381.9L83.8 -384.3L70.1 -384.6L60.9 -383.8L47.5 -380.8L34.6 -375.9L23.7 -369.8Z" vector-effect="non-scaling-stroke"/></defs></svg>
+<div class="facts">
+<div class="fact weight"><div><b>21 kg</b><p>of furniture waste per person, every year, in the EU. That is about the weight of three Morpho frames.<small>European Commission, draft furniture study, 2026</small></p></div><svg viewBox="-4 -428 1260 436" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:2" class="on"/><use href="#mod" x="760" y="0" style="--i:4" class="on"/></svg></div>
+<div class="fact"><div><b>1 in 10</b><p>is about how much of the furniture the EU buys gets recycled.<small>European Commission, draft furniture study, 2026</small></p></div><svg viewBox="-4 -428 3904 436" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:1"/><use href="#mod" x="760" y="0" style="--i:2"/><use href="#mod" x="1140" y="0" style="--i:3"/><use href="#mod" x="1520" y="0" style="--i:4"/><use href="#mod" x="1900" y="0" style="--i:5"/><use href="#mod" x="2280" y="0" style="--i:6"/><use href="#mod" x="2660" y="0" style="--i:7"/><use href="#mod" x="3040" y="0" style="--i:8"/><use href="#mod" x="3420" y="0" style="--i:9"/></svg></div>
+</div>
+<p class="end">Homes change. Furniture should too.</p>
+</section>
+
+<!--J-->
+<style>
+/* Real pieces, small: the film of the printed scale models. Its wall is the colour of the room. */
+.many{--ink:#1b1413;color:var(--ink);position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#bdaeaf}
+.many video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.many .words{position:absolute;z-index:1;top:144px;left:calc(var(--cx) - var(--wide)/2);width:var(--wide)}
+.many h2,.proto h2{margin:0;font-weight:500;font-size:clamp(40px,5.4vw,80px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.many p{margin:24px 0 0;font-size:24px;line-height:36px}
+.many small{position:absolute;z-index:1;left:calc(var(--cx) - var(--wide)/2);bottom:40px;font-size:16px}
+.many::before,.proto::before{content:"";position:absolute;z-index:1;left:0;right:0;height:18.93px;--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 39.97'%3E%3Cpath d='M380.0 9.1L378.2 9.6L376.7 10.9L376.2 12.0L375.9 13.8L373.0 20.4L368.3 26.0L364.5 29.0L360.2 31.2L355.5 32.6L350.7 33.0L345.7 32.5L326.3 27.0L316.5 25.6L306.5 25.0L296.8 25.4L286.9 26.7L277.1 29.2L266.6 32.9L263.8 32.8L262.2 32.1L260.3 30.0L259.8 28.2L259.8 26.4L260.4 24.6L261.6 23.2L265.9 20.4L268.5 17.7L269.9 14.3L270.1 9.6L268.8 6.1L265.8 2.4L263.0 0.8L259.5 0.0L255.7 0.3L242.5 5.2L224.3 10.1L205.9 12.9L193.2 13.6L180.7 13.4L162.0 11.2L143.7 7.0L124.7 0.3L121.1 0.0L118.3 0.5L116.9 1.1L113.1 3.8L111.3 6.5L110.2 9.8L110.3 13.1L112.1 17.8L114.4 20.5L118.8 23.2L119.9 24.6L120.6 26.4L120.4 29.1L119.5 30.8L118.2 32.1L116.5 32.8L113.9 32.9L103.7 29.3L94.0 26.8L78.5 25.1L68.5 25.2L58.9 26.1L48.7 28.3L36.9 32.1L32.1 33.0L24.6 32.5L19.8 31.0L15.5 28.8L11.6 25.8L8.3 22.0L5.7 17.8L3.4 10.9L1.9 9.6L0.0 9.1L0.0 40.0L380.0 40.0Z'/%3E%3C/svg%3E");-webkit-mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x;mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x}
+.many::before{top:-1px;background:#fffaf1;rotate:180deg}
+/* The working sheet: the first full size piece beside its title block. */
+.proto{position:relative;width:100%;padding:132px 0}
+.proto::before{bottom:calc(100% - 1px);background:#000}
+.proto .in{width:var(--wide);margin-left:calc(var(--cx) - var(--wide)/2);display:grid;grid-template-columns:minmax(0,1fr) 361px;gap:59px;align-items:start}
+.proto figure{position:relative;margin:0;aspect-ratio:4/3;background:#222;overflow:hidden}.proto video{width:100%;height:100%;object-fit:cover;display:block}
+.proto .block{border:1px solid var(--ink);background:#000}
+.proto h2{font-size:48px;line-height:119px;padding:0 24px;border-bottom:1px solid var(--ink)}
+.proto dl{margin:0}.proto dl div{display:grid;grid-template-columns:119px 1fr;border-bottom:1px solid rgb(255 250 241/.35);line-height:24px;font-size:18px}
+.proto dl div:last-child{border:0}.proto dt,.proto dd{margin:0;padding:18px 12px 17px 24px}.proto dt{color:rgb(255 250 241/.7)}.proto dd{border-left:1px solid rgb(255 250 241/.35)}
+.proto .in>div>p{margin:30px 0 0;font-size:20px;line-height:30px;color:rgb(255 250 241/.85)}
+.proto .go{margin-top:30px;background:var(--ink);color:#000}.proto .go:hover{background:#fff}
+@media(max-width:1000px){.proto .in{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media(max-aspect-ratio:1/1){.many video{object-position:50% 40%}}
+@media(max-width:560px){.many .words{top:108px}.many p{font-size:20px;line-height:30px;margin-top:14px}.many small{bottom:26px}.proto{padding:96px 0}.proto h2{font-size:40px;line-height:95px}}
+</style>
+<section class="many" aria-labelledby="many">
+<div class="words"><h2 id="many">From a studio to a full house</h2><p>Start with one. Add when life does.</p></div>
+<video muted loop playsinline preload="none" data-film="many" aria-label="Small printed Morpho modules join, stack and part into benches, shelves and towers"></video>
+<small>Filmed with 3D printed scale models</small>
+</section>
+
+<section class="proto" aria-labelledby="proto"><div class="in">
+<figure><video muted loop playsinline preload="none" data-film="proto" aria-label="Hands put the full size prototype together: drawer, front panel, cushion"></video>
+</figure>
+<div><div class="block"><h2 id="proto">Prototype 01</h2>
+<dl><div><dt>Piece</dt><dd>Morpho Vault</dd></div><div><dt>Scale</dt><dd>1:1</dd></div><div><dt>Size</dt><dd>47.5 × 38 × 44 cm</dd></div><div><dt>Made</dt><dd>Early 2026</dd></div><div><dt>Status</dt><dd>Not for sale yet</dd></div></dl></div>
+<p>Printed in parts, at full size, to test the shape and the fit. The panels are foam for now. Cork comes next.</p>
+<a class="go" href="#talk" data-topic="waitlist">Join the waitlist</a></div>
+</div></section>
+
+<!--/J-->
+<style>
+/* Two rooms of their own: real cork, then the room of the film at night. Each locks into the one before with the edge of the modules. */
+.who,.talk{position:relative;--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 39.97'%3E%3Cpath d='M380.0 9.1L378.2 9.6L376.7 10.9L376.2 12.0L375.9 13.8L373.0 20.4L368.3 26.0L364.5 29.0L360.2 31.2L355.5 32.6L350.7 33.0L345.7 32.5L326.3 27.0L316.5 25.6L306.5 25.0L296.8 25.4L286.9 26.7L277.1 29.2L266.6 32.9L263.8 32.8L262.2 32.1L260.3 30.0L259.8 28.2L259.8 26.4L260.4 24.6L261.6 23.2L265.9 20.4L268.5 17.7L269.9 14.3L270.1 9.6L268.8 6.1L265.8 2.4L263.0 0.8L259.5 0.0L255.7 0.3L242.5 5.2L224.3 10.1L205.9 12.9L193.2 13.6L180.7 13.4L162.0 11.2L143.7 7.0L124.7 0.3L121.1 0.0L118.3 0.5L116.9 1.1L113.1 3.8L111.3 6.5L110.2 9.8L110.3 13.1L112.1 17.8L114.4 20.5L118.8 23.2L119.9 24.6L120.6 26.4L120.4 29.1L119.5 30.8L118.2 32.1L116.5 32.8L113.9 32.9L103.7 29.3L94.0 26.8L78.5 25.1L68.5 25.2L58.9 26.1L48.7 28.3L36.9 32.1L32.1 33.0L24.6 32.5L19.8 31.0L15.5 28.8L11.6 25.8L8.3 22.0L5.7 17.8L3.4 10.9L1.9 9.6L0.0 9.1L0.0 40.0L380.0 40.0Z'/%3E%3C/svg%3E")}
+.who::before,.talk::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:18.93px;background:inherit;-webkit-mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x;mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x}
+.who{--ink:#160e06;color:var(--ink);background:#cea578;padding:132px calc(50vw - var(--wide)/2) 180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px 60px;align-items:start}
+.who h2{margin:0;font-weight:500;font-size:clamp(46px,6.6vw,96px);line-height:1;letter-spacing:-.03em}
+.who p{margin:36px 0 0;max-width:26em;font-size:24px;line-height:36px}
+.who .next-up{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;border-top:1.5px solid var(--ink);padding-top:36px}
+.who h3{margin:0;font-weight:500;font-size:48px;line-height:54px;letter-spacing:-.02em}
+.who .next-up p{margin:0 0 24px}
+.go{display:inline-flex;align-items:center;min-height:60px;padding:0 32px;border:0;border-radius:24px;background:var(--ink);color:#fffaf1;font:inherit;font-size:20px;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.go:active{scale:.98}.who .go:hover{background:#3a2716}
+/* The two of them, side by side, each above their own words. */
+.who .open{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:start}.who .open p{margin:0}.who .open h2{margin-top:-.08em}
+.one img{display:block;width:min(420px,100%);height:auto;aspect-ratio:1;border-radius:50%}
+.who .one h3{margin-top:36px}.who .one p{margin-top:12px}
+.talk{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:180px calc(50vw - var(--wide)/2) 36px;background-color:#0b0a08;color:var(--ink)}
+.talk .room{position:absolute;inset:0;overflow:hidden}
+.talk .room img{position:absolute;right:0;top:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.talk .room::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0a08,rgb(11 10 8/0) 26%),linear-gradient(90deg,rgb(11 10 8/.94) 22%,rgb(11 10 8/.62) 52%,rgb(11 10 8/.08) 82%),linear-gradient(0deg,rgb(11 10 8/.9),rgb(11 10 8/0) 20%)}
+.talk form,.talk footer,.talk h2{position:relative}
+.talk h2{margin:0;font-weight:500;font-size:clamp(46px,6.6vw,96px);line-height:1;letter-spacing:-.03em}
+.talk form{display:grid;gap:28px;width:min(540px,100%);margin:48px 0 96px;font-size:18px}
+.talk fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.talk fieldset label{display:grid;place-items:center;min-height:44px;padding:0 18px;border:1px solid rgb(255 250 241/.5);border-radius:18px;cursor:pointer;transition:background-color .2s,color .2s}
+.talk fieldset label:hover{border-color:var(--ink)}.talk fieldset label:has(:checked){background:var(--ink);color:#000;border-color:var(--ink)}
+.talk fieldset label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.field{display:grid;gap:4px;color:rgb(255 250 241/.8)}
+.field input,.field textarea{width:100%;border:0;border-bottom:1.5px solid rgb(255 250 241/.6);border-radius:0;background:none;color:var(--ink);font:inherit;font-size:22px;padding:10px 0;resize:none}
+.field textarea{height:112px;line-height:30px}.field :focus{outline:0;border-color:var(--ink);box-shadow:0 1.5px 0 var(--ink)}
+.talk .go{justify-self:start;background:var(--ink);color:#000}.talk .go:hover{background:#fff}
+.soon{margin:0;max-width:30em;line-height:27px;color:rgb(255 250 241/.8)}.talk form:not(.short) .soon,.talk form.short [for=note]{display:none}
+.said{margin:0;min-height:1.4em}.fine{margin:0;font-weight:400;font-size:15px;line-height:24px;color:rgb(255 250 241/.75)}.fine a{color:inherit;text-underline-offset:3px}
+.talk a{color:inherit;text-underline-offset:5px}
+.talk .links{display:flex;gap:28px}
+.talk footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px}
+@media(max-width:890px){.who{grid-template-columns:minmax(0,1fr);padding-top:108px;padding-bottom:132px;gap:60px}.who .open{display:block}.who .open p{margin-top:24px}.one img{width:min(300px,100%)}.who .one h3{margin-top:24px}.who .one p{margin-top:8px}.who .next-up{display:block}.who p{font-size:20px;line-height:30px;margin-top:24px}.who h3{font-size:36px;line-height:42px}.who .next-up p{margin:20px 0 28px}
+.talk{padding-top:132px}.talk .room img{object-position:62% 40%}.talk .room::after{background:linear-gradient(#0b0a08,rgb(11 10 8/.78) 40%,rgb(11 10 8/.86))}.talk form{margin:36px 0 72px}}
+</style>
+<section class="who" id="who" aria-labelledby="who-h">
+<div class="open"><h2 id="who-h">Who are we?</h2>
+<p>We are two people in Espinho, by the sea in Portugal. Cheap furniture is made to be replaced. Luxury furniture is made to be looked at. We draw for the people who live with it.</p></div>
+<div class="one"><img src="miguel.jpg" alt="Miguel, smiling, in round glasses" width="840" height="840" loading="lazy"><h3>Miguel</h3>
+<p>Miguel is an architect and the designer of Morpho. He draws every curve, prints the models on our own machine and tries the joints by hand until one piece slides into the next.</p></div>
+<div class="one"><img src="ana.jpg" alt="Ana, smiling, looking to the side" width="840" height="840" loading="lazy"><h3>Ana</h3>
+<p>Ana comes from communication, social media and content. She gives Bijutsow its voice, plans how people get to know it and looks after who we speak to.</p></div>
+<div class="next-up"><h3>One day, our own pellets, made from city and sea waste</h3>
+<div><p>Today we print with new PETG. Getting there takes labs, councils, beach cleaners and stubborn people. If that is you, come along.</p>
+<a class="go" href="#talk" data-topic="pellets">Help us get there</a></div></div>
+</section>
+
+<section class="talk" id="talk" aria-labelledby="talk-h">
+<div class="room"><img src="room.jpg" alt="" loading="lazy" width="1920" height="1080"></div>
+<div><h2 id="talk-h">Talk with us</h2>
+<form novalidate name="contact" method="POST" data-netlify="true" netlify-honeypot="website">
+<input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></p>
+<fieldset><legend class="sr">What about?</legend>
+<label><input class="sr" type="radio" name="topic" id="topic-waitlist" value="waitlist" checked>Morpho waitlist</label>
+<label><input class="sr" type="radio" name="topic" id="topic-partners" value="partners">Investors and partners</label>
+<label><input class="sr" type="radio" name="topic" id="topic-press" value="press">Press and shops</label>
+<label><input class="sr" type="radio" name="topic" id="topic-pellets" value="pellets">Pellets from waste</label></fieldset>
+<label class="field" for="mail">Your email<input id="mail" name="email" type="email" autocomplete="email"></label>
+<p class="soon">Morpho is still a prototype. Leave your email and we will write when the first pieces are ready.</p>
+<label class="field" for="note">Your message<textarea id="note" name="message"></textarea></label>
+<button class="go" type="submit">Send message</button>
+<p class="said" role="status"></p>
+<p class="fine">We use your email only to write back to you. <a href="privacy.html">Privacy</a></p>
+</form></div>
+<footer><span>Bijutsow, Portugal</span><span class="links"><a href="https://instagram.com/bijutsow">Instagram</a><a href="https://www.linkedin.com/company/bijutsow/home/">LinkedIn</a><a href="privacy.html">Privacy</a></span></footer>
+</section>
+
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const video=$('video'),bar=$('.bar'),pane=$('.pane'),lens=$('.lens'),hero=$('.hero');
+
+/* Links move the page without writing to the address, so a refresh always starts at the film. */
+history.scrollRestoration='manual';
+if(location.hash&&(self!==top||performance.getEntriesByType('navigation')[0]?.type==='reload')){history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)}
+for(const a of document.querySelectorAll('a[href^="#"]'))a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();const o=$(a.getAttribute('href'));o.scrollIntoView({behavior:still?'auto':'smooth'});o.tabIndex=-1;o.focus({preventScroll:true})});
+
+/* Film */
+if(still){video.autoplay=false;video.pause();video.currentTime=8.9}
+new IntersectionObserver(([e])=>{if(still)return;e.isIntersecting?video.play().catch(()=>{}):video.pause()}).observe(hero);
+// a phone that is saving battery may refuse to start films by itself: the first touch starts the ones in view
+addEventListener('touchend',()=>{if(!still)for(const v of document.querySelectorAll('video')){const b=v.getBoundingClientRect();if(v.paused&&b.bottom>0&&b.top<innerHeight)v.play().catch(()=>{})}},{once:true,passive:true});
+
+/* Liquid glass. Chromium bends what is behind with a displacement map; other browsers keep the frosted glass. */
+const bends=!!navigator.userAgentData?.brands?.some(b=>b.brand==='Chromium');
+const bend=(id,w,h,rim,push,blur)=>{
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),r=h/2;
+ for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k+=4){
+  const px=i+.5,py=j+.5-r,cx=Math.min(Math.max(px,r),w-r),dx=px-cx,l=Math.hypot(dx,py)||1,d=r-l,m=d<0?1:Math.max(0,1-d/rim)**2.2;
+  im.data[k]=127.5-127.5*dx/l*m;im.data[k+1]=127.5-127.5*py/l*m;im.data[k+2]=128;im.data[k+3]=255}
+ x.putImageData(im,0,0);
+ $('#'+id)?.remove();
+ $('#bends').insertAdjacentHTML('beforeend',`<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="${blur}" result="s"/><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="s" in2="m" scale="${push}" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+ return `url(#${id})`};
+const links=[...document.querySelectorAll('.link')];let made='',glassy='';
+const shape=()=>{
+ if(!bar.offsetWidth)return;
+ const w=bar.offsetWidth,h=bar.offsetHeight,key=w+'x'+h+links.map(l=>l.offsetWidth);if(key===made)return;made=key;
+ if(!bends)return;
+ glassy=bend('bend',w,h,24,76,2.2)+' saturate(1.1)';
+ links.forEach((l,i)=>l.offsetWidth&&(l.bend=bend('lens'+i,l.offsetWidth,48,15,44,.3)))};
+links.forEach(l=>{
+ const on=()=>{if(!bar.classList.contains('glass'))return;const fresh=!lens.classList.contains('on');if(fresh)lens.style.transition='opacity .18s';
+  lens.style.width=l.offsetWidth+'px';lens.style.transform=`translateX(${l.offsetLeft}px)`;if(l.bend)lens.style.backdropFilter=l.bend;
+  if(fresh){lens.offsetWidth;lens.style.transition=''}lens.classList.add('on')};
+ const off=()=>lens.classList.remove('on');
+ l.onpointerenter=e=>e.pointerType==='mouse'&&on();l.onfocus=()=>l.matches(':focus-visible')&&on();l.onpointerleave=l.onblur=off});
+/* The end of the film: the bar gathers into glass and the sheet comes up, both tied to the scroll. */
+const sheet=$('.sheet'),soft=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+const rise=$('.rise');let ruled='';
+const paper=()=>{                                              // the squared paper that climbs over the film on phones
+ if(getComputedStyle(rise).display==='none')return;
+ const W=document.documentElement.clientWidth,h=Math.round(hero.offsetHeight*(innerWidth<innerHeight?.64:.46)/60)*60,d=Math.min(3,devicePixelRatio||1),key=[W,h,d].join();if(key===ruled)return;ruled=key;
+ rise.width=W*d;rise.height=h*d;rise.style.width=W+'px';rise.style.height=h+'px';
+ const g=rise.getContext('2d'),x0=Math.floor(W/2)%60;g.scale(d,d);g.fillStyle='#000';g.fillRect(0,0,W,h);
+ for(const[c,a]of[[12,.036],[60,.11]]){g.fillStyle=`rgba(255,250,241,${a})`;for(let x=x0%c;x<W;x+=c)g.fillRect(x,0,1,h);for(let y=0;y<h;y+=c)g.fillRect(0,y,W,1)}
+ const f=g.createLinearGradient(0,0,0,h);[[0,0],[.12,.08],[.35,.36],[.6,.68],[.82,.92],[1,1]].forEach(([p,a])=>f.addColorStop(p,`rgba(0,0,0,${a})`));
+ g.globalCompositeOperation='destination-in';g.fillStyle=f;g.fillRect(0,0,W,h)};
+const middle=()=>document.documentElement.style.setProperty('--cx',Math.floor(document.documentElement.clientWidth/2)+'px');
+const place=()=>{
+ const H=hero.offsetHeight,p=soft((scrollY-H*.62)/(H*.3));
+ bar.style.setProperty('--p',p.toFixed(4));bar.classList.toggle('glass',p>.97);if(bends)pane.style.setProperty('--bend',p>.995?glassy:'blur(2.2px) saturate(1.1)');if(p<=.97)lens.classList.remove('on');
+ const y=bar.offsetTop+bar.offsetHeight/2;bar.classList.toggle('day',['.why','.many','.who'].some(q=>{const w=$(q).getBoundingClientRect();return w.top<y&&w.bottom>y}));
+ const up=soft(scrollY/(H*.14)).toFixed(3);sheet.style.setProperty('--rise',up);rise.style.opacity=up};
+addEventListener('scroll',place,{passive:true});addEventListener('resize',()=>{middle();paper();shape();place()});document.fonts?.ready.then(shape);middle();paper();shape();place();
+
+/* Talk with us. Nothing here can send a message yet, so the form says so and points to where we do answer. */
+const form=$('.talk form'),said=form.querySelector('.said');
+document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{$('#topic-'+a.dataset.topic).checked=true;ask()}));
+const ask=()=>{const w=$('#topic-waitlist').checked;form.classList.toggle('short',w);form.querySelector('.go').textContent=w?'Join the waitlist':'Send message';said.textContent=''};
+form.onchange=e=>{if(e.target.name==='topic')ask()};ask();
+form.onsubmit=e=>{e.preventDefault();const m=$('#mail');
+ if(!m.value.trim()||!m.checkValidity()){said.textContent='Write your email so we can answer you.';m.focus();return}
+ const b=form.querySelector('.go');b.disabled=true;said.textContent='Sending…';const w=$('#topic-waitlist').checked;
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw 0;m.value='';$('#note').value='';said.textContent=w?'You are on the waitlist. We will write when the first pieces are ready.':'Message sent. We will answer by email.'}).catch(()=>{said.innerHTML='That did not go through. Try again, or write to us on <a href="https://instagram.com/bijutsow">Instagram</a>.'}).finally(()=>{b.disabled=false})};
+const hot=window.claude?.hot,keep=['mail','note'];hot?.snapshot?.(()=>Object.fromEntries(keep.map(i=>[i,$('#'+i).value])));hot?.ready?.(d=>{for(const i of keep)if(d?.[i])$('#'+i).value=d[i]});
+
+/* The drawing. morpho.json holds the CAD meshes of the eight parts, already reduced to what this view can see:
+   faces (to hide what is behind them and to carry the hatching) and lines (edges and outlines). Units: millimetres. */
+const take=$('.take'),cvs=take.querySelector('canvas'),pull=$('.pull');
+const SEQ={
+ vista:{parts:['body','back','front','pillow'],at:{pillow:[0,.5],lift:[.5,1]},thin:{pillow:[0,2/3],lift:[2/3,1]},words:[[.02,'Drag to take it apart'],['pillow','The cushion slides off'],[2,'The cork panels lift out']]},
+ vault:{parts:['body','drawer','back','front','pillow'],at:{pillow:[0,.5],open:[.5,.75],lift:[.75,1]},thin:{pillow:[0,1/3],open:[1/3,2/3],lift:[2/3,1]},words:[[.02,'Drag to take it apart'],['pillow','The cushion slides off'],['open','The drawer opens with its panel'],[2,'The cork panels lift out']]}};
+const steps=w=>SEQ[w].thin;
+/* The ruler has twelve cells. Six take the piece apart and put it back, one step a cell; in the other six it is joined by five more. */
+const JOIN=.5,crowd=t=>{const c=Math.max(0,(t-JOIN)*12);return c<2?c/2:1+(c-2)/4};
+const RISE=200,OPEN=250,SPAN=[0,475.4,-20,360,0,439.5];
+/* One canvas that can draw any set of parts, each moved by its own vector, with exact hidden lines. */
+const engine=(cvs,data,ink,paper)=>{
+ const gl=cvs.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});if(!gl)return null;
+ const un=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+ const cy=Math.cos(data.yaw),sy=Math.sin(data.yaw),cp=Math.cos(data.pitch),sp=Math.sin(data.pitch);
+ const R=[cy,sy,0],U=[-sp*sy,sp*cy,cp],D=[sy*cp,-cy*cp,sp],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const prog=(vs,fs)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);const u={};return{p,u:n=>u[n]??=gl.getUniformLocation(p,n)}};
+ const VIEW=`uniform vec3 R,U,D,move;uniform vec2 mid,half_;uniform float zoom;
+ vec3 see(vec3 q){return vec3((dot(q,R)-mid.x)*zoom/half_.x,(dot(q,U)-mid.y)*zoom/half_.y,-dot(q,D)/6000.);}`;
+ const face=prog(VIEW+`layout(location=0) in vec3 a;out vec3 o;void main(){o=a*.02;gl_Position=vec4(see(o+move),1);}`,
+ `in vec3 o;uniform vec3 R,U,D;uniform vec3 ink,paper;uniform int kind;uniform float zoom,show;out vec4 c;
+ float line(float x,float gap,float w){float d=abs(fract(x/gap)-.5)*gap*zoom;return smoothstep(w+.55,w-.55,d);}
+ float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+ void main(){
+  vec3 n=normalize(cross(dFdx(o),dFdy(o)));if(dot(n,D)<0.)n=-n;
+  vec2 q=vec2(dot(o,R),dot(o,U));                       /* the paper, moving with the part */
+  vec2 y=normalize(vec2(R.y,U.y));float along=dot(q,vec2(-y.y,y.x));
+  float dark=clamp(.62-dot(n,normalize(vec3(-.25,-.45,.86)))*.75,0.,1.),h=0.;
+  bool front=n.y<-.9,side=abs(n.y)<.3;
+  if(kind==0){                                          /* PETG: cut faces hatched at 45; every other face shows the printed layers, stacked along the depth, so the lines follow the profile (one line per 10 mm, ten printed layers) */
+   if(front)h=line(q.x+q.y,5.2,.55)*.75;
+   else{float l=o.y/10.,e=max(length(vec2(dFdx(l),dFdy(l))),1e-4),d=abs(fract(l)-.5)/e,w=mix(.15,.4,dark);h=smoothstep(w+.55,w-.55,d)*mix(.12,.36,smoothstep(.1,.6,dark))*smoothstep(.75,.4,e);}
+  }else if(kind==1||kind==3){                           /* cork: grains, on the panels' faces and all over the drawer */
+   if(front||kind==3){vec2 g=q/6.2,i=floor(g);float r=rnd(i);vec2 k=vec2(rnd(i+7.),rnd(i+13.))*.6+.2;float a=r*6.283;vec2 d=(g-i-k)*6.2;d=mat2(cos(a),-sin(a),sin(a),cos(a))*d;
+    h=smoothstep(.6,-.6,(length(d*vec2(1.,2.2))-mix(.5,1.7,rnd(i+3.)))*zoom)*step(.25,r)*.8;}
+   else h=line(along,4.,.35)*.4*step(.3,dark);
+  }else if(kind==2){                                    /* cushion: woven */
+   vec2 g=q/7.,i=floor(g);bool odd=mod(i.x+i.y,2.)>.5;vec2 f=fract(g)-.5;vec2 e=odd?f:f.yx;
+   h=smoothstep(.5,-.5,(abs(e.y)*7.-.4)*zoom)*step(abs(e.x),.34)*mix(.34,.8,smoothstep(.2,.7,dark));
+  }
+  c=vec4(mix(paper,ink,h)*show,show);}`);
+ const edge=prog(VIEW+`layout(location=0) in vec3 a;layout(location=1) in vec3 b;uniform float w;out float s;
+ void main(){vec4 A=vec4(see(a*.02+move),1),B=vec4(see(b*.02+move),1);vec2 d=(B.xy-A.xy)*half_;float l=length(d);d=l>1e-4?d/l:vec2(1,0);
+  vec2 k=vec2(gl_VertexID%2,gl_VertexID/2);s=k.y*2.-1.;vec4 p=k.x<.5?A:B;p.xy+=(vec2(-d.y,d.x)*s*(w+1.)*.5+d*(k.x*2.-1.)*w*.3)/half_;p.z-=.0006;gl_Position=p;}`,
+ `in float s;uniform vec3 ink;uniform float w,show;out vec4 c;void main(){float a=smoothstep((w+1.)*.5,(w-1.)*.5,abs(s)*(w+1.)*.5)*show;c=vec4(ink*a,a);}`);
+ const buf=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};
+ const mesh={},box={};
+ for(const[k,m]of Object.entries(data.parts)){
+  const v=un(m.v,Int16Array),f=un(m.f,Uint16Array),l=un(m.l,Uint16Array),seg=new Int16Array(l.length*3);l.forEach((j,i)=>seg.set(v.subarray(j*3,j*3+3),i*3));
+  const A=gl.createVertexArray();gl.bindVertexArray(A);buf(gl.ARRAY_BUFFER,v);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.SHORT,false,0,0);buf(gl.ELEMENT_ARRAY_BUFFER,f);
+  const B=gl.createVertexArray();gl.bindVertexArray(B);buf(gl.ARRAY_BUFFER,seg);for(const i of[0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.SHORT,false,12,i*6);gl.vertexAttribDivisor(i,1)}
+  mesh[k]={A,B,f:f.length,l:l.length/2};
+  const b=box[k]=[1e9,-1e9,1e9,-1e9];for(let i=0;i<v.length;i+=3){const q=[v[i]*.02,v[i+1]*.02,v[i+2]*.02],x=dot(q,R),y=dot(q,U);b[0]=Math.min(b[0],x);b[1]=Math.max(b[1],x);b[2]=Math.min(b[2],y);b[3]=Math.max(b[3],y)}}
+ gl.bindVertexArray(null);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ /* parts: [mesh name, [x,y,z]]; z: pixels per millimetre; mx, my: the point of the drawing in the middle of the canvas */
+ const render=(parts,{W,H,z,mx,my,show,pen=1.35})=>{
+  const dpr=Math.min(devicePixelRatio||1,2),cw=Math.round(W*dpr),ch=Math.round(H*dpr);if(cvs.width!==cw||cvs.height!==ch){cvs.width=cw;cvs.height=ch}
+  gl.viewport(0,0,cw,ch);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  for(const P of[face,edge]){
+   gl.useProgram(P.p);gl.uniform3fv(P.u('R'),R);gl.uniform3fv(P.u('U'),U);gl.uniform3fv(P.u('D'),D);gl.uniform3fv(P.u('ink'),ink);
+   gl.uniform2f(P.u('mid'),mx,my);gl.uniform2f(P.u('half_'),cw/2,ch/2);gl.uniform1f(P.u('zoom'),z*dpr);gl.uniform1f(P.u('show'),show);
+   if(P===edge)gl.uniform1f(P.u('w'),pen*dpr);else gl.uniform3fv(P.u('paper'),paper);
+   for(const[n,at]of parts){const m=mesh[n];gl.uniform3fv(P.u('move'),at);
+    if(P===face){gl.uniform1i(P.u('kind'),KIND(n));gl.bindVertexArray(m.A);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);gl.drawElements(gl.TRIANGLES,m.f,gl.UNSIGNED_SHORT,0)}
+    else{gl.depthMask(false);gl.bindVertexArray(m.B);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,m.l);gl.depthMask(true)}}}
+  gl.bindVertexArray(null)};
+ /* how far along the depth a part must slide to leave a canvas of this size */
+ const away=(W,H,z)=>Math.min((W/2/z+420)/Math.abs(R[1]),(H/2/z+620)/Math.abs(U[1]));
+ const bounds=parts=>parts.reduce((a,[n,m])=>{const b=box[n],x=dot(m,R),y=dot(m,U);return[Math.min(a[0],b[0]+x),Math.max(a[1],b[1]+x),Math.min(a[2],b[2]+y),Math.max(a[3],b[3]+y)]},[1e9,-1e9,1e9,-1e9]);
+ return{render,away,bounds,R,U}};
+const KIND=n=>n==='pillow'?2:n.endsWith('body')?0:n.endsWith('drawer')?3:1;
+const mix=(a,b,k)=>a+(b-a)*k,BONE=[1,.98,.945],BLACK=[0,0,0];
+const mark=(fill,line)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -428 504 442"><path fill="${fill}" stroke="${line}" stroke-width="18" stroke-linejoin="round" d="M16.2 -363.3L10.1 -355.5L5.8 -346.6L4 -340.2L2.9 -330.3L3.4 -323.7L5.5 -314.8L7.8 -309.2L12.6 -301.1L15.4 -295.1L17.3 -288.7L18.2 -282.2L18.1 -275.5L17 -269L12.6 -256L11.3 -249.2L10.9 -238.7L12.6 -228.4L14.9 -221.8L17.9 -215.5L21.8 -209.7L26.4 -204.4L34.5 -197.8L40.5 -194.3L47 -191.6L57.8 -188.1L64.8 -184.9L68.5 -182.3L71.5 -179L73.6 -175L74.8 -170.7L75 -166.2L74.1 -161.7L70.9 -155.8L65.9 -151.3L61.8 -149.4L57.3 -148.5L52.9 -148.6L48.6 -149.7L44.1 -151.8L39.1 -153.4L31.3 -154.2L26.1 -153.5L21.1 -151.8L14.3 -147.8L10.5 -144.2L7.4 -140L4.3 -132.8L3.3 -127.6L3.2 -122.4L4.9 -114.7L8.6 -107.7L12 -103.7L16 -100.4L23.1 -96.9L30.8 -95.3L36 -95.5L41.2 -96.5L46 -98.5L50.5 -101.3L54.4 -104.9L57.5 -109L62.6 -120.3L65.3 -123.9L68.8 -126.8L74.9 -129.4L79.3 -130L83.8 -129.5L90.1 -126.7L93.5 -123.8L96.2 -120.2L98 -116L98.7 -111.6L98.4 -107.1L96.6 -101.2L91.4 -90.2L84.4 -80.3L78.7 -74.5L72.5 -69.4L62.1 -63.2L50.7 -59L42.8 -57.3L28.2 -56.5L20.9 -55L14.3 -51.5L8.9 -46.4L6.2 -42.2L4.3 -37.6L3.3 -32.8L3.5 -25.3L5.7 -18.2L8.3 -14L11.6 -10.2L15.5 -7.2L19.9 -4.9L24.6 -3.5L32.1 -3L37 -3.9L48.9 -7.7L58.7 -9.8L68.7 -10.8L78.7 -10.9L93.7 -9.2L103.5 -6.7L113.8 -3.1L116.5 -3.2L118.2 -3.9L119.6 -5.2L120.4 -6.9L120.6 -9.6L119.9 -11.4L118.8 -12.8L114.2 -15.6L112 -18.1L110.2 -22.9L110.2 -26.4L111.3 -29.7L113.3 -32.5L117.5 -35.3L120.9 -36L124.5 -35.7L143.8 -28.9L162.1 -24.7L180.8 -22.6L193.3 -22.4L205.8 -23.1L224.4 -25.9L242.6 -30.8L255.9 -35.7L259.3 -36L262.8 -35.3L265.9 -33.6L269 -29.7L270.2 -26.4L269.9 -21.3L268.4 -18.1L266.1 -15.6L261.6 -12.8L260.4 -11.4L259.8 -9.6L259.8 -7.8L260.3 -6L262.2 -3.9L263.8 -3.2L266.6 -3.1L276.9 -6.7L286.7 -9.2L296.6 -10.6L306.7 -11L316.7 -10.4L326.6 -8.9L345.8 -3.4L350.7 -3L355.5 -3.4L360.2 -4.8L364.5 -7L368.4 -10L373 -15.6L375.9 -22.3L376.8 -27.1L377.3 -35.2L379.7 -43.1L384 -50.2L390 -56.1L394.7 -59.1L402.5 -62L408 -62.8L418.6 -63.1L426.2 -64.3L433.5 -66.4L440.6 -69.5L447.2 -73.4L453.3 -78.1L461.3 -86.4L465.7 -92.8L470.7 -103.1L472.3 -108.5L472.4 -111.9L470.9 -116.8L468.9 -119.6L464.8 -122.5L461.5 -123.5L456.4 -123.3L453.2 -122.1L450.4 -120.1L447.4 -116L445.8 -111.5L443.1 -106.1L439.5 -101.2L435.2 -97L427.5 -92.2L418.8 -89.5L412.8 -89L406.8 -89.5L400.9 -90.9L395.4 -93.4L390.4 -96.7L386 -100.9L382.3 -105.7L379.6 -111.1L377.7 -116.8L376.9 -122.8L377.6 -131.9L379.3 -137.7L381.9 -143.1L385.4 -147.9L389.7 -152.2L394.7 -155.6L400.1 -158.2L409 -160.3L415 -160.4L421 -159.5L426.7 -157.6L431 -155.5L434.4 -154.7L439.5 -155.2L442.6 -156.6L446.3 -160.1L448.4 -164.8L448.6 -169.9L447.6 -173.2L445.8 -176.1L441.8 -179.3L435.4 -182.3L425.1 -185.6L418.2 -188.5L411.6 -192.2L405.6 -196.7L397.7 -204.8L393.4 -210.9L389.9 -217.5L387.2 -224.5L385.4 -231.8L384.5 -243.1L385.8 -254.3L391.4 -273.2L391.9 -281.7L391.1 -287.4L388.4 -295.5L382 -306.8L379.2 -313.8L377 -324.5L376.7 -335.1L376 -341.4L373.2 -350.5L370.3 -356.1L364.4 -363.6L359.7 -367.8L353 -372.1L344.4 -376.5L335.5 -379.9L326.3 -382.5L312.1 -384.5L302.5 -384.7L293 -383.8L278.9 -380.8L268.1 -377L264.7 -376.7L261.2 -377.4L258.1 -379.1L255.6 -381.7L254 -384.9L253.4 -388.3L253.9 -391.9L255.4 -395.1L257.7 -397.8L262.2 -400.5L263.9 -403.5L264 -405.2L263 -407.6L261.7 -408.8L259.3 -409.7L256.7 -409.3L238.3 -402.9L219.3 -398.6L206.4 -396.9L187 -396.1L173.9 -396.9L154.7 -399.8L142 -402.9L123.7 -409.3L121.1 -409.7L118.6 -408.8L117.4 -407.6L116.6 -406.1L116.4 -403.5L118.1 -400.5L122.6 -397.8L125 -395.1L126.5 -391.9L127 -388.3L126.4 -384.9L124.8 -381.7L122.3 -379.1L119.3 -377.4L115.7 -376.7L112.2 -377L97.4 -381.9L83.8 -384.3L70.1 -384.6L60.9 -383.8L47.5 -380.8L34.6 -375.9L23.7 -369.8Z"/></svg>`)}")`;
+
+const draw=data=>{
+ const E=engine(cvs,data,BONE,BLACK);if(!E)return;const boxes={},full=(w,n)=>n==='pillow'?n:w+'_'+n;
+ for(const w in SEQ){const p=SEQ[w].parts,o=SEQ[w].at.open?-OPEN:0,all=m=>p.map(n=>[full(w,n),m[n]||[0,0,0]]);
+  boxes[w]=[E.bounds(all({})),[0,RISE].map(z=>E.bounds(all({back:[0,0,z],front:[0,o,z],drawer:[0,o,0]}).filter(([n])=>n!=='pillow'))).reduce((a,b)=>a.map((v,i)=>i%2?Math.max(v,b[i]):Math.min(v,b[i])))]}
+
+ let which='vista',t=0,show=0,to=1,next=null,last=0,run=0,near=false;
+ const bit=(s,r)=>r?soft((s-r[0])/(r[1]-r[0])):0;
+ /* the measures of a whole piece, as on a drawing: in line with its three edges, folding away as soon as it opens (k: 1 to 0) */
+ const lines=take.querySelector('.size path'),words=[...take.querySelectorAll('.size text')],[X0,X1,Y0,Y1,Z0,Z1]=SPAN;
+ const size=(W,H,z,mx,my,k)=>{
+  const dot=(p,a)=>p[0]*a[0]+p[1]*a[1]+p[2]*a[2],P=(...p)=>[W/2+(dot(p,E.R)-mx)*z,H/2-(dot(p,E.U)-my)*z],n=24,e_=Math.hypot(E.R[0],E.U[0]),side=[35*E.R[0]/e_,-35*E.U[0]/e_];
+  const L=[[P(X0,Y0,Z0),P(X1,Y0,Z0),[0,n]],[P(X1,Y0,Z0),P(X1,Y1,Z0),side],[P(X0,Y0,Z0),P(X0,Y0,Z1),[-24,0]]];let d='';
+  L.forEach(([a,b,o],i)=>{
+   const m=[(a[0]+b[0])/2+o[0],(a[1]+b[1])/2+o[1]],e=q=>[mix(m[0],q[0]+o[0],k),mix(m[1],q[1]+o[1],k)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/l,(b[1]-a[1])/l],T=k?6:0,s=i===2?-1:1;
+   const [f,g]=[e(a),e(b)],w=i===1?-1:1,far=i===1?1.1:1.2,c=[(u[0]-w*u[1])*T*.7,(u[1]+w*u[0])*T*.7];
+   d+=`M${f}L${g}`;for(const[q,h]of[[a,f],[b,g]])d+=`M${h[0]-c[0]} ${h[1]-c[1]}l${2*c[0]} ${2*c[1]}M${q[0]+o[0]*.25} ${q[1]+o[1]*.25}L${q[0]+o[0]*mix(.25,far,k)} ${q[1]+o[1]*mix(.25,far,k)}`;
+   const r=i===2?-90:Math.atan2(u[1],u[0])*57.29578,v=i===2?-10:24;words[i].setAttribute('transform',`translate(${m}) rotate(${r}) translate(0 ${v})`);words[i].style.opacity=Math.max(0,2*k-1)});
+  lines.setAttribute('d',d);lines.style.opacity=Math.min(1,k*3)};
+ /* Joined by five more. Each one slides in along the depth, the only way they lock; the cushions leave before the second row lands.
+    u: 0 one piece, .5 two, 1 three, 1.25 no cushions, 2 six. */
+ const G=380,duo=()=>[which,which==='vista'?'vault':'vista'],come=(u,a,b)=>(1-Math.min(1,Math.max(0,(u-a)/(b-a))))**2;
+ const group=(u,far)=>{const [p,q]=duo(),y=[0,come(u,0,.5),come(u,.5,1),come(u,1.25,1.5),come(u,1.5,1.75),come(u,1.75,2)].map(v=>v*far),list=[];
+  [[p,0,0],[q,1,0],[p,2,0],[q,0,1],[p,1,1],[q,2,1]].forEach(([k,c,r],i)=>{if(y[i]<far*.999)for(const n of['body','back','front'])list.push([k+'_'+n,[c*G,-y[i],r*G]])});
+  for(let c=0;c<3;c++){const s=y[c]+Math.min(1,Math.max(0,(u-1-c*.03)/.19))**2*far;if(u<1.27&&s<far*.999)list.push(['pillow',[c*G,-s,0]]);if(y[c+3]<far*.999)list.push(['pillow',[c*G,-y[c+3],G]])}
+  return list};
+ const paint=()=>{
+  const W=take.clientWidth,H=take.clientHeight;
+  const S=SEQ[which],a=Math.min(1,t/JOIN),s=1-Math.abs(2*a-1),at_=steps(which),lift=bit(s,at_.lift),open=bit(s,at_.open),pr=at_.pillow,off=Math.min(1,Math.max(0,(s-pr[0])/(pr[1]-pr[0])));
+  /* frame: the outermost points of the piece land on vertical lines of the paper and its lowest point on a horizontal one,
+     both when it is whole and when it is fully open */
+  const phone=W<=560,cx=Math.floor(W/2),low=H-(phone?192:216),room=H-180-(phone?96:120);
+  const [A,B]=boxes[which],set=(b,side,cell,room)=>{const w=Math.min(W-side,room*(b[1]-b[0])/(b[3]-b[2])),n=Math.max(2,Math.floor(w/2/cell))*cell*2,z=n/(b[1]-b[0]);return[z,(b[0]+b[1])/2,b[2]]};
+  /* open, the measures are gone, so the piece may use their room and hardly has to shrink */
+  const deep=phone?low:H-156,a0=set(A,phone?120:120,phone?12:60,room),b0=set(B,phone?30:120,12,phone?room:deep-84);b0[0]=Math.min(a0[0],b0[0]);
+  if(t>JOIN){
+   const u=crowd(t),wide=Math.min(W-(phone?30:120),1200),fit=u=>{const b=E.bounds(group(u,1e5));return[Math.min(a0[0],wide/(b[1]-b[0]),(deep-(phone?96:84))/(b[3]-b[2])),(b[0]+b[1])/2,b[2]]};
+   const v=[a0,fit(1),fit(2)],i=u<1?0:1,k=soft(i?(u-1)/.45:u/.9),z=mix(v[i][0],v[i+1][0],k),base=mix(low,deep,soft(u/.5)),mx=mix(v[i][1],v[i+1][1],k)-(cx-W/2)/z,my=mix(v[i][2],v[i+1][2],k)+(base-H/2)/z;
+   size(W,H,z,mx,my,0);
+   E.render(group(u,E.away(W,H,Math.min(z,v[2][0]))+1400),{W,H,z,mx,my,show,pen:mix(1.35,1.1,Math.min(1,u))});return}
+  const k=Math.max(lift,open),base=mix(low,deep,k),z=mix(a0[0],b0[0],k),mx=mix(a0[1],b0[1],k),my=mix(a0[2],b0[2],k)+(base-H/2)/z,dx=(cx-W/2)/z;
+  const gone=E.away(W,H,z)*(off*off*(1.6-.6*off));
+  size(W,H,z,mx-dx,my,t<JOIN/2?show*soft(1-s/.09):0);
+  const at={body:[0,0,0],back:[0,0,lift*RISE],front:[0,-open*OPEN,lift*RISE],drawer:[0,-open*OPEN,0],pillow:[0,-gone,0]};
+  E.render(S.parts.filter(n=>n!=='pillow'||off<1).map(n=>[full(which,n),at[n]]),{W,H,z,mx:mx-dx,my,show})};
+ const loop=now=>{
+  const dt=Math.min(Math.max(0,now-last)/1000,.05);last=now;const goal=pull.value/1000;
+  t+=(goal-t)*(still?1:1-Math.exp(-dt*14));if(Math.abs(goal-t)<.0004)t=goal;
+  show+=Math.sign(to-show)*dt/(next?.16:.5);show=still?to:Math.min(1,Math.max(0,show));if(Math.abs(to-show)<.02)show=to;
+  if(next&&show===0){which=next;next=null;to=1;t=0;ticks()}
+  paint();if(near&&(t!==goal||show!==to))requestAnimationFrame(loop);else run=0};
+ const wake=()=>{if(!run&&near){run=1;last=performance.now();requestAnimationFrame(loop)}};
+ const say=()=>{const v=next||which,g=pull.value/1000,u=crowd(g);if(g>JOIN+.01){pull.setAttribute('aria-valuetext',u<.4?'A second piece slides in':u<.9?'Two pieces joined':u<1.2?'Three pieces joined':u<1.95?'A second row slides in':'Six pieces joined');return}
+  const a=Math.min(1,g/JOIN),s=1-Math.abs(2*a-1),m=steps(v);let x=SEQ[v].words.find(w=>s<(m[w[0]]?.[1]??w[0]))[1];
+  if(a>.5)x=s<.02?'Whole again':{'The cushion slides off':'The cushion slides back','The drawer opens with its panel':'The drawer closes','The cork panels lift out':'The cork panels drop in'}[x];
+  pull.setAttribute('aria-valuetext',x)};
+ const ticks=()=>{const a=steps(next||which),c=[0,...Object.values(a).map(r=>r[1])],all=[...new Set([...[...c,...c.map(x=>2-x)].map(x=>x/2*JOIN),...[1,2,3,4,5,6].map(n=>JOIN+n/12)].map(x=>+x.toFixed(4)))],g=pull.value/1000;
+  /* the thumb is 48px wide, so its centre runs from 24px to 100% - 24px; every mark is one pixel, on a line of the paper */
+  const at=x=>`calc(24px + (100% - 48px)*${x})`,bar=(c,x,y,w,h)=>`linear-gradient(${c},${c}) ${x} ${y}/${w} ${h} no-repeat`;
+  take.style.setProperty('--ticks',[...all.map(x=>{const h=x===.5||x===0||x===1?25:13;return`linear-gradient(var(--ink),var(--ink)) 0 0/0 0 no-repeat,linear-gradient(90deg,transparent ${at(x)},var(--ink) 0 calc(${at(x)} + 1px),transparent 0) 0 ${24-(h-1)/2}px/100% ${h}px no-repeat`}),
+   `linear-gradient(90deg,transparent 24px,var(--ink) 0 ${at(g)},transparent 0) 0 23px/100% 3px no-repeat`].join(','))};
+ take.style.setProperty('--morpho',mark('#000','#fffaf1'));
+ pull.onpointerdown=()=>take.classList.add('used');
+ pull.oninput=()=>{take.classList.add('used');ticks();say();wake()};
+ for(const r of take.querySelectorAll('[name=v]'))r.onchange=()=>{next=r.id===which?null:r.id;to=next?0:1;pull.value=0;ticks();say();wake()};
+ if($('#vault').checked)which='vault';
+ ticks();say();
+ new ResizeObserver(()=>{ticks();say();near&&paint()}).observe(take);
+ new IntersectionObserver(([e])=>{near=e.isIntersecting;wake()},{rootMargin:'10%'}).observe(take)};
+/* The two real films load when they come near and only run while they are seen. */
+document.querySelectorAll('[data-film]').forEach(v=>{
+ const n=v.dataset.film,tall=matchMedia('(max-aspect-ratio:1/1)');let seen=false;
+ const src=()=>{const f=n==='many'?(tall.matches?'many-tall':'many-wide'):n;if(v.dataset.on===f)return;v.dataset.on=f;v.poster=f+'.jpg';v.src=f+'.mp4';if(seen&&!still)v.play().catch(()=>{})};
+ tall.addEventListener('change',()=>v.dataset.on&&src());
+ new IntersectionObserver((l,o)=>{if(l.some(e=>e.isIntersecting)){src();o.disconnect()}},{rootMargin:'100%'}).observe(v);
+ new IntersectionObserver(l=>{seen=l[l.length-1].isIntersecting;if(still)return;seen?v.play().catch(()=>{}):v.pause()},{threshold:.2}).observe(v)});
+/* the modules that count fill in once, when the figure is reached */
+if(!still)document.querySelectorAll('.fact').forEach(f=>{f.classList.add('wait');new IntersectionObserver((l,o)=>{if(l.some(e=>e.isIntersecting)){f.classList.remove('wait');o.disconnect()}},{threshold:.55}).observe(f)});
+
+/* fetched once the reader starts moving, so it never competes with the film */
+const first=()=>{removeEventListener('scroll',first);fetch('morpho.json').then(r=>r.json()).then(j=>{draw(j)}).catch(e=>console.warn(e))};
+scrollY>0?first():addEventListener('scroll',first,{passive:true});
+
+}
+</script>
+</body>
+</html>

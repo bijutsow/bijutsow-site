@@ -1,0 +1,47 @@
+# The site as it goes on bijutsow.com: own fonts, share picture, icon, old addresses sent home. Built from the live page, never edited by hand.
+import re,os,shutil,zipfile
+from fontTools.ttLib import TTFont
+from PIL import Image
+S='/mnt/user-data/outputs/site/'; D='/home/claude/word/dominio/'; shutil.rmtree(D,ignore_errors=True); os.makedirs(D+'fonts')
+s=open(S+'index.html').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:60]); s=s.replace(a,b)
+F=[('Exo',400,'normal','exo-latin-400'),('Exo',500,'normal','exo-latin-500'),('Exo',700,'italic','exo-latin-700i'),('Caveat',600,'normal','caveat-latin-600')]
+css=''
+for fam,w,st,n in F:
+    t=TTFont(f'/root/.fonts/{n}.ttf'); m=set(t.getBestCmap()); miss={c for c in 'Móvel Meuble Möbel’“”€×–é' if ord(c) not in m}; print(n,'missing',miss); t.flavor='woff2'; t.save(D+f'fonts/{n}.woff2')
+    css+=f"@font-face{{font-family:{fam};font-weight:{w};font-style:{st};font-display:swap;src:url(fonts/{n}.woff2) format('woff2')}}\n"
+s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s); s=re.sub(r'<link rel="preconnect"[^>]*>\n','',s); s=re.sub(r'<link href="https://fonts.googleapis[^>]*>\n','',s)
+T='Bijutsow | Morpho, much more than a stool'; X='Morpho is a modular storage stool made of 3D-printed PETG and cork. No screws, no tools: the next one just slides into the first. Made in Portugal, when you ask for it.'
+r('<title>Bijutsow</title>',f'''<title>{T}</title>
+<meta name="description" content="{X}">
+<link rel="canonical" href="https://www.bijutsow.com/">
+<meta name="theme-color" content="#1b1a16">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bijutsow"><meta property="og:url" content="https://www.bijutsow.com/">
+<meta property="og:title" content="{T}"><meta property="og:description" content="{X}">
+<meta property="og:image" content="https://www.bijutsow.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/exo-latin-500.woff2" as="font" type="font/woff2" crossorigin>''')
+# the form: Netlify finds it in the page and keeps what it receives
+r('<form novalidate>','<form novalidate name="contact" method="POST" data-netlify="true" netlify-honeypot="website">\n<input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></p>')
+r('<input id="mail" type="email"','<input id="mail" name="email" type="email"'); r('<textarea id="note">','<textarea id="note" name="message">')
+i=s.index("said.innerHTML='This form is not connected yet"); j=s.index("'}",i)
+s=s[:i]+"""const b=form.querySelector('.go');b.disabled=true;said.textContent='Sending…';const w=$('#topic-waitlist').checked;
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw 0;m.value='';$('#note').value='';said.textContent=w?'You are on the waitlist. We will write when the first pieces are ready.':'Message sent. We will answer by email.'}).catch(()=>{said.innerHTML='That did not go through. Try again, or write to us on <a href="https://instagram.com/bijutsow">Instagram</a>.'}).finally(()=>{b.disabled=false})"""+s[j+1:]
+s=s.replace('<style>\n','<style>\n'+css,1); open(D+'index.html','w').write(s)
+used={f for f in os.listdir(S) if f not in('index.html','privacy.html') and (f in s or f.rsplit('.',1)[0] in('hero-tall','poster-tall','many-wide','many-tall','hero','poster','proto'))}; print('left out',set(os.listdir(S))-used-{'index.html','privacy.html'})
+for f in used: shutil.copy(S+f,D)
+q=open(S+'privacy.html').read(); q=re.sub(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>\n','',q); q=q.replace('<style>\n','<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="canonical" href="https://www.bijutsow.com/privacy.html">\n<style>\n'+css,1).replace('href="index.html"','href="/"'); open(D+'privacy.html','w').write(q)
+i=Image.open(S+'poster.jpg').convert('RGB'); w,h=i.size; H=round(w*630/1200); i.crop((0,(h-H)//2,w,(h-H)//2+H)).resize((1200,630),Image.LANCZOS).save(D+'share.jpg',quality=88)
+m=re.search(r'<(?:path|symbol)[^>]*id="mod"[^>]*>',s).group(0); d=re.search(r' d="([^"]+)"',m) or re.search(r' d="([^"]+)"',s[s.index(m):])
+open(D+'icon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -460 500 500"><rect x="-40" y="-460" width="500" height="500" rx="90" fill="#1b1a16"/><path d="{d.group(1)}" fill="#cea578"/></svg>')
+open(D+'_redirects','w').write('/morpho / 301\n/who-are-we /#who 301\n/circular-vision / 301\n/talk-with-us /#talk 301\n')
+open(D+'_headers','w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n')
+open(D+'robots.txt','w').write('User-agent: *\nAllow: /\n')
+Z='/mnt/user-data/outputs/bijutsow_site.zip'
+with zipfile.ZipFile(Z,'w',zipfile.ZIP_DEFLATED) as z:
+    for a,_,L in os.walk(D):
+        for f in L: z.write(os.path.join(a,f),os.path.relpath(os.path.join(a,f),D))
+print(len(zipfile.ZipFile(Z).namelist()),'files',os.path.getsize(Z)//1000,'kB; ids',[x in s for x in('id="who"','id="talk"')], 'outside',set(re.findall(r'(?:src|href)="(https?://[^"]+)',s)))
