@@ -67,13 +67,13 @@ box-shadow:inset 0 0 0 1px rgb(255 250 241/.12),inset 1px 1.5px 1px rgb(255 250 
 </nav>
 
 <style>
-.hero{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:480px;overflow:hidden}
+.hero{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:300px;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 <header class="hero" id="top">
 <h1 class="sr">Morpho, modular furniture by Bijutsow</h1>
 <video autoplay muted loop playsinline aria-label="Morpho drawn in line, becoming cork, then joining and stacking"></video>
-<script>{const v=document.querySelector('.hero video'),m=matchMedia('(max-aspect-ratio:4/5)'),pick=()=>{const t=m.matches?'-tall':'';v.poster='poster'+t+'.jpg';v.src='hero'+t+'.mp4'};pick();
+<script>{const v=document.querySelector('.hero video'),m=matchMedia('(max-aspect-ratio:1/1)'),pick=()=>{const t=m.matches?'-tall':'';v.poster='poster'+t+'.jpg';v.src='hero'+t+'.mp4'};pick();
 m.onchange=()=>{const t=v.currentTime,p=v.paused;pick();v.currentTime=t;if(!p)v.play().catch(()=>{})}}</script>
 </header>
 
@@ -88,7 +88,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 -webkit-mask:linear-gradient(transparent,rgb(0 0 0/.35) 35%,#000);mask:linear-gradient(transparent,rgb(0 0 0/.35) 35%,#000)}
 /* Phones and upright screens: the same strip, taller, so that it reaches the piece as it does on a wide screen. It is painted once on a canvas (see paper()), with no mask to go wrong. */
 .rise{display:none;position:absolute;z-index:-1;left:0;bottom:100%;pointer-events:none;opacity:0}
-@media(max-aspect-ratio:4/5),(pointer:coarse){.rise{display:block}.sheet::after{display:none}
+@media(max-aspect-ratio:1/1),(pointer:coarse){.rise{display:block}.sheet::after{display:none}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:14%;pointer-events:none;background:linear-gradient(rgb(0 0 0/0),rgb(0 0 0/.5) 55%,#000)}}
 .take{position:relative;height:round(down,100vh,var(--c));height:round(down,100svh,var(--c));min-height:600px;margin-top:-60px;overflow-x:clip}
 .take canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -167,8 +167,8 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 /* Key to the drawing: two cells square, each with its name beside it. */
 .key{position:relative;height:300px;font-size:18px;line-height:24px}
 .key ul{list-style:none;margin:0;padding:0}
-.key li{position:absolute;top:60px;width:min(360px,var(--wide));left:calc(var(--cx) - var(--wide)/2);display:grid;grid-template-columns:121px 1fr;gap:23px}
-.key li:nth-child(2){left:calc(var(--cx) - 180px)}.key li:nth-child(3){left:calc(var(--cx) + var(--wide)/2 - 360px)}
+.key li{--gap:min(420px,var(--wide)/2 - 180px);position:absolute;top:60px;width:min(360px,var(--wide));left:calc(var(--cx) - 180px - var(--gap));display:grid;grid-template-columns:121px 1fr;gap:23px}
+.key li:nth-child(2){left:calc(var(--cx) - 180px)}.key li:nth-child(3){left:calc(var(--cx) - 180px + var(--gap))}
 .key svg{display:block;width:121px;height:121px;border:1px solid var(--ink);background:#000;overflow:hidden}
 .key p{margin:0}.key li p{padding-top:6px;color:rgb(255 250 241/.72)}
 .key b{display:block;margin-bottom:12px;font-weight:500;color:var(--ink)}

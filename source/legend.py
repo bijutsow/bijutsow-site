@@ -30,8 +30,8 @@ CSS='''<style>
 /* Key to the drawing: two cells square, each with its name beside it. */
 .key{position:relative;height:300px;font-size:18px;line-height:24px}
 .key ul{list-style:none;margin:0;padding:0}
-.key li{position:absolute;top:60px;width:min(360px,var(--wide));left:calc(var(--cx) - var(--wide)/2);display:grid;grid-template-columns:121px 1fr;gap:23px}
-.key li:nth-child(2){left:calc(var(--cx) - 180px)}.key li:nth-child(3){left:calc(var(--cx) + var(--wide)/2 - 360px)}
+.key li{--gap:min(420px,var(--wide)/2 - 180px);position:absolute;top:60px;width:min(360px,var(--wide));left:calc(var(--cx) - 180px - var(--gap));display:grid;grid-template-columns:121px 1fr;gap:23px}
+.key li:nth-child(2){left:calc(var(--cx) - 180px)}.key li:nth-child(3){left:calc(var(--cx) - 180px + var(--gap))}
 .key svg{display:block;width:121px;height:121px;border:1px solid var(--ink);background:#000;overflow:hidden}
 .key p{margin:0}.key li p{padding-top:6px;color:rgb(255 250 241/.72)}
 .key b{display:block;margin-bottom:12px;font-weight:500;color:var(--ink)}
