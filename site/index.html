@@ -69,6 +69,8 @@ box-shadow:inset 0 0 0 1px rgb(255 250 241/.12),inset 1px 1.5px 1px rgb(255 250 
 <style>
 .hero{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:300px;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Screens wider than the film: the hero grows until the whole film fits, edge to edge and uncut. Only very wide ones crop the floor. */
+@media(min-aspect-ratio:16/9) and (min-width:900px){.hero{height:min(56.25vw,135svh)}.hero video,.hero .stand{object-position:50% 0}}
 /* Upright phones: the tallest height the screen can have, so that the paper never shows before the page is moved. */
 @media(max-aspect-ratio:1/1) and (pointer:coarse){.hero{height:100lvh}}
 /* A phone that saves battery refuses to start films: the same film as a moving picture takes its place, so no play button is ever seen. */
