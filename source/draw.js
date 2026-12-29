@@ -87,7 +87,8 @@ const draw=data=>{
  for(const w in SEQ){const p=SEQ[w].parts,o=SEQ[w].at.open?-OPEN:0,all=m=>p.map(n=>[full(w,n),m[n]||[0,0,0]]);
   boxes[w]=[E.bounds(all({})),[0,RISE].map(z=>E.bounds(all({back:[0,0,z],front:[0,o,z],drawer:[0,o,0]}).filter(([n])=>n!=='pillow'))).reduce((a,b)=>a.map((v,i)=>i%2?Math.max(v,b[i]):Math.min(v,b[i])))]}
 
- let which='vista',t=0,show=0,to=1,next=null,last=0,run=0,near=false;
+ boxes.vault[0]=boxes.vista[0];                                    /* whole, both are the same size to a hair: one frame for the two */
+ let which='vista',t=0,show=0,to=1,next=null,last=0,run=0,near=false,held=false;
  const bit=(s,r)=>r?soft((s-r[0])/(r[1]-r[0])):0;
  /* the measures of a whole piece, as on a drawing: in line with its three edges, folding away as soon as it opens (k: 1 to 0) */
  const lines=take.querySelector('.size path'),words=[...take.querySelectorAll('.size text')],[X0,X1,Y0,Y1,Z0,Z1]=SPAN;
@@ -123,13 +124,13 @@ const draw=data=>{
    E.render(group(u,E.away(W,H,Math.min(z,v[2][0]))+1400),{W,H,z,mx,my,show,pen:mix(1.35,1.1,Math.min(1,u))});return}
   const k=Math.max(lift,open),base=mix(low,deep,k),z=mix(a0[0],b0[0],k),mx=mix(a0[1],b0[1],k),my=mix(a0[2],b0[2],k)+(base-H/2)/z,dx=(cx-W/2)/z;
   const gone=E.away(W,H,z)*(off*off*(1.6-.6*off));
-  size(W,H,z,mx-dx,my,t<JOIN/2?show*soft(1-s/.09):0);
+  size(W,H,z,mx-dx,my,t<JOIN/2?(held?1:show)*soft(1-s/.09):0);
   const at={body:[0,0,0],back:[0,0,lift*RISE],front:[0,-open*OPEN,lift*RISE],drawer:[0,-open*OPEN,0],pillow:[0,-gone,0]};
   E.render(S.parts.filter(n=>n!=='pillow'||off<1).map(n=>[full(which,n),at[n]]),{W,H,z,mx:mx-dx,my,show})};
  const loop=now=>{
   const dt=Math.min(Math.max(0,now-last)/1000,.05);last=now;const goal=pull.value/1000;
   t+=(goal-t)*(still?1:1-Math.exp(-dt*14));if(Math.abs(goal-t)<.0004)t=goal;
-  show+=Math.sign(to-show)*dt/(next?.16:.5);show=still?to:Math.min(1,Math.max(0,show));if(Math.abs(to-show)<.02)show=to;
+  show+=Math.sign(to-show)*dt/(next?.16:.5);show=still?to:Math.min(1,Math.max(0,show));if(Math.abs(to-show)<.02)show=to;if(show===1&&!next)held=false;
   if(next&&show===0){which=next;next=null;to=1;t=0;ticks()}
   paint();if(near&&(t!==goal||show!==to))requestAnimationFrame(loop);else run=0};
  const wake=()=>{if(!run&&near){run=1;last=performance.now();requestAnimationFrame(loop)}};
@@ -145,7 +146,8 @@ const draw=data=>{
  take.style.setProperty('--morpho',mark('#000','#fffaf1'));
  pull.onpointerdown=()=>take.classList.add('used');
  pull.oninput=()=>{take.classList.add('used');ticks();say();wake()};
- for(const r of take.querySelectorAll('[name=v]'))r.onchange=()=>{next=r.id===which?null:r.id;to=next?0:1;pull.value=0;ticks();say();wake()};
+ for(const r of take.querySelectorAll('[name=v]'))r.onchange=()=>{held=held||t<.004&&show===1;                      /* two whole pieces of one size: their measures stay where they are */
+  next=r.id===which?null:r.id;to=next?0:1;pull.value=0;ticks();say();wake()};
  if($('#vault').checked)which='vault';
  ticks();say();
  new ResizeObserver(()=>{ticks();say();near&&paint()}).observe(take);

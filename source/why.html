@@ -7,7 +7,7 @@
 .why h2{display:flex;justify-content:space-between;font-weight:500;font-size:calc(var(--wide)*.1);line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .why>p{margin-top:36px;font-size:28px;line-height:36px;text-align:center}
 .why .root{display:block;width:var(--wide);margin:0 auto 24px;text-align:center;font-size:24px;line-height:36px}.why .root i{font-weight:700}
-.cause{width:var(--wide);margin:0 auto;padding:180px 0 60px;text-align:right}.cause p{margin:0 0 0 auto;max-width:17em;font-weight:500;font-size:clamp(36px,4.6vw,66px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}.cause small{display:block;margin-top:24px;font-size:16px;line-height:24px;color:rgb(0 0 0/.68)}
+.cause{width:var(--wide);margin:0 auto;padding:180px 0 108px;text-align:right}.cause p{margin:0 0 0 auto;max-width:17em;font-weight:500;font-size:clamp(36px,4.6vw,66px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}.cause small{display:block;margin-top:24px;font-size:16px;line-height:24px;color:rgb(0 0 0/.68)}
 .facts{width:var(--wide);margin:0 auto;padding:60px 0 132px}
 .fact{min-height:72vh;min-height:72svh;display:flex;flex-direction:column;justify-content:center;gap:60px}
 .fact>div{display:grid;grid-template-columns:auto minmax(0,440px);justify-content:end;align-items:end;gap:24px 48px}
@@ -17,8 +17,10 @@
 .cause+svg+.facts{padding-top:0}.weight{min-height:0;padding:36px 0 120px}.weight>div{justify-content:start}
 .fact use{fill:var(--paper);stroke:#000;stroke-width:1.25}
 .fact use.on{fill:#000;transition:fill .35s calc(var(--i)*70ms + .25s)}.fact.wait use.on{fill:var(--paper)}
+.why .from{position:relative;width:var(--wide);margin:-204px auto 156px;text-align:right;font-size:16px;line-height:24px;color:rgb(0 0 0/.68)}
+@media(max-width:890px){.why .from{text-align:left;margin:-60px auto 108px}}
 .why .end{text-wrap:balance;width:var(--wide);margin:0 auto;padding-bottom:180px;text-align:center;font-size:48px;line-height:60px;letter-spacing:-.02em;font-weight:500}
-@media(max-width:890px){.cause{padding:108px 0 24px;text-align:left}.cause p{margin:0}.fact{min-height:0;padding:66px 0;gap:36px}.weight{padding-top:30px}.fact>div{grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:18px}.fact p{font-size:20px;line-height:30px}.facts{padding:24px 0 48px}.why .end{font-size:32px;line-height:42px;padding-bottom:120px}}
+@media(max-width:890px){.cause{padding:108px 0 48px;text-align:left}.cause p{margin:0}.fact{min-height:0;padding:66px 0;gap:36px}.weight{padding-top:30px}.fact>div{grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:18px}.fact p{font-size:20px;line-height:30px}.facts{padding:24px 0 48px}.why .end{font-size:32px;line-height:42px;padding-bottom:120px}}
 @media(max-width:560px){.why{padding-top:84px}.why h2{flex-direction:column;font-size:calc(var(--wide)*.288);line-height:1}.why>p{margin-top:30px;font-size:22px;line-height:30px;text-align:left}.why .root{text-align:left;font-size:20px;margin-bottom:12px}.fact b{font-size:calc(var(--wide)*.155)}.why .end{text-align:left}}
 @media(prefers-reduced-motion:reduce){.fact use.on{transition:none}}
 </style>
@@ -26,13 +28,14 @@
 <small class="root">From the Latin <i lang="la">mobilis</i></small>
 <h2 id="why"><span lang="pt">Móvel.</span> <span lang="fr">Meuble.</span> <span lang="de">Möbel.</span></h2>
 <p>In much of Europe, the word for furniture means movable. Ours is.</p>
-<div class="cause"><p>Furniture is often thrown away when people move, even when it still works.</p><small>European Commission, draft furniture study, 2026</small></div>
+<div class="cause"><p>Furniture is often thrown away when people move, even when it still works.</p></div>
 <svg class="sr" aria-hidden="true"><defs><path id="mod" d="SOLID" vector-effect="non-scaling-stroke"/></defs></svg>
 <div class="facts">
-<div class="fact weight"><div><b>21 kg</b><p>of furniture waste per person, every year, in the EU. That is about the weight of three Morpho frames.<small>European Commission, draft furniture study, 2026</small></p></div><svg viewBox="-4 -428 1260 436" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:2" class="on"/><use href="#mod" x="760" y="0" style="--i:4" class="on"/></svg></div>
-<div class="fact"><div><b>1 in 10</b><p>is about how much of the furniture the EU buys gets recycled.<small>European Commission, draft furniture study, 2026</small></p></div><svg viewBox="-4 -428 3904 436" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:1"/><use href="#mod" x="760" y="0" style="--i:2"/><use href="#mod" x="1140" y="0" style="--i:3"/><use href="#mod" x="1520" y="0" style="--i:4"/><use href="#mod" x="1900" y="0" style="--i:5"/><use href="#mod" x="2280" y="0" style="--i:6"/><use href="#mod" x="2660" y="0" style="--i:7"/><use href="#mod" x="3040" y="0" style="--i:8"/><use href="#mod" x="3420" y="0" style="--i:9"/></svg></div>
+<div class="fact weight"><div><b>21 kg</b><p>of furniture waste per person, every year, in the EU. That is about the weight of three Morpho frames.</p></div><svg viewBox="-4 -428 1260 436" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:2" class="on"/><use href="#mod" x="760" y="0" style="--i:4" class="on"/></svg></div>
+<div class="fact"><div><b>1 in 10</b><p>is about how much of the furniture the EU buys gets recycled.</p></div><svg viewBox="-4 -428 3904 436" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:1"/><use href="#mod" x="760" y="0" style="--i:2"/><use href="#mod" x="1140" y="0" style="--i:3"/><use href="#mod" x="1520" y="0" style="--i:4"/><use href="#mod" x="1900" y="0" style="--i:5"/><use href="#mod" x="2280" y="0" style="--i:6"/><use href="#mod" x="2660" y="0" style="--i:7"/><use href="#mod" x="3040" y="0" style="--i:8"/><use href="#mod" x="3420" y="0" style="--i:9"/></svg></div>
 </div>
-<p class="end">Homes change. Furniture should too.</p>
+<p class="from">EU figures: European Commission furniture study, 2026</p>
+<p class="end">Why buy for the present when you can build for life?</p>
 </section>
 
 <!--J-->
@@ -62,7 +65,7 @@
 @media(max-width:560px){.many .words{top:108px}.many p{font-size:20px;line-height:30px;margin-top:14px}.many small{bottom:26px}.proto{padding:96px 0}.proto h2{font-size:40px;line-height:95px}}
 </style>
 <section class="many" aria-labelledby="many">
-<div class="words"><h2 id="many">From a studio to a full house</h2><p>Start with one. Add when life does.</p></div>
+<div class="words"><h2 id="many">One module.<br>Endless possibilities.</h2><p>From a standalone piece to an <span style="white-space:nowrap">ever-evolving</span> composition.</p></div>
 <video muted loop playsinline preload="none" data-film="many" aria-label="Small printed Morpho modules join, stack and part into benches, shelves and towers"></video>
 <small>Filmed with 3D printed scale models</small>
 </section>

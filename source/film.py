@@ -3,19 +3,19 @@
 # - the camera of the render stands still while the drawing changes into the piece, then sets off at once and faster than it was rendered, easing into its own pace;
 # - the end fades sooner, so from the second time round the drawing starts 6 frames (0.2 s) earlier.
 import cv2,numpy as np,subprocess
-SQ,GO,RUN=13,131,16; CUT=6; SLIP=2; N=363-(20-SQ)-SLIP-CUT
+SQ,GO,RUN=13,131,32; CUT=6; SLIP=2; N=363-(20-SQ)-SLIP-CUT
 png=lambda k:cv2.imread(f'/tmp/rfin/morpho_{k:04d}.png').astype(np.float32)
 E_=np.r_[0:40,1880:1920]
 _D=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
 def between(get,k):
-    """a render frame between two others: both are moved along the motion between them"""
+    """a render frame between two others: the nearer one, moved along the motion between them (never a mix of two, which would make the grain pulse)"""
     a=int(np.floor(k)); t=k-a
-    if t<.02: return get(a)
+    if t<.004: return get(a)
     A,B=get(a),get(a+1); q=[cv2.cvtColor(np.clip(v*1.6,0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY) for v in(A,B)]; h,w=q[0].shape; x,y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32))
-    u,v=_D.calc(q[0],q[1],None),_D.calc(q[1],q[0],None); m=lambda I,F,s:cv2.remap(I,x+F[...,0]*s,y+F[...,1]*s,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-    return m(A,v,t)*(1-t)+m(B,u,1-t)*t
-def pace(n):                                                     # render frame shown at film frame n while the camera sets off: twice the pace at first, its own after RUN frames
-    j=n-GO; return 2.+2*j-j*j/(2.*RUN) if j>0 else 2.
+    I,F,z=(A,_D.calc(q[1],q[0],None),t) if t<.5 else (B,_D.calc(q[0],q[1],None),1-t); F=cv2.GaussianBlur(F,(0,0),5)
+    return cv2.remap(I,x+F[...,0]*z,y+F[...,1]*z,cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE)
+def pace(n):                                                     # render frame shown at film frame n while the camera sets off: half as fast again at first, its own after RUN frames
+    j=n-GO; return 2.+1.5*j-.25*j*j/RUN if j>0 else 2.
 def square(f,bg):                                                # the finished square uncovered along its own path
     d=f.astype(int).max(2)-int(bg.max()); on=d>40; X=np.where(on.sum(0)>300)[0]; Y=np.where(on.sum(1)>300)[0]; x0,x1,y0,y1=X[0],X[-1],Y[0],Y[-1]
     yy,xx=np.mgrid[0:1080,0:1920]; w,h=x1-x0,y1-y0; p=np.full((1080,1920),9e9); near=lambda v,c:abs(v-c)<=3
@@ -44,6 +44,8 @@ def frames(only=()):
         f=f.astype(np.float32)
         if k is None: yield m,f,None,0.,bg; continue
         if n>=137 and n<=GO+RUN: yield m,np.clip(between(png,k)+off,0,255),k,1.,bg; continue
+        j=n-GO-RUN-SLIP
+        if 0<j<=24: x=j/25; x=x*x*(3-2*x); f=np.clip(png(n-123)+off,0,255)*(1-x)+f*x      # back to the film little by little: it is a touch softer than the render
         R=png(n-123); a=(R[:,E_]-bg).ravel(); d=(f[:,E_]-bg).ravel(); w=float(np.clip(a@d/(a@a),0,1)); w=1. if w>.94 and 132<n<350 else w
         if n<137: yield m,np.clip(f+w*(between(png,k)-R),0,255),k,w,bg; continue
         if n>344:
