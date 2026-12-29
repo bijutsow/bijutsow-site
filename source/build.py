@@ -175,9 +175,9 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 
 <style>
 /* Key to the drawing: two cells square, each with its name beside it. */
-.key{position:relative;height:300px;margin-bottom:108px;font-size:18px;line-height:24px}
+.key{position:relative;height:360px;margin-bottom:108px;font-size:18px;line-height:24px}
 .key ul{list-style:none;margin:0;padding:0}
-.key li{--gap:min(420px,var(--wide)/2 - 180px);position:absolute;top:60px;width:min(360px,var(--wide));left:calc(var(--cx) - 180px - var(--gap));display:grid;grid-template-columns:121px 1fr;gap:23px}
+.key li{--gap:min(480px,var(--wide)/2 - 180px);position:absolute;top:120px;width:min(360px,var(--wide));left:calc(var(--cx) - 180px - var(--gap));display:grid;grid-template-columns:121px 1fr;gap:23px}
 .key li:nth-child(2){left:calc(var(--cx) - 180px)}.key li:nth-child(3){left:calc(var(--cx) - 180px + var(--gap))}
 .key svg{display:block;width:121px;height:121px;border:1px solid var(--ink);background:#000;overflow:hidden}
 .key p{margin:0}.key li p{padding-top:6px;color:rgb(255 250 241/.72)}
@@ -234,12 +234,12 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <!--J-->
 <style>
 /* Real pieces, small: the film of the printed scale models. Its wall is the colour of the room. */
-.many{--ink:#1b1413;color:var(--ink);position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#bdaeaf}
+.many{--ink:#1b1413;color:var(--ink);position:relative;height:calc(100vh + 90px);height:calc(100svh + 90px);min-height:690px;overflow:hidden;background:#bdaeaf}
 .many video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.many .words{position:absolute;z-index:1;top:144px;left:calc(var(--cx) - var(--wide)/2);width:var(--wide)}
+.many .words{position:absolute;z-index:1;top:144px;bottom:0;left:calc(var(--cx) - var(--wide)/2);width:var(--wide)}
 .many h2,.proto h2{margin:0;font-weight:500;font-size:clamp(40px,5.4vw,80px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .many p{margin:24px 0 0;font-size:24px;line-height:36px}
-.many small{position:absolute;z-index:1;left:calc(var(--cx) - var(--wide)/2);bottom:40px;font-size:16px}
+.many small{position:absolute;left:0;bottom:132px;font-size:16px}
 .many::before,.proto::before{content:"";position:absolute;z-index:1;left:0;right:0;height:18.93px;--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 39.97'%3E%3Cpath d='M380.0 9.1L378.2 9.6L376.7 10.9L376.2 12.0L375.9 13.8L373.0 20.4L368.3 26.0L364.5 29.0L360.2 31.2L355.5 32.6L350.7 33.0L345.7 32.5L326.3 27.0L316.5 25.6L306.5 25.0L296.8 25.4L286.9 26.7L277.1 29.2L266.6 32.9L263.8 32.8L262.2 32.1L260.3 30.0L259.8 28.2L259.8 26.4L260.4 24.6L261.6 23.2L265.9 20.4L268.5 17.7L269.9 14.3L270.1 9.6L268.8 6.1L265.8 2.4L263.0 0.8L259.5 0.0L255.7 0.3L242.5 5.2L224.3 10.1L205.9 12.9L193.2 13.6L180.7 13.4L162.0 11.2L143.7 7.0L124.7 0.3L121.1 0.0L118.3 0.5L116.9 1.1L113.1 3.8L111.3 6.5L110.2 9.8L110.3 13.1L112.1 17.8L114.4 20.5L118.8 23.2L119.9 24.6L120.6 26.4L120.4 29.1L119.5 30.8L118.2 32.1L116.5 32.8L113.9 32.9L103.7 29.3L94.0 26.8L78.5 25.1L68.5 25.2L58.9 26.1L48.7 28.3L36.9 32.1L32.1 33.0L24.6 32.5L19.8 31.0L15.5 28.8L11.6 25.8L8.3 22.0L5.7 17.8L3.4 10.9L1.9 9.6L0.0 9.1L0.0 40.0L380.0 40.0Z'/%3E%3C/svg%3E");-webkit-mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x;mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x}
 /* the film's own edge climbs into the white like every other one: here the white is painted around it */
 .many::before{top:-1px;height:19.93px;background:#fffaf1;-webkit-mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;-webkit-mask-composite:xor;mask-composite:exclude}
@@ -256,12 +256,11 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 .proto .go{margin-top:30px;background:var(--ink);color:#000}.proto .go:hover{background:#fff}
 @media(max-width:1000px){.proto .in{grid-template-columns:minmax(0,1fr);gap:36px}}
 @media(max-aspect-ratio:1/1){.many video{object-position:50% 40%}}
-@media(max-width:560px){.many .words{top:108px}.many p{font-size:20px;line-height:30px;margin-top:14px}.many small{bottom:26px}.proto{padding:96px 0}.proto h2{font-size:40px;line-height:95px}}
+@media(max-width:560px){.many .words{top:108px}.many p{font-size:20px;line-height:30px;margin-top:14px}.many{height:calc(100svh + 60px)}.many small{position:static;display:block;margin-top:14px}.proto{padding:96px 0}.proto h2{font-size:40px;line-height:95px}}
 </style>
 <section class="many" aria-labelledby="many">
-<div class="words"><h2 id="many">One module.<br>Endless possibilities.</h2><p>From a standalone piece to an <span style="white-space:nowrap">ever-evolving</span> composition.</p></div>
+<div class="words"><h2 id="many">One module.<br>Endless possibilities.</h2><p>From a standalone piece to an <span style="white-space:nowrap">ever-evolving</span> composition.</p><small>Filmed with 3D printed scale models</small></div>
 <video muted loop playsinline preload="none" data-film="many" aria-label="Small printed Morpho modules join, stack and part into benches, shelves and towers"></video>
-<small>Filmed with 3D printed scale models</small>
 </section>
 
 <section class="proto" aria-labelledby="proto"><div class="in">
