@@ -137,7 +137,16 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 @media(max-width:890px) and (min-width:561px){.desk{--l:240px}}
 @media(prefers-reduced-motion:reduce){.hint path,.take:not(.used) .pull::-webkit-slider-thumb,.take:not(.used) .pull::-moz-range-thumb{animation:none;opacity:1}}
 @media(max-width:890px) and (min-width:561px){.take{max-height:840px}}
-@media(max-width:560px){.take{height:720px;margin-top:-180px}.hint{left:calc(var(--cx) - var(--l) + 27px);width:46px}.desk{--l:180px}.pull{--t:30px}}
+@media(max-width:560px){.take{height:720px;margin-top:-180px}.hint{left:calc(var(--cx) - var(--l) + 27px);width:46px}.desk{--l:180px;--y:144px}.pick{bottom:23px}.pull{--t:30px}}
+/* Everyone passes through it: the section holds still while the scroll moves the slider from one end to the other, and a line beside the piece says what is happening to it. */
+.lines{position:absolute;z-index:1;pointer-events:none;left:var(--tx,50%);width:var(--tw,80vw);top:calc(50% - 60px)}
+.lines p{position:absolute;left:0;top:50%;margin:0;width:100%;font-weight:500;font-size:var(--tf,60px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.lines p.on{opacity:1;transform:translateY(-50%);transition-delay:.12s}.lines p.past{transform:translateY(calc(-50% - 18px))}
+@media(min-height:600px){.track.pin{height:calc(100svh + 270vh)}.pin .take{position:sticky;top:0;max-height:none}}
+@media(max-width:1139px){.lines{left:0;width:100%;top:132px;text-align:center}.lines p{top:0;transform:translateY(14px);left:50%;translate:-50%;width:min(100% - 32px,17em);font-size:clamp(28px,5.4vw,52px)}.lines p.on{transform:none}.lines p.past{transform:translateY(-14px)}}
+@media(max-width:560px){.lines{top:96px}.lines p{white-space:nowrap;font-size:min(31px,8.2vw)}}
+@media(max-width:560px) and (min-height:600px){.pin .take{height:100svh}}
+@media(prefers-reduced-motion:reduce){.lines p{transition:none}}
 @media(max-width:371px){.hint{left:calc(var(--cx) - var(--l) + 26px);width:40px}.desk{--l:144px}}
 </style>
 <main class="sheet">
@@ -159,7 +168,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <h2><span>Morpho</span>, <i>much more than a stool</i></h2>
 </section>
 
-<section class="take" aria-label="Take Morpho apart">
+<div class="track"><section class="take" aria-label="Take Morpho apart">
 <canvas role="img" aria-label="Line drawing of Morpho, 47.5 cm wide, 38 cm deep and 44 cm high, taken apart by the slider"></canvas>
 <svg class="size" aria-hidden="true"><path/><text>47.5 cm</text><text>38 cm</text><text>44 cm</text></svg>
 <div class="desk">
@@ -170,18 +179,19 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <label for="vista"><input class="sr" type="radio" name="v" id="vista" checked>Vista</label>
 <label for="vault"><input class="sr" type="radio" name="v" id="vault">Vault</label></fieldset>
 </div>
-</section>
+<div class="lines"><p>No screws, no tools</p><p>New look, same structure</p><p>Just slide them together</p><p>Made when you ask for it</p></div>
+</section></div><script>if(document.createElement('canvas').getContext('webgl2'))document.querySelector('.track').classList.add('pin')</script>
 
 <style>
 /* Key to the drawing: two cells square, each with its name beside it. */
-.key{position:relative;height:300px;font-size:18px;line-height:24px}
+.key{position:relative;height:300px;margin-bottom:108px;font-size:18px;line-height:24px}
 .key ul{list-style:none;margin:0;padding:0}
 .key li{--gap:min(420px,var(--wide)/2 - 180px);position:absolute;top:60px;width:min(360px,var(--wide));left:calc(var(--cx) - 180px - var(--gap));display:grid;grid-template-columns:121px 1fr;gap:23px}
 .key li:nth-child(2){left:calc(var(--cx) - 180px)}.key li:nth-child(3){left:calc(var(--cx) - 180px + var(--gap))}
 .key svg{display:block;width:121px;height:121px;border:1px solid var(--ink);background:#000;overflow:hidden}
 .key p{margin:0}.key li p{padding-top:6px;color:rgb(255 250 241/.72)}
 .key b{display:block;margin-bottom:12px;font-weight:500;color:var(--ink)}
-@media(max-width:1139px){.key{height:660px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
+@media(max-width:1139px){.key{height:660px;margin-bottom:24px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
 </style>
 <section class="key" aria-label="Materials">
 <ul><li><svg viewBox="0 0 240 240" aria-hidden="true"><defs><path id="flank" d="M-4.1 -6.5L0.0 6.7L1.0 15.9L1.5 31.3L4.7 46.8L8.7 57.0L18.0 73.5L22.0 85.2L23.1 93.5L22.4 105.9L14.3 133.4L12.4 149.7L13.7 166.1L16.3 176.7L20.2 186.9L25.3 196.5L31.6 205.4L43.1 217.2L51.8 223.7L61.4 229.1L71.4 233.3L86.4 238.1L95.7 242.5L101.5 247.1L104.1 251.3"/></defs><g fill="none" stroke="currentColor" stroke-width="1" opacity=".6"><use href="#flank" x="-36"/><use href="#flank" x="-24"/><use href="#flank" x="-12"/><use href="#flank" x="0"/><use href="#flank" x="12"/><use href="#flank" x="24"/><use href="#flank" x="36"/><use href="#flank" x="48"/><use href="#flank" x="60"/><use href="#flank" x="72"/><use href="#flank" x="84"/><use href="#flank" x="96"/><use href="#flank" x="108"/><use href="#flank" x="120"/><use href="#flank" x="132"/><use href="#flank" x="144"/><use href="#flank" x="156"/><use href="#flank" x="168"/><use href="#flank" x="180"/><use href="#flank" x="192"/><use href="#flank" x="204"/><use href="#flank" x="216"/><use href="#flank" x="228"/><use href="#flank" x="240"/><use href="#flank" x="252"/></g></svg><p><b>PETG structure</b>3D printed from pellets. One day our own, made from city and sea waste.</p></li>
@@ -190,17 +200,6 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 </ul>
 </section>
 
-<!--J-->
-<style>
-/* Four short lines read as one statement: each lights up as it comes up the screen. */
-.made{width:var(--wide);margin:0 auto;padding:120px 0 240px}
-.made h2{margin:0;font-weight:500;font-size:min(112px,calc(var(--wide)*.086));line-height:1.14;letter-spacing:-.03em;white-space:nowrap}
-@media(max-width:760px){.made{padding:72px 0 168px}.made h2{line-height:1.3;letter-spacing:-.025em}}
-</style>
-<section class="made" aria-label="How it works"><h2>No screws, no tools.</h2><h2>Just slide them together.</h2><h2>Made when you ask for it.</h2><h2>New look, same structure.</h2></section>
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const L=[...document.querySelectorAll('.made h2')],lit=()=>L.forEach(l=>{const b=l.getBoundingClientRect(),x=Math.min(1,Math.max(0,(innerHeight*.84-b.top-b.height/2)/(innerHeight*.2)));l.style.opacity=(.26+.74*x*x*(3-2*x)).toFixed(3)});addEventListener('scroll',lit,{passive:true});addEventListener('resize',lit);lit()}</script>
-
-<!--/J-->
 <style>
 /* The sheet turns over: light paper, black ink. First the word, then three figures counted in modules. */
 .why{--ink:#000;--paper:#fffaf1;color:var(--ink);background:var(--paper);position:relative;padding-top:120px}

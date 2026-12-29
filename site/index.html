@@ -142,7 +142,16 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 @media(max-width:890px) and (min-width:561px){.desk{--l:240px}}
 @media(prefers-reduced-motion:reduce){.hint path,.take:not(.used) .pull::-webkit-slider-thumb,.take:not(.used) .pull::-moz-range-thumb{animation:none;opacity:1}}
 @media(max-width:890px) and (min-width:561px){.take{max-height:840px}}
-@media(max-width:560px){.take{height:720px;margin-top:-180px}.hint{left:calc(var(--cx) - var(--l) + 27px);width:46px}.desk{--l:180px}.pull{--t:30px}}
+@media(max-width:560px){.take{height:720px;margin-top:-180px}.hint{left:calc(var(--cx) - var(--l) + 27px);width:46px}.desk{--l:180px;--y:144px}.pick{bottom:23px}.pull{--t:30px}}
+/* Everyone passes through it: the section holds still while the scroll moves the slider from one end to the other, and a line beside the piece says what is happening to it. */
+.lines{position:absolute;z-index:1;pointer-events:none;left:var(--tx,50%);width:var(--tw,80vw);top:calc(50% - 60px)}
+.lines p{position:absolute;left:0;top:50%;margin:0;width:100%;font-weight:500;font-size:var(--tf,60px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.lines p.on{opacity:1;transform:translateY(-50%);transition-delay:.12s}.lines p.past{transform:translateY(calc(-50% - 18px))}
+@media(min-height:600px){.track.pin{height:calc(100svh + 270vh)}.pin .take{position:sticky;top:0;max-height:none}}
+@media(max-width:1139px){.lines{left:0;width:100%;top:132px;text-align:center}.lines p{top:0;transform:translateY(14px);left:50%;translate:-50%;width:min(100% - 32px,17em);font-size:clamp(28px,5.4vw,52px)}.lines p.on{transform:none}.lines p.past{transform:translateY(-14px)}}
+@media(max-width:560px){.lines{top:96px}.lines p{white-space:nowrap;font-size:min(31px,8.2vw)}}
+@media(max-width:560px) and (min-height:600px){.pin .take{height:100svh}}
+@media(prefers-reduced-motion:reduce){.lines p{transition:none}}
 @media(max-width:371px){.hint{left:calc(var(--cx) - var(--l) + 26px);width:40px}.desk{--l:144px}}
 </style>
 <main class="sheet">
@@ -164,7 +173,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <h2><span>Morpho</span>, <i>much more than a stool</i></h2>
 </section>
 
-<section class="take" aria-label="Take Morpho apart">
+<div class="track"><section class="take" aria-label="Take Morpho apart">
 <canvas role="img" aria-label="Line drawing of Morpho, 47.5 cm wide, 38 cm deep and 44 cm high, taken apart by the slider"></canvas>
 <svg class="size" aria-hidden="true"><path/><text>47.5 cm</text><text>38 cm</text><text>44 cm</text></svg>
 <div class="desk">
@@ -175,18 +184,19 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <label for="vista"><input class="sr" type="radio" name="v" id="vista" checked>Vista</label>
 <label for="vault"><input class="sr" type="radio" name="v" id="vault">Vault</label></fieldset>
 </div>
-</section>
+<div class="lines"><p>No screws, no tools</p><p>New look, same structure</p><p>Just slide them together</p><p>Made when you ask for it</p></div>
+</section></div><script>if(document.createElement('canvas').getContext('webgl2'))document.querySelector('.track').classList.add('pin')</script>
 
 <style>
 /* Key to the drawing: two cells square, each with its name beside it. */
-.key{position:relative;height:300px;font-size:18px;line-height:24px}
+.key{position:relative;height:300px;margin-bottom:108px;font-size:18px;line-height:24px}
 .key ul{list-style:none;margin:0;padding:0}
 .key li{--gap:min(420px,var(--wide)/2 - 180px);position:absolute;top:60px;width:min(360px,var(--wide));left:calc(var(--cx) - 180px - var(--gap));display:grid;grid-template-columns:121px 1fr;gap:23px}
 .key li:nth-child(2){left:calc(var(--cx) - 180px)}.key li:nth-child(3){left:calc(var(--cx) - 180px + var(--gap))}
 .key svg{display:block;width:121px;height:121px;border:1px solid var(--ink);background:#000;overflow:hidden}
 .key p{margin:0}.key li p{padding-top:6px;color:rgb(255 250 241/.72)}
 .key b{display:block;margin-bottom:12px;font-weight:500;color:var(--ink)}
-@media(max-width:1139px){.key{height:660px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
+@media(max-width:1139px){.key{height:660px;margin-bottom:24px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
 </style>
 <section class="key" aria-label="Materials">
 <ul><li><svg viewBox="0 0 240 240" aria-hidden="true"><defs><path id="flank" d="M-4.1 -6.5L0.0 6.7L1.0 15.9L1.5 31.3L4.7 46.8L8.7 57.0L18.0 73.5L22.0 85.2L23.1 93.5L22.4 105.9L14.3 133.4L12.4 149.7L13.7 166.1L16.3 176.7L20.2 186.9L25.3 196.5L31.6 205.4L43.1 217.2L51.8 223.7L61.4 229.1L71.4 233.3L86.4 238.1L95.7 242.5L101.5 247.1L104.1 251.3"/></defs><g fill="none" stroke="currentColor" stroke-width="1" opacity=".6"><use href="#flank" x="-36"/><use href="#flank" x="-24"/><use href="#flank" x="-12"/><use href="#flank" x="0"/><use href="#flank" x="12"/><use href="#flank" x="24"/><use href="#flank" x="36"/><use href="#flank" x="48"/><use href="#flank" x="60"/><use href="#flank" x="72"/><use href="#flank" x="84"/><use href="#flank" x="96"/><use href="#flank" x="108"/><use href="#flank" x="120"/><use href="#flank" x="132"/><use href="#flank" x="144"/><use href="#flank" x="156"/><use href="#flank" x="168"/><use href="#flank" x="180"/><use href="#flank" x="192"/><use href="#flank" x="204"/><use href="#flank" x="216"/><use href="#flank" x="228"/><use href="#flank" x="240"/><use href="#flank" x="252"/></g></svg><p><b>PETG structure</b>3D printed from pellets. One day our own, made from city and sea waste.</p></li>
@@ -195,17 +205,6 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 </ul>
 </section>
 
-<!--J-->
-<style>
-/* Four short lines read as one statement: each lights up as it comes up the screen. */
-.made{width:var(--wide);margin:0 auto;padding:120px 0 240px}
-.made h2{margin:0;font-weight:500;font-size:min(112px,calc(var(--wide)*.086));line-height:1.14;letter-spacing:-.03em;white-space:nowrap}
-@media(max-width:760px){.made{padding:72px 0 168px}.made h2{line-height:1.3;letter-spacing:-.025em}}
-</style>
-<section class="made" aria-label="How it works"><h2>No screws, no tools.</h2><h2>Just slide them together.</h2><h2>Made when you ask for it.</h2><h2>New look, same structure.</h2></section>
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const L=[...document.querySelectorAll('.made h2')],lit=()=>L.forEach(l=>{const b=l.getBoundingClientRect(),x=Math.min(1,Math.max(0,(innerHeight*.84-b.top-b.height/2)/(innerHeight*.2)));l.style.opacity=(.26+.74*x*x*(3-2*x)).toFixed(3)});addEventListener('scroll',lit,{passive:true});addEventListener('resize',lit);lit()}</script>
-
-<!--/J-->
 <style>
 /* The sheet turns over: light paper, black ink. First the word, then three figures counted in modules. */
 .why{--ink:#000;--paper:#fffaf1;color:var(--ink);background:var(--paper);position:relative;padding-top:120px}
@@ -534,22 +533,34 @@ const draw=data=>{
   [[p,0,0],[q,1,0],[p,2,0],[q,0,1],[p,1,1],[q,2,1]].forEach(([k,c,r],i)=>{if(y[i]<far*.999)for(const n of['body','back','front'])list.push([k+'_'+n,[c*G,-y[i],r*G]])});
   for(let c=0;c<3;c++){const s=y[c]+Math.min(1,Math.max(0,(u-1-c*.03)/.19))**2*far;if(u<1.27&&s<far*.999)list.push(['pillow',[c*G,-s,0]]);if(y[c+3]<far*.999)list.push(['pillow',[c*G,-y[c+3],G]])}
   return list};
+ /* on wide screens the piece steps aside by whole cells of the paper and leaves the right to the line of text */
+ const lines_=[...take.querySelectorAll('.lines p')],track=take.parentElement,END=[.2,.42,.8,2];let laid=0;
+ const desk_=W=>{const wide=W>=1140,cx=Math.floor(W/2)-(wide?Math.round(W*.165/60)*60:0),half=wide?Math.min(600,cx-60):0;
+  if(laid!==W){laid=W;const s=take.style;if(wide){const x=cx+half+(W<1300?24:48),w=Math.min(W-x-40,620);s.setProperty('--tx',x+'px');s.setProperty('--tw',w+'px');s.setProperty('--tf',Math.min(80,w/7.1)+'px');s.setProperty('--cx',cx+'px')}else for(const k of['--tx','--tw','--tf','--cx'])s.removeProperty(k)}
+  return{cx,half,wide}};
+ const tell=()=>{const g=pull.value/1000,top=take.getBoundingClientRect().top,i=END.findIndex(e=>g<e),here=take.clientWidth>=1140?top<innerHeight*.45:scrollY-track.offsetTop-track.offsetParent.offsetTop>110||!pinned();
+  lines_.forEach((l,n)=>{l.classList.toggle('on',here&&n===i);l.classList.toggle('past',n<i)})};
+ /* the scroll and the slider are one: scrolling moves the thumb, dragging the thumb moves the page */
+ const LEAD=.07,TAIL=.09,pinned=()=>track.classList.contains('pin')&&innerHeight>=600,origin=()=>track.getBoundingClientRect().top+scrollY,long=()=>track.offsetHeight-take.offsetHeight;let hand=false;
+ const follow=()=>{if(pinned()&&!hand){const v=Math.round(1000*Math.min(1,Math.max(0,((scrollY-origin())/long()-LEAD)/(1-LEAD-TAIL))));
+   if(+pull.value!==v){pull.value=v;if(v>10)take.classList.add('used');ticks();say();wake()}}tell()};
+ const lead=()=>{if(pinned())scrollTo({top:origin()+(pull.value/1000*(1-LEAD-TAIL)+LEAD)*long(),behavior:'instant'})};
  const paint=()=>{
   const W=take.clientWidth,H=take.clientHeight;
   const S=SEQ[which],a=Math.min(1,t/JOIN),s=1-Math.abs(2*a-1),at_=steps(which),lift=bit(s,at_.lift),open=bit(s,at_.open),pr=at_.pillow,off=Math.min(1,Math.max(0,(s-pr[0])/(pr[1]-pr[0])));
   /* frame: the outermost points of the piece land on vertical lines of the paper and its lowest point on a horizontal one,
      both when it is whole and when it is fully open */
-  const phone=W<=560,cx=Math.floor(W/2),low=H-(phone?192:216),room=H-180-(phone?96:120);
-  const [A,B]=boxes[which],set=(b,side,cell,room)=>{const w=Math.min(W-side,room*(b[1]-b[0])/(b[3]-b[2])),n=Math.max(2,Math.floor(w/2/cell))*cell*2,z=n/(b[1]-b[0]);return[z,(b[0]+b[1])/2,b[2]]};
+  const phone=W<=560,{cx,half,wide:beside}=desk_(W),low=H-216,room=H-180-(phone?96:120)-(beside?0:phone?84:96),WW=beside?2*half+120:W;
+  const [A,B]=boxes[which],set=(b,side,cell,room)=>{const w=Math.min(WW-side,room*(b[1]-b[0])/(b[3]-b[2])),n=Math.max(2,Math.floor(w/2/cell))*cell*2,z=n/(b[1]-b[0]);return[z,(b[0]+b[1])/2,b[2]]};
   /* open, the measures are gone, so the piece may use their room and hardly has to shrink */
-  const deep=phone?low:H-156,a0=set(A,phone?120:120,phone?12:60,room),b0=set(B,phone?30:120,12,phone?room:deep-84);b0[0]=Math.min(a0[0],b0[0]);
+  const deep=phone?low:H-156,a0=set(A,phone?120:120,phone?12:60,room),b0=set(B,phone?30:120,12,phone?room:deep-(beside?84:210));b0[0]=Math.min(a0[0],b0[0]);
   if(t>JOIN){
-   const u=crowd(t),wide=Math.min(W-(phone?30:120),1200),fit=u=>{const b=E.bounds(group(u,1e5));return[Math.min(a0[0],wide/(b[1]-b[0]),(deep-(phone?96:84))/(b[3]-b[2])),(b[0]+b[1])/2,b[2]]};
+   const u=crowd(t),wide=Math.min(WW-(phone?30:120),1200),fit=u=>{const b=E.bounds(group(u,1e5));return[Math.min(a0[0],wide/(b[1]-b[0]),(deep-(phone?168:beside?84:210))/(b[3]-b[2])),(b[0]+b[1])/2,b[2]]};
    const v=[a0,fit(1),fit(2)],i=u<1?0:1,k=soft(i?(u-1)/.45:u/.9),z=mix(v[i][0],v[i+1][0],k),base=mix(low,deep,soft(u/.5)),mx=mix(v[i][1],v[i+1][1],k)-(cx-W/2)/z,my=mix(v[i][2],v[i+1][2],k)+(base-H/2)/z;
    size(W,H,z,mx,my,0);
-   E.render(group(u,E.away(W,H,Math.min(z,v[2][0]))+1400),{W,H,z,mx,my,show,pen:mix(1.35,1.1,Math.min(1,u))});return}
+   E.render(group(u,E.away(W+2*(W/2-cx),H,Math.min(z,v[2][0]))+1400),{W,H,z,mx,my,show,pen:mix(1.35,1.1,Math.min(1,u))});return}
   const k=Math.max(lift,open),base=mix(low,deep,k),z=mix(a0[0],b0[0],k),mx=mix(a0[1],b0[1],k),my=mix(a0[2],b0[2],k)+(base-H/2)/z,dx=(cx-W/2)/z;
-  const gone=E.away(W,H,z)*(off*off*(1.6-.6*off));
+  const gone=E.away(W+2*(W/2-cx),H,z)*(off*off*(1.6-.6*off));
   size(W,H,z,mx-dx,my,t<JOIN/2?(held?1:show)*soft(1-s/.09):0);
   const at={body:[0,0,0],back:[0,0,lift*RISE],front:[0,-open*OPEN,lift*RISE],drawer:[0,-open*OPEN,0],pillow:[0,-gone,0]};
   E.render(S.parts.filter(n=>n!=='pillow'||off<1).map(n=>[full(which,n),at[n]]),{W,H,z,mx:mx-dx,my,show})};
@@ -557,7 +568,7 @@ const draw=data=>{
   const dt=Math.min(Math.max(0,now-last)/1000,.05);last=now;const goal=pull.value/1000;
   t+=(goal-t)*(still?1:1-Math.exp(-dt*14));if(Math.abs(goal-t)<.0004)t=goal;
   show+=Math.sign(to-show)*dt/(next?.16:.5);show=still?to:Math.min(1,Math.max(0,show));if(Math.abs(to-show)<.02)show=to;if(show===1&&!next)held=false;
-  if(next&&show===0){which=next;next=null;to=1;t=0;ticks()}
+  if(next&&show===0){which=next;next=null;to=1;t=goal;ticks()}
   paint();if(near&&(t!==goal||show!==to))requestAnimationFrame(loop);else run=0};
  const wake=()=>{if(!run&&near){run=1;last=performance.now();requestAnimationFrame(loop)}};
  const say=()=>{const v=next||which,g=pull.value/1000,u=crowd(g);if(g>JOIN+.01){pull.setAttribute('aria-valuetext',u<.4?'A second piece slides in':u<.9?'Two pieces joined':u<1.2?'Three pieces joined':u<1.95?'A second row slides in':'Six pieces joined');return}
@@ -570,12 +581,12 @@ const draw=data=>{
   take.style.setProperty('--ticks',[...all.map(x=>{const h=x===.5||x===0||x===1?25:13;return`linear-gradient(var(--ink),var(--ink)) 0 0/0 0 no-repeat,linear-gradient(90deg,transparent ${at(x)},var(--ink) 0 calc(${at(x)} + 1px),transparent 0) 0 ${24-(h-1)/2}px/100% ${h}px no-repeat`}),
    `linear-gradient(90deg,transparent 24px,var(--ink) 0 ${at(g)},transparent 0) 0 23px/100% 3px no-repeat`].join(','))};
  take.style.setProperty('--morpho',mark('#000','#fffaf1'));
- pull.onpointerdown=()=>take.classList.add('used');
- pull.oninput=()=>{take.classList.add('used');ticks();say();wake()};
+ pull.onpointerdown=()=>{hand=true;take.classList.add('used')};for(const e of['pointerup','pointercancel','touchend'])addEventListener(e,()=>{if(hand){hand=false;lead();follow()}});
+ pull.oninput=()=>{take.classList.add('used');ticks();say();wake();lead();tell()};addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);
  for(const r of take.querySelectorAll('[name=v]'))r.onchange=()=>{held=held||t<.004&&show===1;                      /* two whole pieces of one size: their measures stay where they are */
-  next=r.id===which?null:r.id;to=next?0:1;pull.value=0;ticks();say();wake()};
+  next=r.id===which?null:r.id;to=next?0:1;ticks();say();wake()};
  if($('#vault').checked)which='vault';
- ticks();say();
+ follow();ticks();say();
  new ResizeObserver(()=>{ticks();say();near&&paint()}).observe(take);
  new IntersectionObserver(([e])=>{near=e.isIntersecting;wake()},{rootMargin:'10%'}).observe(take)};
 /* The two real films load when they come near and only run while they are seen. */

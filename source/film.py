@@ -1,9 +1,9 @@
 # The film frame by frame, for wide.py and tall.py, with its timing:
 # - the square is drawn in 13 frames instead of 20;
 # - the camera of the render stands still while the drawing changes into the piece, then sets off at once and faster than it was rendered, easing into its own pace;
-# - at the end the camera goes all the way to its front view (render frame 244); only then does the picture give way to the drawing, in 21 soft frames, from the first one that is truly frontal, and the first stroke follows at once.
+# - at the end the camera goes all the way to its front view (render frame 244); only then does the picture give way to the drawing, in 17 soft frames that begin over the last hair of the turn, and the first stroke follows at once.
 import cv2,numpy as np,subprocess
-SQ,GO,RUN=13,131,32; LEAVE,FRONT,FADE=344,244,21; SLIP=2; N=LEAVE+1-(20-SQ)-SLIP+(FRONT-(LEAVE-123))+FADE
+SQ,GO,RUN=13,131,32; LEAVE,FRONT,FADE,EARLY=344,244,17,5; SLIP=2; N=LEAVE+1-(20-SQ)-SLIP+(FRONT-EARLY-(LEAVE-123))+FADE
 _Q=np.load('steady.npz')
 def held(k):                                                     # the render steadied as the film is
     f=png(k); j=k+123-int(_Q['a'])
@@ -57,13 +57,13 @@ def frames(only=()):
         if n>LEAVE-20: x=(n-LEAVE+20)/20; x=x*x*(3-2*x); f=f*(1-x)+np.clip(held(n-123)+off,0,255)*x      # from the film to the render itself, which goes on longer
         yield m,f,k,w,bg
     r.kill()
-    for k in range(LEAVE-122,FRONT+1):
+    for k in range(LEAVE-122,FRONT-EARLY+1):
         m+=1
         if want(m): yield m,np.clip(held(k)+off,0,255),float(k),1.,bg
-    last=np.clip(held(FRONT)+off,0,255)
     for i in range(1,FADE+1):
         m+=1; x=i/(FADE+1); w=1-x*x*(3-2*x)
-        if want(m): yield m,bg+(last-bg)*w,float(FRONT),w,bg
+        k=min(FRONT,FRONT-EARLY+i)
+        if want(m): yield m,bg+(np.clip(held(k)+off,0,255)-bg)*w,float(k),w,bg
 
 def calm(floor,k,w):
     """Near the start and the end the camera is low and the floor in front mirrors a lamp of the set: the floor stays as dark as it is just above that mirror image."""
