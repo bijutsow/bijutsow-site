@@ -20,7 +20,7 @@ const tap=()=>{if(state!=='play'||!live)return;const under=tower.at(-1).y;let y=
 const over=()=>{state='over';const n=tower.length-1,m=metres(n),r=things.filter(t=>t[0]<=m).at(-1);const old=best;if(m>best){best=m;try{localStorage.setItem('slide-best',m)}catch{}}
  end.querySelector('h1').textContent=show(n);end.querySelector('p').textContent=(r?`Taller than ${/floors/.test(r[1])?'':'a '}${r[1].replace(/^[A-Z](?=[a-z]+( floors| hoop)?$)/,c=>r[1]==='London bus'?c:c.toLowerCase())}. `:'')+(m>old&&old?'Your best so far.':`Your best is ${best.toFixed(1)} m.`);
  const L=[['Player A',12.2],['Player B',9.6],['Player C',7.3],['Player D',4.6],['Player E',2.3],['You',m]].sort((a,b)=>b[1]-a[1]);
- end.querySelector('tbody').replaceChildren(...L.map(([k,v],i)=>{const t=document.createElement('tr');t.className=k==='You'?'me':'';for(const x of[i+1,k,v.toFixed(1)+' m']){const c=document.createElement('td');c.textContent=x;t.append(c)}return t}));
+ end.querySelector('tbody').replaceChildren(...L.map((r,i)=>[...r,i]).filter((r,i,a)=>{if(innerWidth>=620)return true;const u=a.findIndex(q=>q[0]==='You'),f=Math.min(a.length-3,Math.max(0,u-1));return i>=f&&i<f+3}).map(([k,v,i])=>{const t=document.createElement('tr');t.className=k==='You'?'me':'';for(const x of[i+1,k,v.toFixed(1)+' m']){const c=document.createElement('td');c.textContent=x;t.append(c)}return t}));
  end.hidden=false;score.hidden=true};
 const spot=p=>[view.W/2+(dot(p,R)-view.mx)*view.z,view.H/2-(dot(p,U)-view.my)*view.z];
 const [rule,mark]=document.querySelectorAll('.ruler path'),g=$('.ruler g'),tags=[];
