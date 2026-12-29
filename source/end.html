@@ -34,7 +34,8 @@
 .talk a{color:inherit;text-underline-offset:5px}
 .talk .links{display:flex;gap:28px}
 .funds{font-size:13px;line-height:18px}.funds p{margin:0}.funds .note{max-width:620px;font-size:12px;opacity:.75;text-wrap:balance}.funds div{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin:14px 0}.funds img{display:block;height:32px;width:auto}.funds img:first-child{height:39px}
-@media(max-width:1139px){.talk footer{flex-direction:column-reverse;row-gap:32px!important}.talk footer .links{align-self:flex-end}}
+.talk footer .links{position:absolute;right:0;bottom:0;line-height:18px}
+@media(max-width:959px){.talk footer{flex-direction:column;row-gap:28px!important}.talk footer .links{position:static;align-self:flex-end}}
 @media(max-width:560px){.talk footer .links{align-self:flex-start}.funds img{height:24px}.funds img:first-child{height:30px}.funds div{gap:16px 24px}}
 .talk .room::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:420px;background:linear-gradient(to top,#0b0a08 8%,rgb(11 10 8/.86) 40%,rgb(11 10 8/.5) 70%,transparent)}
 .talk footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px}
