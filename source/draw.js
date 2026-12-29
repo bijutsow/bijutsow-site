@@ -116,7 +116,7 @@ const draw=data=>{
  const tell=()=>{const g=pull.value/1000,top=take.getBoundingClientRect().top,i=END.findIndex(e=>g<e),here=take.clientWidth>=1140?top<innerHeight*.45:scrollY-track.offsetTop-track.offsetParent.offsetTop>110||!pinned();
   lines_.forEach((l,n)=>{l.classList.toggle('on',here&&n===i);l.classList.toggle('past',n<i)})};
  /* the scroll and the slider are one: scrolling moves the thumb, dragging the thumb moves the page */
- const LEAD=.07,TAIL=.09,pinned=()=>track.classList.contains('pin')&&innerHeight>=600,origin=()=>track.getBoundingClientRect().top+scrollY,long=()=>track.offsetHeight-take.offsetHeight;let hand=false;
+ const LEAD=.07,TAIL=.09,pinned=()=>track.classList.contains('pin'),origin=()=>track.getBoundingClientRect().top+scrollY,long=()=>track.offsetHeight-take.offsetHeight;let hand=false;
  /* only the first way down is guided. Once the slider has reached its end and the page rests, the section lets go: it takes its normal height, and what is on the screen does not move */
  let rest=0,touch=false;addEventListener('touchstart',()=>touch=true,{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{touch=false;follow()},{passive:true});
  const free=()=>{if(!pinned()||hand)return;if(touch){rest=setTimeout(free,180);return}
@@ -130,7 +130,7 @@ const draw=data=>{
   const S=SEQ[which],a=Math.min(1,t/JOIN),s=1-Math.abs(2*a-1),at_=steps(which),lift=bit(s,at_.lift),open=bit(s,at_.open),pr=at_.pillow,off=Math.min(1,Math.max(0,(s-pr[0])/(pr[1]-pr[0])));
   /* frame: the outermost points of the piece land on vertical lines of the paper and its lowest point on a horizontal one,
      both when it is whole and when it is fully open */
-  const phone=W<=560,{cx,half,wide:beside}=desk_(W),low=H-216,room=H-180-(phone?96:120)-(beside?0:phone?84:96),WW=beside?2*half+120:W;
+  const phone=W<=560,{cx,half,wide:beside}=desk_(W),tight=phone&&H<620,low=H-(tight?180:216),room=H-(tight?138:180)-(phone?96:120)-(beside?0:phone?84:96),WW=beside?2*half+120:W;
   const [A,B]=boxes[which],set=(b,side,cell,room)=>{const w=Math.min(WW-side,room*(b[1]-b[0])/(b[3]-b[2])),n=Math.max(2,Math.floor(w/2/cell))*cell*2,z=n/(b[1]-b[0]);return[z,(b[0]+b[1])/2,b[2]]};
   /* open, the measures are gone, so the piece may use their room and hardly has to shrink */
   const deep=phone?low:H-156,a0=set(A,phone?120:120,phone?12:60,room),b0=set(B,phone?30:120,12,phone?room:deep-(beside?84:210));b0[0]=Math.min(a0[0],b0[0]);
@@ -162,7 +162,7 @@ const draw=data=>{
    `linear-gradient(90deg,transparent 24px,var(--ink) 0 ${at(g)},transparent 0) 0 23px/100% 3px no-repeat`].join(','))};
  take.style.setProperty('--morpho',mark('#000','#fffaf1'));
  pull.onpointerdown=()=>{hand=true;take.classList.add('used')};for(const e of['pointerup','pointercancel','touchend'])addEventListener(e,()=>{if(hand){hand=false;lead();follow()}});
- pull.oninput=()=>{take.classList.add('used');ticks();say();wake();lead();tell()};addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);
+ pull.oninput=()=>{take.classList.add('used');ticks();say();wake();lead();tell()};addEventListener('scroll',follow,{passive:true});addEventListener('resize',()=>{if(innerHeight<440&&innerWidth>innerHeight)track.classList.remove('pin');follow()});        /* a phone turned on its side has no room to hold the section */
  for(const r of take.querySelectorAll('[name=v]'))r.onchange=()=>{held=held||t<.004&&show===1;                      /* two whole pieces of one size: their measures stay where they are */
   next=r.id===which?null:r.id;to=next?0:1;ticks();say();wake()};
  if($('#vault').checked)which='vault';

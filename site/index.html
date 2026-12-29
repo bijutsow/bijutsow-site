@@ -133,16 +133,16 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 @media(max-width:890px) and (min-width:561px){.desk{--l:240px}}
 @media(max-width:890px) and (min-width:561px){.take{max-height:840px}}
 @media(max-width:560px){.take{height:720px;margin-top:-180px}.desk{--l:180px;--y:144px}.pick{bottom:23px}.pull{--t:30px}}
+@media(max-width:560px) and (max-height:620px){.desk{--y:114px}.pick{bottom:11px}.lines{top:84px}}
 /* Everyone passes through it: the section holds still while the scroll moves the slider from one end to the other, and a line beside the piece says what is happening to it. */
 .track:not(.pin) .take{margin-top:0}
 .lines{position:absolute;z-index:1;pointer-events:none;left:var(--tx,50%);width:var(--tw,80vw);top:calc(50% - 60px)}
 .lines p{position:absolute;left:0;top:50%;margin:0;width:100%;font-weight:500;font-size:var(--tf,60px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .lines p.on{opacity:1;transform:translateY(-50%);transition-delay:.12s}.lines p.past{transform:translateY(calc(-50% - 18px))}
-@media(min-height:600px){.track.pin{height:calc(100svh + 270vh)}.pin .take{position:sticky;top:0;max-height:none}}
+.track.pin{height:calc(100svh + 270svh)}.pin .take{position:sticky;top:0;max-height:none;min-height:440px}
 @media(max-width:1139px){.lines{left:0;width:100%;top:132px;text-align:center}.lines p{top:0;transform:translateY(14px);left:50%;translate:-50%;width:min(100% - 32px,17em);font-size:clamp(28px,5.4vw,52px)}.lines p.on{transform:none}.lines p.past{transform:translateY(-14px)}}
 @media(max-width:560px){.lines{top:96px}.lines p{white-space:nowrap;font-size:min(31px,8.2vw)}}
-@media(max-width:560px){.track .take{height:max(600px,100svh)}.track:not(.pin) .take{margin-top:-60px}}
-@media(max-width:560px) and (max-height:599px){.track .take{margin-top:-60px}}
+@media(max-width:560px){.track .take{height:max(440px,100svh);min-height:0}.track:not(.pin) .take{margin-top:-60px}}
 @media(prefers-reduced-motion:reduce){.lines p{transition:none}}
 @media(max-width:371px){.desk{--l:144px}}
 </style>
@@ -176,7 +176,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <label for="vault"><input class="sr" type="radio" name="v" id="vault">Vault</label></fieldset>
 </div>
 <div class="lines"><p>No screws, no tools</p><p>New look, same structure</p><p>Just slide them together</p><p>Made when you ask for it</p></div>
-</section></div><script>if(document.createElement('canvas').getContext('webgl2'))document.querySelector('.track').classList.add('pin')</script>
+</section></div><script>if(innerHeight>=440&&document.createElement('canvas').getContext('webgl2'))document.querySelector('.track').classList.add('pin')</script>
 
 <style>
 /* Key to the drawing: two cells square, each with its name beside it. */
@@ -532,7 +532,7 @@ const draw=data=>{
  const tell=()=>{const g=pull.value/1000,top=take.getBoundingClientRect().top,i=END.findIndex(e=>g<e),here=take.clientWidth>=1140?top<innerHeight*.45:scrollY-track.offsetTop-track.offsetParent.offsetTop>110||!pinned();
   lines_.forEach((l,n)=>{l.classList.toggle('on',here&&n===i);l.classList.toggle('past',n<i)})};
  /* the scroll and the slider are one: scrolling moves the thumb, dragging the thumb moves the page */
- const LEAD=.07,TAIL=.09,pinned=()=>track.classList.contains('pin')&&innerHeight>=600,origin=()=>track.getBoundingClientRect().top+scrollY,long=()=>track.offsetHeight-take.offsetHeight;let hand=false;
+ const LEAD=.07,TAIL=.09,pinned=()=>track.classList.contains('pin'),origin=()=>track.getBoundingClientRect().top+scrollY,long=()=>track.offsetHeight-take.offsetHeight;let hand=false;
  /* only the first way down is guided. Once the slider has reached its end and the page rests, the section lets go: it takes its normal height, and what is on the screen does not move */
  let rest=0,touch=false;addEventListener('touchstart',()=>touch=true,{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{touch=false;follow()},{passive:true});
  const free=()=>{if(!pinned()||hand)return;if(touch){rest=setTimeout(free,180);return}
@@ -546,7 +546,7 @@ const draw=data=>{
   const S=SEQ[which],a=Math.min(1,t/JOIN),s=1-Math.abs(2*a-1),at_=steps(which),lift=bit(s,at_.lift),open=bit(s,at_.open),pr=at_.pillow,off=Math.min(1,Math.max(0,(s-pr[0])/(pr[1]-pr[0])));
   /* frame: the outermost points of the piece land on vertical lines of the paper and its lowest point on a horizontal one,
      both when it is whole and when it is fully open */
-  const phone=W<=560,{cx,half,wide:beside}=desk_(W),low=H-216,room=H-180-(phone?96:120)-(beside?0:phone?84:96),WW=beside?2*half+120:W;
+  const phone=W<=560,{cx,half,wide:beside}=desk_(W),tight=phone&&H<620,low=H-(tight?180:216),room=H-(tight?138:180)-(phone?96:120)-(beside?0:phone?84:96),WW=beside?2*half+120:W;
   const [A,B]=boxes[which],set=(b,side,cell,room)=>{const w=Math.min(WW-side,room*(b[1]-b[0])/(b[3]-b[2])),n=Math.max(2,Math.floor(w/2/cell))*cell*2,z=n/(b[1]-b[0]);return[z,(b[0]+b[1])/2,b[2]]};
   /* open, the measures are gone, so the piece may use their room and hardly has to shrink */
   const deep=phone?low:H-156,a0=set(A,phone?120:120,phone?12:60,room),b0=set(B,phone?30:120,12,phone?room:deep-(beside?84:210));b0[0]=Math.min(a0[0],b0[0]);
@@ -578,7 +578,7 @@ const draw=data=>{
    `linear-gradient(90deg,transparent 24px,var(--ink) 0 ${at(g)},transparent 0) 0 23px/100% 3px no-repeat`].join(','))};
  take.style.setProperty('--morpho',mark('#000','#fffaf1'));
  pull.onpointerdown=()=>{hand=true;take.classList.add('used')};for(const e of['pointerup','pointercancel','touchend'])addEventListener(e,()=>{if(hand){hand=false;lead();follow()}});
- pull.oninput=()=>{take.classList.add('used');ticks();say();wake();lead();tell()};addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);
+ pull.oninput=()=>{take.classList.add('used');ticks();say();wake();lead();tell()};addEventListener('scroll',follow,{passive:true});addEventListener('resize',()=>{if(innerHeight<440&&innerWidth>innerHeight)track.classList.remove('pin');follow()});        /* a phone turned on its side has no room to hold the section */
  for(const r of take.querySelectorAll('[name=v]'))r.onchange=()=>{held=held||t<.004&&show===1;                      /* two whole pieces of one size: their measures stay where they are */
   next=r.id===which?null:r.id;to=next?0:1;ticks();say();wake()};
  if($('#vault').checked)which='vault';

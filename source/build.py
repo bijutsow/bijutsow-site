@@ -128,16 +128,16 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 @media(max-width:890px) and (min-width:561px){.desk{--l:240px}}
 @media(max-width:890px) and (min-width:561px){.take{max-height:840px}}
 @media(max-width:560px){.take{height:720px;margin-top:-180px}.desk{--l:180px;--y:144px}.pick{bottom:23px}.pull{--t:30px}}
+@media(max-width:560px) and (max-height:620px){.desk{--y:114px}.pick{bottom:11px}.lines{top:84px}}
 /* Everyone passes through it: the section holds still while the scroll moves the slider from one end to the other, and a line beside the piece says what is happening to it. */
 .track:not(.pin) .take{margin-top:0}
 .lines{position:absolute;z-index:1;pointer-events:none;left:var(--tx,50%);width:var(--tw,80vw);top:calc(50% - 60px)}
 .lines p{position:absolute;left:0;top:50%;margin:0;width:100%;font-weight:500;font-size:var(--tf,60px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .lines p.on{opacity:1;transform:translateY(-50%);transition-delay:.12s}.lines p.past{transform:translateY(calc(-50% - 18px))}
-@media(min-height:600px){.track.pin{height:calc(100svh + 270vh)}.pin .take{position:sticky;top:0;max-height:none}}
+.track.pin{height:calc(100svh + 270svh)}.pin .take{position:sticky;top:0;max-height:none;min-height:440px}
 @media(max-width:1139px){.lines{left:0;width:100%;top:132px;text-align:center}.lines p{top:0;transform:translateY(14px);left:50%;translate:-50%;width:min(100% - 32px,17em);font-size:clamp(28px,5.4vw,52px)}.lines p.on{transform:none}.lines p.past{transform:translateY(-14px)}}
 @media(max-width:560px){.lines{top:96px}.lines p{white-space:nowrap;font-size:min(31px,8.2vw)}}
-@media(max-width:560px){.track .take{height:max(600px,100svh)}.track:not(.pin) .take{margin-top:-60px}}
-@media(max-width:560px) and (max-height:599px){.track .take{margin-top:-60px}}
+@media(max-width:560px){.track .take{height:max(440px,100svh);min-height:0}.track:not(.pin) .take{margin-top:-60px}}
 @media(prefers-reduced-motion:reduce){.lines p{transition:none}}
 @media(max-width:371px){.desk{--l:144px}}
 </style>
@@ -171,7 +171,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <label for="vault"><input class="sr" type="radio" name="v" id="vault">Vault</label></fieldset>
 </div>
 <div class="lines"><p>No screws, no tools</p><p>New look, same structure</p><p>Just slide them together</p><p>Made when you ask for it</p></div>
-</section></div><script>if(document.createElement('canvas').getContext('webgl2'))document.querySelector('.track').classList.add('pin')</script>
+</section></div><script>if(innerHeight>=440&&document.createElement('canvas').getContext('webgl2'))document.querySelector('.track').classList.add('pin')</script>
 
 <style>
 /* Key to the drawing: two cells square, each with its name beside it. */
