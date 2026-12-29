@@ -1,9 +1,9 @@
 # The film frame by frame, for wide.py and tall.py, with its timing:
 # - the square is drawn in 13 frames instead of 20;
 # - the camera of the render stands still while the drawing changes into the piece, then sets off at once and faster than it was rendered, easing into its own pace;
-# - at the end the camera goes all the way to its front view (render frame 244); only then does the picture give way to the drawing, in 7 soft frames, and the first stroke follows at once.
+# - at the end the camera goes all the way to its front view (render frame 244); only then does the picture give way to the drawing, in 21 soft frames, from the first one that is truly frontal, and the first stroke follows at once.
 import cv2,numpy as np,subprocess
-SQ,GO,RUN=13,131,32; LEAVE,FRONT,FADE=344,244,7; SLIP=2; N=LEAVE+1-(20-SQ)-SLIP+(FRONT-(LEAVE-123))+FADE
+SQ,GO,RUN=13,131,32; LEAVE,FRONT,FADE=344,244,21; SLIP=2; N=LEAVE+1-(20-SQ)-SLIP+(FRONT-(LEAVE-123))+FADE
 _Q=np.load('steady.npz')
 def held(k):                                                     # the render steadied as the film is
     f=png(k); j=k+123-int(_Q['a'])

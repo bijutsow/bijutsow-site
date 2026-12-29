@@ -192,17 +192,13 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 
 <!--J-->
 <style>
-/* Four lines in four pieces, joined the way the real ones are: each comes from the front and slides home along its depth. */
-.made{--row:min(1500px,var(--wide));--p:calc(var(--row)/4.243);width:var(--row);margin-left:calc(var(--cx) - var(--row)/2);padding:60px 0 180px;display:grid;grid-template-columns:repeat(4,var(--p))}
-.made h2{position:relative;isolation:isolate;height:var(--p);margin:0;display:grid;place-content:center;box-sizing:border-box;padding:0 calc(var(--p)*.09) calc(var(--p)*.25) calc(var(--p)*.15);text-align:center;font-weight:500;font-size:calc(var(--p)*.104);line-height:1.22;letter-spacing:-.015em;text-wrap:balance;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:calc(var(--i)*.16s)}
-.made h2 svg{position:absolute;z-index:-1;left:0;bottom:0;width:calc(var(--p)*1.25);height:calc(var(--p)*1.092);overflow:visible;fill:#000;stroke:#fffaf1;stroke-width:1.6px}
-.made h2:nth-child(even){color:#000}.made h2:nth-child(even) svg{fill:#fffaf1}
-.made.wait h2{transform:scale(1.22);opacity:0}
-@media(max-width:1139px){.made{--row:min(760px,var(--wide));--p:calc(var(--row)/2.243);grid-template-columns:repeat(2,var(--p));padding-bottom:132px}.made h2{font-size:calc(var(--p)*.108)}
-.made h2:nth-child(even){color:inherit}.made h2:nth-child(even) svg{fill:#000}.made h2:nth-child(2),.made h2:nth-child(3){color:#000}.made h2:nth-child(2) svg,.made h2:nth-child(3) svg{fill:#fffaf1}}
-@media(prefers-reduced-motion:reduce){.made h2{transition:none}}
+/* Four short lines read as one statement: each lights up as it comes up the screen. */
+.made{width:var(--wide);margin:0 auto;padding:120px 0 240px}
+.made h2{margin:0;font-weight:500;font-size:min(112px,calc(var(--wide)*.086));line-height:1.14;letter-spacing:-.03em;white-space:nowrap}
+@media(max-width:760px){.made{padding:72px 0 168px}.made h2{line-height:1.3;letter-spacing:-.025em}}
 </style>
-<section class="made" aria-label="How it works"><h2 style="--i:0"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>No screws, no tools</h2><h2 style="--i:1"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>Just slide them together</h2><h2 style="--i:2"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>Made when you ask for it</h2><h2 style="--i:3"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>New look,<br>same structure</h2></section>
+<section class="made" aria-label="How it works"><h2>No screws, no tools.</h2><h2>Just slide them together.</h2><h2>Made when you ask for it.</h2><h2>New look, same structure.</h2></section>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const L=[...document.querySelectorAll('.made h2')],lit=()=>L.forEach(l=>{const b=l.getBoundingClientRect(),x=Math.min(1,Math.max(0,(innerHeight*.84-b.top-b.height/2)/(innerHeight*.2)));l.style.opacity=(.26+.74*x*x*(3-2*x)).toFixed(3)});addEventListener('scroll',lit,{passive:true});addEventListener('resize',lit);lit()}</script>
 
 <!--/J-->
 <style>
