@@ -1,9 +1,9 @@
 # The film frame by frame, for wide.py and tall.py, with its timing:
 # - the square is drawn in 13 frames instead of 20;
 # - the camera of the render stands still while the drawing changes into the piece, then sets off at once and faster than it was rendered, easing into its own pace;
-# - at the end the camera goes all the way to its front view (render frame 244); only then does the picture give way to the drawing, in 17 soft frames that begin over the last hair of the turn, and the first stroke follows at once.
+# - at the end the camera goes all the way to its front view (render frame 244); only then does the picture give way to the drawing, in 23 soft frames that begin while it is still arriving, and the first stroke follows at once.
 import cv2,numpy as np,subprocess
-SQ,GO,RUN=13,131,32; LEAVE,FRONT,FADE,EARLY=344,244,17,5; SLIP=2; N=LEAVE+1-(20-SQ)-SLIP+(FRONT-EARLY-(LEAVE-123))+FADE
+SQ,GO,RUN=13,131,32; LEAVE,FRONT,FADE,EARLY=344,244,23,17; SLIP=2; N=LEAVE+1-(20-SQ)-SLIP+(FRONT-EARLY-(LEAVE-123))+FADE
 _Q=np.load('steady.npz')
 def held(k):                                                     # the render steadied as the film is
     f=png(k); j=k+123-int(_Q['a'])
@@ -61,7 +61,7 @@ def frames(only=()):
         m+=1
         if want(m): yield m,np.clip(held(k)+off,0,255),float(k),1.,bg
     for i in range(1,FADE+1):
-        m+=1; x=i/(FADE+1); w=1-x*x*(3-2*x)
+        m+=1; x=(i/(FADE+1))**1.3; w=1-x*x*(3-2*x)
         k=min(FRONT,FRONT-EARLY+i)
         if want(m): yield m,bg+(np.clip(held(k)+off,0,255)-bg)*w,float(k),w,bg
 

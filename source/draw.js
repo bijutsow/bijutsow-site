@@ -117,7 +117,12 @@ const draw=data=>{
   lines_.forEach((l,n)=>{l.classList.toggle('on',here&&n===i);l.classList.toggle('past',n<i)})};
  /* the scroll and the slider are one: scrolling moves the thumb, dragging the thumb moves the page */
  const LEAD=.07,TAIL=.09,pinned=()=>track.classList.contains('pin')&&innerHeight>=600,origin=()=>track.getBoundingClientRect().top+scrollY,long=()=>track.offsetHeight-take.offsetHeight;let hand=false;
+ /* only the first way down is guided. Once the slider has reached its end and the page rests, the section lets go: it takes its normal height, and what is on the screen does not move */
+ let rest=0,touch=false;addEventListener('touchstart',()=>touch=true,{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{touch=false;follow()},{passive:true});
+ const free=()=>{if(!pinned()||hand)return;if(touch){rest=setTimeout(free,180);return}
+  const root=document.documentElement,y=take.getBoundingClientRect().top;root.style.overflowAnchor='none';track.classList.remove('pin');scrollBy({top:take.getBoundingClientRect().top-y,behavior:'instant'});requestAnimationFrame(()=>root.style.overflowAnchor='');tell()};
  const follow=()=>{if(pinned()&&!hand){const v=Math.round(1000*Math.min(1,Math.max(0,((scrollY-origin())/long()-LEAD)/(1-LEAD-TAIL))));
+   clearTimeout(rest);if(v===1000)rest=setTimeout(free,180);
    if(+pull.value!==v){pull.value=v;if(v>10)take.classList.add('used');ticks();say();wake()}}tell()};
  const lead=()=>{if(pinned())scrollTo({top:origin()+(pull.value/1000*(1-LEAD-TAIL)+LEAD)*long(),behavior:'instant'})};
  const paint=()=>{
