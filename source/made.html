@@ -1,12 +1,15 @@
 <!--J-->
 <style>
-.made{position:relative;--w:min(1200px,var(--wide));width:var(--w);margin-left:calc(var(--cx) - var(--w)/2);padding:36px 0 156px;display:grid;grid-template-columns:1fr 1fr;gap:60px;text-align:center}
-.made h2{max-width:11.5em;justify-self:center}
-.made h2{margin:0;font-weight:500;font-size:48px;line-height:60px;letter-spacing:-.02em;text-wrap:balance}
-@media(max-width:1139px){.made h2{font-size:36px;line-height:48px}}
-@media(max-width:760px){.made{grid-template-columns:1fr;padding-bottom:120px;gap:42px}.made h2{font-size:30px;line-height:42px}}
+/* Four lines in four pieces, joined the way the real ones are: each comes from the front and slides home along its depth. */
+.made{--row:min(1500px,var(--wide));--p:calc(var(--row)/4.243);width:var(--row);margin-left:calc(var(--cx) - var(--row)/2);padding:60px 0 180px;display:grid;grid-template-columns:repeat(4,var(--p))}
+.made h2{position:relative;isolation:isolate;height:var(--p);margin:0;display:grid;place-content:center;box-sizing:border-box;padding:0 calc(var(--p)*.09) calc(var(--p)*.25) calc(var(--p)*.15);text-align:center;font-weight:500;font-size:calc(var(--p)*.104);line-height:1.22;letter-spacing:-.015em;text-wrap:balance;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:calc(var(--i)*.16s)}
+.made h2 svg{position:absolute;z-index:-1;left:0;bottom:0;width:calc(var(--p)*1.25);height:calc(var(--p)*1.092);overflow:visible;fill:#000;stroke:#fffaf1;stroke-width:1.6px}
+.made h2:nth-child(even){color:#000}.made h2:nth-child(even) svg{fill:#fffaf1}
+.made.wait h2{transform:scale(1.22);opacity:0}
+@media(max-width:1139px){.made{--row:min(760px,var(--wide));--p:calc(var(--row)/2.243);grid-template-columns:repeat(2,var(--p));padding-bottom:132px}.made h2{font-size:calc(var(--p)*.108)}
+.made h2:nth-child(even){color:inherit}.made h2:nth-child(even) svg{fill:#000}.made h2:nth-child(2),.made h2:nth-child(3){color:#000}.made h2:nth-child(2) svg,.made h2:nth-child(3) svg{fill:#fffaf1}}
+@media(prefers-reduced-motion:reduce){.made h2{transition:none}}
 </style>
-<section class="made" aria-label="How it works"><h2>No screws and no tools</h2><h2>Slide them together</h2>
-<h2>Made when you ask for it</h2><h2>Customise it:<br>new look, same structure</h2></section>
+<section class="made" aria-label="How it works"><h2 style="--i:0"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>No screws, no tools</h2><h2 style="--i:1"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>Just slide them together</h2><h2 style="--i:2"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>Made when you ask for it</h2><h2 style="--i:3"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>New look,<br>same structure</h2></section>
 
 <!--/J-->

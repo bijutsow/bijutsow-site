@@ -48,7 +48,8 @@
 .many p{margin:24px 0 0;font-size:24px;line-height:36px}
 .many small{position:absolute;z-index:1;left:calc(var(--cx) - var(--wide)/2);bottom:40px;font-size:16px}
 .many::before,.proto::before{content:"";position:absolute;z-index:1;left:0;right:0;height:18.93px;--cut:url("data:image/svg+xml,EDGE");-webkit-mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x;mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x}
-.many::before{top:-1px;background:#fffaf1;rotate:180deg}
+/* the film's own edge climbs into the white like every other one: here the white is painted around it */
+.many::before{top:-1px;height:19.93px;background:#fffaf1;-webkit-mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;-webkit-mask-composite:xor;mask-composite:exclude}
 /* The working sheet: the first full size piece beside its title block. */
 .proto{position:relative;width:100%;padding:132px 0}
 .proto::before{bottom:calc(100% - 1px);background:#000}

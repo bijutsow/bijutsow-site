@@ -89,7 +89,7 @@ m.onchange=()=>{const t=v.currentTime,p=v.paused;pick();v.currentTime=t;if(!p||v
 
 <style>
 /* The drawing sheet rises out of the floor of the film. The part over the film is a strip of its own: a mask as tall as the whole sheet is too much for some phones. */
-.sheet{position:relative;isolation:isolate;background:linear-gradient(#000,#000)}
+.sheet{overflow-x:clip;position:relative;isolation:isolate;background:linear-gradient(#000,#000)}
 .sheet::before,.sheet::after{content:"";position:absolute;z-index:-1;left:0;right:0;pointer-events:none;background-color:#000;
 background-image:linear-gradient(rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(rgb(255 250 241/.036) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.036) 1px,transparent 1px);
 background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(--cx) 0;}
@@ -192,14 +192,17 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 
 <!--J-->
 <style>
-.made{position:relative;--w:min(1200px,var(--wide));width:var(--w);margin-left:calc(var(--cx) - var(--w)/2);padding:36px 0 156px;display:grid;grid-template-columns:1fr 1fr;gap:60px;text-align:center}
-.made h2{max-width:11.5em;justify-self:center}
-.made h2{margin:0;font-weight:500;font-size:48px;line-height:60px;letter-spacing:-.02em;text-wrap:balance}
-@media(max-width:1139px){.made h2{font-size:36px;line-height:48px}}
-@media(max-width:760px){.made{grid-template-columns:1fr;padding-bottom:120px;gap:42px}.made h2{font-size:30px;line-height:42px}}
+/* Four lines in four pieces, joined the way the real ones are: each comes from the front and slides home along its depth. */
+.made{--row:min(1500px,var(--wide));--p:calc(var(--row)/4.243);width:var(--row);margin-left:calc(var(--cx) - var(--row)/2);padding:60px 0 180px;display:grid;grid-template-columns:repeat(4,var(--p))}
+.made h2{position:relative;isolation:isolate;height:var(--p);margin:0;display:grid;place-content:center;box-sizing:border-box;padding:0 calc(var(--p)*.09) calc(var(--p)*.25) calc(var(--p)*.15);text-align:center;font-weight:500;font-size:calc(var(--p)*.104);line-height:1.22;letter-spacing:-.015em;text-wrap:balance;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:calc(var(--i)*.16s)}
+.made h2 svg{position:absolute;z-index:-1;left:0;bottom:0;width:calc(var(--p)*1.25);height:calc(var(--p)*1.092);overflow:visible;fill:#000;stroke:#fffaf1;stroke-width:1.6px}
+.made h2:nth-child(even){color:#000}.made h2:nth-child(even) svg{fill:#fffaf1}
+.made.wait h2{transform:scale(1.22);opacity:0}
+@media(max-width:1139px){.made{--row:min(760px,var(--wide));--p:calc(var(--row)/2.243);grid-template-columns:repeat(2,var(--p));padding-bottom:132px}.made h2{font-size:calc(var(--p)*.108)}
+.made h2:nth-child(even){color:inherit}.made h2:nth-child(even) svg{fill:#000}.made h2:nth-child(2),.made h2:nth-child(3){color:#000}.made h2:nth-child(2) svg,.made h2:nth-child(3) svg{fill:#fffaf1}}
+@media(prefers-reduced-motion:reduce){.made h2{transition:none}}
 </style>
-<section class="made" aria-label="How it works"><h2>No screws and no tools</h2><h2>Slide them together</h2>
-<h2>Made when you ask for it</h2><h2>Customise it:<br>new look, same structure</h2></section>
+<section class="made" aria-label="How it works"><h2 style="--i:0"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>No screws, no tools</h2><h2 style="--i:1"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>Just slide them together</h2><h2 style="--i:2"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>Made when you ask for it</h2><h2 style="--i:3"><svg viewBox="0 -415 475 415" aria-hidden="true"><use href="#mod"/></svg>New look,<br>same structure</h2></section>
 
 <!--/J-->
 <style>
@@ -252,7 +255,8 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 .many p{margin:24px 0 0;font-size:24px;line-height:36px}
 .many small{position:absolute;z-index:1;left:calc(var(--cx) - var(--wide)/2);bottom:40px;font-size:16px}
 .many::before,.proto::before{content:"";position:absolute;z-index:1;left:0;right:0;height:18.93px;--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 39.97'%3E%3Cpath d='M380.0 9.1L378.2 9.6L376.7 10.9L376.2 12.0L375.9 13.8L373.0 20.4L368.3 26.0L364.5 29.0L360.2 31.2L355.5 32.6L350.7 33.0L345.7 32.5L326.3 27.0L316.5 25.6L306.5 25.0L296.8 25.4L286.9 26.7L277.1 29.2L266.6 32.9L263.8 32.8L262.2 32.1L260.3 30.0L259.8 28.2L259.8 26.4L260.4 24.6L261.6 23.2L265.9 20.4L268.5 17.7L269.9 14.3L270.1 9.6L268.8 6.1L265.8 2.4L263.0 0.8L259.5 0.0L255.7 0.3L242.5 5.2L224.3 10.1L205.9 12.9L193.2 13.6L180.7 13.4L162.0 11.2L143.7 7.0L124.7 0.3L121.1 0.0L118.3 0.5L116.9 1.1L113.1 3.8L111.3 6.5L110.2 9.8L110.3 13.1L112.1 17.8L114.4 20.5L118.8 23.2L119.9 24.6L120.6 26.4L120.4 29.1L119.5 30.8L118.2 32.1L116.5 32.8L113.9 32.9L103.7 29.3L94.0 26.8L78.5 25.1L68.5 25.2L58.9 26.1L48.7 28.3L36.9 32.1L32.1 33.0L24.6 32.5L19.8 31.0L15.5 28.8L11.6 25.8L8.3 22.0L5.7 17.8L3.4 10.9L1.9 9.6L0.0 9.1L0.0 40.0L380.0 40.0Z'/%3E%3C/svg%3E");-webkit-mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x;mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x}
-.many::before{top:-1px;background:#fffaf1;rotate:180deg}
+/* the film's own edge climbs into the white like every other one: here the white is painted around it */
+.many::before{top:-1px;height:19.93px;background:#fffaf1;-webkit-mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;-webkit-mask-composite:xor;mask-composite:exclude}
 /* The working sheet: the first full size piece beside its title block. */
 .proto{position:relative;width:100%;padding:132px 0}
 .proto::before{bottom:calc(100% - 1px);background:#000}

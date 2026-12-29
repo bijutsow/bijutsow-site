@@ -160,7 +160,7 @@ document.querySelectorAll('[data-film]').forEach(v=>{
  new IntersectionObserver((l,o)=>{if(l.some(e=>e.isIntersecting)){src();o.disconnect()}},{rootMargin:'100%'}).observe(v);
  new IntersectionObserver(l=>{seen=l[l.length-1].isIntersecting;if(still)return;seen?run(v):v.pause()},{threshold:.2}).observe(v)});
 /* the modules that count fill in once, when the figure is reached */
-if(!still)document.querySelectorAll('.fact').forEach(f=>{f.classList.add('wait');new IntersectionObserver((l,o)=>{if(l.some(e=>e.isIntersecting)){f.classList.remove('wait');o.disconnect()}},{threshold:.55}).observe(f)});
+if(!still)document.querySelectorAll('.fact,.made').forEach(f=>{f.classList.add('wait');new IntersectionObserver((l,o)=>{if(l.some(e=>e.isIntersecting)){f.classList.remove('wait');o.disconnect()}},{threshold:.55}).observe(f)});
 
 /* fetched once the reader starts moving, so it never competes with the film */
 const first=()=>{removeEventListener('scroll',first);fetch('morpho.json').then(r=>r.json()).then(j=>{draw(j)}).catch(e=>console.warn(e))};

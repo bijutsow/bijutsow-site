@@ -3,7 +3,7 @@ import cv2,numpy as np,subprocess,sys
 from film import frames,N,calm,between
 W,H=1080,2340; I='hero_src.mp4'; O='/mnt/user-data/outputs/site/hero-tall.mp4'; X0,T=320,800; Q=np.load('steady.npz')
 # (frame, centre x, width) in the wide film. The end is framed like the start, so the loop holds.
-K=[(0,945,1040),(134,945,1040),(163,882,1050),(186,882,1050),(219,940,1190),(291,940,1190),(341,945,1040),(348,945,1040)]
+K=[(0,945,1040),(134,945,1040),(163,882,1050),(186,882,1050),(219,940,1190),(291,940,1190),(350,945,1040),(N,945,1040)]
 # One continuous move: the path between those marks is blurred over about a second, so the frame never stops and starts again.
 P=np.array([[np.interp(i,[k[0] for k in K],[k[j] for k in K]) for j in(1,2)] for i in range(-90,N+90)])
 _g=np.exp(-.5*(np.arange(-45,46)/13)**2); _g/=_g.sum(); P=np.stack([np.convolve(P[:,j],_g,'same') for j in(0,1)],1)[90:90+N]
