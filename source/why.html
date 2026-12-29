@@ -41,12 +41,12 @@
 <!--J-->
 <style>
 /* Real pieces, small: the film of the printed scale models. Its wall is the colour of the room. */
-.many{--ink:#1b1413;color:var(--ink);position:relative;height:calc(100vh + 90px);height:calc(100svh + 90px);min-height:690px;overflow:hidden;background:#bdaeaf}
+.many{--ink:#1b1413;color:var(--ink);position:relative;height:calc(100vh + 270px);height:calc(100svh + 270px);min-height:870px;overflow:hidden;background:#bdaeaf}
 .many video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .many .words{position:absolute;z-index:1;top:144px;bottom:0;left:calc(var(--cx) - var(--wide)/2);width:var(--wide)}
 .many h2,.proto h2{margin:0;font-weight:500;font-size:clamp(40px,5.4vw,80px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .many p{margin:24px 0 0;font-size:24px;line-height:36px}
-.many small{position:absolute;left:0;bottom:132px;font-size:16px}
+.many small{position:absolute;right:0;bottom:132px;font-size:16px}
 .many::before,.proto::before{content:"";position:absolute;z-index:1;left:0;right:0;height:18.93px;--cut:url("data:image/svg+xml,EDGE");-webkit-mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x;mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x}
 /* the film's own edge climbs into the white like every other one: here the white is painted around it */
 .many::before{top:-1px;height:19.93px;background:#fffaf1;-webkit-mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;-webkit-mask-composite:xor;mask-composite:exclude}
@@ -62,8 +62,9 @@
 .proto .in>div>p{margin:30px 0 0;font-size:20px;line-height:30px;color:rgb(255 250 241/.85)}
 .proto .go{margin-top:30px;background:var(--ink);color:#000}.proto .go:hover{background:#fff}
 @media(max-width:1000px){.proto .in{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media(max-width:1139px){.many video{object-position:62% 100%}}
 @media(max-aspect-ratio:1/1){.many video{object-position:50% 40%}}
-@media(max-width:560px){.many .words{top:108px}.many p{font-size:20px;line-height:30px;margin-top:14px}.many{height:calc(100svh + 60px)}.many small{position:static;display:block;margin-top:14px}.proto{padding:96px 0}.proto h2{font-size:40px;line-height:95px}}
+@media(max-width:560px){.many .words{top:108px}.many p{font-size:20px;line-height:30px;margin-top:14px}.many{height:calc(100svh + 180px)}.many small{position:static;display:block;margin-top:14px}.proto{padding:96px 0}.proto h2{font-size:40px;line-height:95px}}
 </style>
 <section class="many" aria-labelledby="many">
 <div class="words"><h2 id="many">One module.<br>Endless possibilities.</h2><p>From a standalone piece to an <span style="white-space:nowrap">ever-evolving</span> composition.</p><small>Filmed with 3D printed scale models</small></div>
