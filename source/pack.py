@@ -22,7 +22,9 @@ r('<title>Bijutsow</title>',f'''<title>{T}</title>
 <meta property="og:title" content="{T}"><meta property="og:description" content="{X}">
 <meta property="og:image" content="https://www.bijutsow.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/exo-latin-500.woff2" as="font" type="font/woff2" crossorigin>''')
 # the form: Netlify finds it in the page and keeps what it receives
 r('<form novalidate>','<form novalidate name="contact" method="POST" data-netlify="true" netlify-honeypot="website">\n<input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></p>')
@@ -33,10 +35,16 @@ s=s[:i]+"""const b=form.querySelector('.go');b.disabled=true;said.textContent='S
 s=s.replace('<style>\n','<style>\n'+css,1); open(D+'index.html','w').write(s)
 used={f for f in os.listdir(S) if f not in('index.html','privacy.html') and (f in s or f.rsplit('.',1)[0] in('hero-tall','hero-tall-light','hero-light','poster-tall','many-wide','many-tall','hero','poster','proto'))}; print('left out',set(os.listdir(S))-used-{'index.html','privacy.html'})
 for f in used: shutil.copy(S+f,D)
-q=open(S+'privacy.html').read(); q=re.sub(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>\n','',q); q=q.replace('<style>\n','<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="canonical" href="https://www.bijutsow.com/privacy.html">\n<style>\n'+css,1).replace('href="index.html"','href="/"'); open(D+'privacy.html','w').write(q)
+q=open(S+'privacy.html').read(); q=re.sub(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>\n','',q); q=q.replace('<style>\n','<link rel="icon" href="favicon.ico" sizes="32x32">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="canonical" href="https://www.bijutsow.com/privacy.html">\n<style>\n'+css,1).replace('href="index.html"','href="/"'); open(D+'privacy.html','w').write(q)
 i=Image.open(S+'poster.jpg').convert('RGB'); w,h=i.size; C=round(h*1200/630*.86); H=round(C*630/1200); i.crop(((w-C)//2-20,h-H,(w-C)//2-20+C,h)).resize((1200,630),Image.LANCZOS).save(D+'share.jpg',quality=88)
 m=re.search(r'<(?:path|symbol)[^>]*id="mod"[^>]*>',s).group(0); d=re.search(r' d="([^"]+)"',m) or re.search(r' d="([^"]+)"',s[s.index(m):])
-open(D+'icon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -460 500 500"><rect x="-40" y="-460" width="500" height="500" rx="90" fill="#1b1a16"/><path d="{d.group(1)}" fill="#cea578"/></svg>')
+# The front of the Vista (icon2.py): white on dark browsers, black on light ones. The .ico is always black, for Safari and Google; the iPhone home screen needs a solid ground.
+I=open('icon_bw.svg').read(); open(D+'icon.svg','w').write(I)
+import cairosvg,io
+from PIL import Image as _I
+P_=re.sub(r'<style>.*?</style>','',I); png=lambda x,n:_I.open(io.BytesIO(cairosvg.svg2png(bytestring=x.encode(),output_width=n,output_height=n))).convert('RGBA')
+png(P_,48).save(D+'favicon.ico',sizes=[(16,16),(32,32),(48,48)])
+_a=_I.new('RGBA',(180,180),(27,26,22,255)); _m=png(P_.replace('#1b1a16','#fffaf1'),124); _a.alpha_composite(_m,(28,28)); _a.convert('RGB').save(D+'apple-touch-icon.png')
 open(D+'_redirects','w').write('/morpho / 301\n/who-are-we /#who 301\n/circular-vision / 301\n/talk-with-us /#talk 301\n')
 open(D+'_headers','w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n')
 open(D+'robots.txt','w').write('User-agent: *\nAllow: /\n')
