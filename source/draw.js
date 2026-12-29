@@ -6,6 +6,12 @@ form.onchange=e=>{if(e.target.name==='topic')ask()};ask();
 form.onsubmit=e=>{e.preventDefault();const m=$('#mail');
  if(!m.value.trim()||!m.checkValidity()){said.textContent='Write your email so we can answer you.';m.focus();return}
  said.innerHTML='This form is not connected yet, so nothing was sent. Until then, write to us on <a href="https://instagram.com/bijutsow">Instagram</a>.'};
+/* Someone comes back from the configurator: what they made goes with their email. */
+{const c=new URLSearchParams(location.search).get('morpho')||'';if(/^[ab]{1,5}\.[ck](-[ab]{1,5}\.[ck]){0,9}$/.test(c)){
+ const L=c.split('-'),cm=x=>String(Math.round(x/5)/2),N=L.reduce((a,x)=>a+x.indexOf('.'),0),
+  t=`${N} ${N===1?'piece':'pieces'}, ${cm(475.4+380*(L.length-1))} × 38 × ${cm(380*Math.max(...L.map(x=>x.indexOf('.')))+59.5)} cm`,m=form.querySelector('.mine');
+ m.hidden=false;m.firstElementChild.textContent='Your Morpho: '+t+'.';m.querySelector('a').href='configure.html#'+c;$('#morpho-code').value=t+' https://bijutsow.com/configure#'+c;
+ history.scrollRestoration='manual';addEventListener('load',()=>$('#talk').scrollIntoView({behavior:'instant'}))}}
 const hot=window.claude?.hot,keep=['mail','note'];hot?.snapshot?.(()=>Object.fromEntries(keep.map(i=>[i,$('#'+i).value])));hot?.ready?.(d=>{for(const i of keep)if(d?.[i])$('#'+i).value=d[i]});
 
 /* The drawing. morpho.json holds the CAD meshes of the eight parts, already reduced to what this view can see:
@@ -135,7 +141,7 @@ const draw=data=>{
   /* open, the measures are gone, so the piece may use their room and hardly has to shrink */
   const deep=phone?low:H-156,a0=set(A,phone?120:120,phone?12:60,room),b0=set(B,phone?30:120,12,phone?room:deep-(beside?84:210));b0[0]=Math.min(a0[0],b0[0]);
   if(t>JOIN){
-   const u=crowd(t),wide=Math.min(WW-(phone?30:120),1200),fit=u=>{const b=E.bounds(group(u,1e5));return[Math.min(a0[0],wide/(b[1]-b[0]),(deep-(phone?168:beside?84:210))/(b[3]-b[2])),(b[0]+b[1])/2,b[2]]};
+   const u=crowd(t),wide=Math.min(WW-(phone?30:120),1200),fit=u=>{const b=E.bounds(group(u,1e5));return[Math.min(a0[0],wide/(b[1]-b[0]),(deep-(phone?214:beside?84:276))/(b[3]-b[2])),(b[0]+b[1])/2,b[2]]};
    const v=[a0,fit(1),fit(2)],i=u<1?0:1,k=soft(i?(u-1)/.45:u/.9),z=mix(v[i][0],v[i+1][0],k),base=mix(low,deep,soft(u/.5)),mx=mix(v[i][1],v[i+1][1],k)-(cx-W/2)/z,my=mix(v[i][2],v[i+1][2],k)+(base-H/2)/z;
    size(W,H,z,mx,my,0);
    E.render(group(u,E.away(W+2*(W/2-cx),H,Math.min(z,v[2][0]))+1400),{W,H,z,mx,my,show,pen:mix(1.35,1.1,Math.min(1,u))});return}

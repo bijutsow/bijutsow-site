@@ -28,13 +28,26 @@ r('<title>Bijutsow</title>',f'''<title>{T}</title>
 <link rel="preload" href="fonts/exo-latin-500.woff2" as="font" type="font/woff2" crossorigin>''')
 # the form: Netlify finds it in the page and keeps what it receives
 r('<form novalidate>','<form novalidate name="contact" method="POST" data-netlify="true" netlify-honeypot="website">\n<input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></p>')
-r('<input id="mail" type="email"','<input id="mail" name="email" type="email"'); r('<textarea id="note">','<textarea id="note" name="message">')
+r('<input id="mail" type="email"','<input id="mail" name="email" type="email"'); r('id="morpho-code"','id="morpho-code" name="morpho"'); r('<textarea id="note">','<textarea id="note" name="message">')
 i=s.index("said.innerHTML='This form is not connected yet"); j=s.index("'}",i)
 s=s[:i]+"""const b=form.querySelector('.go');b.disabled=true;said.textContent='Sending…';const w=$('#topic-waitlist').checked;
- fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw 0;m.value='';$('#note').value='';said.textContent=w?'You are on the waitlist. We will write when the first pieces are ready.':'Message sent. We will answer by email.'}).catch(()=>{said.innerHTML='That did not go through. Try again, or write to us on <a href="https://instagram.com/bijutsow">Instagram</a>.'}).finally(()=>{b.disabled=false})"""+s[j+1:]
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw 0;m.value='';$('#note').value='';$('#morpho-code').value='';form.querySelector('.mine').hidden=true;said.textContent=w?'You are on the waitlist. We will write when the first pieces are ready.':'Message sent. We will answer by email.'}).catch(()=>{said.innerHTML='That did not go through. Try again, or write to us on <a href="https://instagram.com/bijutsow">Instagram</a>.'}).finally(()=>{b.disabled=false})"""+s[j+1:]
 s=s.replace('<style>\n','<style>\n'+css,1); open(D+'index.html','w').write(s)
-used={f for f in os.listdir(S) if f not in('index.html','privacy.html') and (f in s or f.rsplit('.',1)[0] in('hero-tall','hero-tall-light','hero-light','poster-tall','many-wide','many-tall','hero','poster','proto'))}; print('left out',set(os.listdir(S))-used-{'index.html','privacy.html'})
+used={f for f in os.listdir(S) if f not in('index.html','privacy.html','configure.html') and (f in s or f.rsplit('.',1)[0] in('hero-tall','hero-tall-light','hero-light','poster-tall','many-wide','many-tall','hero','poster','proto'))}; print('left out',set(os.listdir(S))-used-{'index.html','privacy.html'})
+used|={'morpho3d.json'}; used-={'configure.html'}
 for f in used: shutil.copy(S+f,D)
+k=open(S+'configure.html').read(); k=re.sub(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>\n','',k); KT='Configure your Morpho | Bijutsow'; KX='Put your own Morpho together: up to ten wide and five high, open or with a drawer, under a cushion or cork.'
+k=k.replace(f'<title>{KT}</title>',f'''<title>{KT}</title>
+<meta name="description" content="{KX}">
+<link rel="canonical" href="https://www.bijutsow.com/configure">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bijutsow"><meta property="og:url" content="https://www.bijutsow.com/configure">
+<meta property="og:title" content="{KT}"><meta property="og:description" content="{KX}">
+<meta property="og:image" content="https://www.bijutsow.com/share-configure.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">''').replace('<style>\n','<style>\n'+css,1).replace('index.html?morpho=','/?morpho=').replace('href="index.html#talk"','href="/#talk"').replace('href="index.html"','href="/"'); assert 'index.html' not in k; open(D+'configure.html','w').write(k); shutil.copy('share-configure.jpg',D)
 q=open(S+'privacy.html').read(); q=re.sub(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>\n','',q); q=q.replace('<style>\n','<link rel="icon" href="favicon.ico" sizes="32x32">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="canonical" href="https://www.bijutsow.com/privacy.html">\n<style>\n'+css,1).replace('href="index.html"','href="/"'); open(D+'privacy.html','w').write(q)
 i=Image.open(S+'poster.jpg').convert('RGB'); w,h=i.size; C=round(h*1200/630*.86); H=round(C*630/1200); i.crop(((w-C)//2-20,h-H,(w-C)//2-20+C,h)).resize((1200,630),Image.LANCZOS).save(D+'share.jpg',quality=88)
 m=re.search(r'<(?:path|symbol)[^>]*id="mod"[^>]*>',s).group(0); d=re.search(r' d="([^"]+)"',m) or re.search(r' d="([^"]+)"',s[s.index(m):])

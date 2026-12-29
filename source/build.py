@@ -138,6 +138,12 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 @media(max-width:1139px){.lines{left:0;width:100%;top:132px;text-align:center}.lines p{top:0;transform:translateY(14px);left:50%;translate:-50%;width:min(100% - 32px,17em);font-size:clamp(28px,5.4vw,52px)}.lines p.on{transform:none}.lines p.past{transform:translateY(-14px)}}
 @media(max-width:560px){.lines{top:96px}.lines p{white-space:nowrap;font-size:min(31px,8.2vw)}}
 @media(max-width:560px){.track .take{height:max(440px,100svh);min-height:0}.track:not(.pin) .take{margin-top:-60px}}
+/* the way into the configurator: drawn in line only, so that the cork stays with "I want it!" */
+.lines a{display:flex;align-items:center;width:max-content;min-height:60px;margin-top:36px;padding:0 32px;border:1.5px solid var(--ink);border-radius:24px;background:#000;color:var(--ink);font-size:20px;line-height:24px;letter-spacing:0;text-decoration:none;visibility:hidden;transition:background-color .2s,color .2s}
+@media(min-width:1140px){.lines .order{font-size:calc(var(--tf,60px)*.88);white-space:nowrap}}
+.lines .on a{visibility:visible;pointer-events:auto}.lines a:hover{background:var(--ink);color:#000}
+@media(max-width:1139px){.lines .wide{display:none}.lines a{margin:16px auto 0;min-height:48px;padding:0 24px;font-size:18px;border-radius:20px}}
+@media(max-width:560px){.lines .order{font-size:min(25px,6.5vw)}.lines .order a{margin-top:10px;min-height:44px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.lines p{transition:none}}
 @media(max-width:371px){.desk{--l:144px}}
 </style>
@@ -170,7 +176,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <label for="vista"><input class="sr" type="radio" name="v" id="vista" checked>Vista</label>
 <label for="vault"><input class="sr" type="radio" name="v" id="vault">Vault</label></fieldset>
 </div>
-<div class="lines"><p>No screws, no tools</p><p>New look, same structure</p><p>Just slide them together</p><p>Made when you ask for it</p></div>
+<div class="lines"><p>No screws, no tools</p><p>New look, same structure</p><p>Just slide them together</p><p class="order">Made to order, <br class="wide">composed by you<a href="configure.html">Configure your Morpho</a></p></div>
 </section></div><script>if(innerHeight>=440&&document.createElement('canvas').getContext('webgl2'))document.querySelector('.track').classList.add('pin')</script>
 
 <style>
@@ -344,4 +350,5 @@ DRAWJS
 </body>
 </html>
 '''
+open('/mnt/user-data/outputs/site/configure.html','w').write(open('/home/claude/word/conf.html').read().replace('CONFJS',open('/home/claude/word/conf.js').read()))
 open('/mnt/user-data/outputs/site/index.html','w').write(o.replace('DRAWJS',open('/home/claude/word/draw.js').read()).replace('OUTLINE',OUT).replace('ENDHTML',END))
