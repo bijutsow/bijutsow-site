@@ -1,6 +1,6 @@
 # The film for wide screens: the 1920 film untouched in the middle, the real room rendered on both sides (strips.py). Nothing is blurred or invented.
 import cv2,numpy as np,subprocess,sys
-from film import frames,calm
+from film import frames,calm,between
 W,H,X=2720,1080,400; O='/mnt/user-data/outputs/site/hero.mp4'; only=[int(a) for a in sys.argv[1:]]; Q=np.load('steady.npz')
 enc=None if only else subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 30 -i - -an -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -g 30 -movflags +faststart -vf scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+bicubic -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv'.split()+[O],stdin=subprocess.PIPE)
 rng=np.random.default_rng(3); grain=[(rng.random((H,W,1),np.float32)-.5)*1.2+.5 for _ in range(4)]
@@ -14,7 +14,7 @@ def room(k):                                                     # one render fr
 for n,g,k,w,bg in frames(only):
     out=np.empty((H,W,3),np.float32); out[:]=bg
     if k:
-        out=bg+(room(k)-bg)*w
+        out=bg+(between(room,k)-bg)*w
         for s,q in((slice(0,X+40),g[:,:40]-out[:,X:X+40]),(slice(X+1880,W),g[:,-40:]-out[:,X+1880:X+1920])): out[:,s]+=np.median(q.reshape(-1,3),axis=0)
     keepL,keepR=out[:,X:X+40].copy(),out[:,X+1880:X+1920].copy(); out[:,X:X+1920]=g
     out[:,X:X+40]=keepL*(1-ramp)+g[:,:40]*ramp; out[:,X+1880:X+1920]=keepR*ramp+g[:,-40:]*(1-ramp)

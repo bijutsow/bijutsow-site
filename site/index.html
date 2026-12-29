@@ -370,7 +370,7 @@ if(location.hash&&(self!==top||performance.getEntriesByType('navigation')[0]?.ty
 for(const a of document.querySelectorAll('a[href^="#"]'))a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();const o=$(a.getAttribute('href'));o.scrollIntoView({behavior:still?'auto':'smooth'});o.tabIndex=-1;o.focus({preventScroll:true})});
 
 /* Film */
-if(still){video.pause();video.currentTime=9.25}
+if(still){video.pause();video.currentTime=8.3}
 new IntersectionObserver(([e])=>{if(still)return;e.isIntersecting?run(video):video.pause()}).observe(hero);
 // a phone that is saving battery may refuse to start films by itself: the first touch starts the ones in view
 addEventListener('touchend',()=>{if(!still)for(const v of document.querySelectorAll('video')){const b=v.getBoundingClientRect();if(v.paused&&!v.style.visibility&&b.bottom>0&&b.top<innerHeight)v.play().catch(()=>{})}},{once:true,passive:true});

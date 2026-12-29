@@ -1,9 +1,9 @@
 # Upright cut of the film for phones: a closer window on the piece, with the real room rendered above and below (strips_tall.py). Nothing is blurred or invented.
 import cv2,numpy as np,subprocess,sys
-from film import frames,N,calm
+from film import frames,N,calm,between
 W,H=1080,2340; I='hero_src.mp4'; O='/mnt/user-data/outputs/site/hero-tall.mp4'; X0,T=320,800; Q=np.load('steady.npz')
 # (frame, centre x, width) in the wide film. The end is framed like the start, so the loop holds.
-K=[(0,945,1040),(151,945,1040),(186,882,1050),(206,882,1050),(239,940,1190),(311,940,1190),(366,945,1040),(374,945,1040)]
+K=[(0,945,1040),(134,945,1040),(163,882,1050),(186,882,1050),(219,940,1190),(291,940,1190),(341,945,1040),(348,945,1040)]
 # One continuous move: the path between those marks is blurred over about a second, so the frame never stops and starts again.
 P=np.array([[np.interp(i,[k[0] for k in K],[k[j] for k in K]) for j in(1,2)] for i in range(-90,N+90)])
 _g=np.exp(-.5*(np.arange(-45,46)/13)**2); _g/=_g.sum(); P=np.stack([np.convolve(P[:,j],_g,'same') for j in(0,1)],1)[90:90+N]
@@ -21,7 +21,7 @@ def room(k):                                                     # one render fr
 for n,f,k0,w,bg in frames(only):
     g=f[:,X0:X0+WW]; out=np.empty((HH,WW,3),np.float32); out[:]=bg
     if k0:
-        out=bg+(room(k0)-bg)*w
+        out=bg+(between(room,k0)-bg)*w
         for s,q in((slice(0,T+40),g[:40]-out[T:T+40]),(slice(T+1040,HH),g[-40:]-out[T+1040:T+1080])): out[s]+=np.clip(np.median(q.reshape(-1,3),axis=0),-3,3)
     A,B=out[T:T+110].copy(),out[T+970:T+1080].copy(); out[T:T+1080]=g            # the construction circles that run past the old frame fade out instead of stopping
     out[T:T+110]=A*(1-ramp)+g[:110]*ramp; out[T+970:T+1080]=B*(1-ramp[::-1])+g[-110:]*ramp[::-1]
