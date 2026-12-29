@@ -25,13 +25,13 @@ header img{display:block;width:144px;height:auto}
 .plus::before{content:"";grid-area:1/1;width:36px;height:36px;border-radius:14px;border:1.5px solid var(--ink);background:#000;transition:background-color .2s}
 .plus::after{content:"";grid-area:1/1;width:14px;height:14px;background:linear-gradient(var(--ink),var(--ink)) 50%/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/1.5px 100% no-repeat}
 .plus:hover::before{background:var(--cork)}.plus:hover::after{filter:brightness(0)}.plus[hidden]{display:none}
+.stage .plus,.stage svg{transition:opacity .2s}.turning .plus,.turning svg{opacity:0;transition-duration:.08s}.turning .plus{pointer-events:none}
+.zoom{position:absolute;right:24px;bottom:24px;display:grid;border:1px solid var(--line);border-radius:18px;background:#000;overflow:hidden}.zoom button{width:44px;height:44px;border:0;padding:0;background:linear-gradient(var(--ink),var(--ink)) 50%/14px 1.5px no-repeat}.zoom button:first-child{background:linear-gradient(var(--ink),var(--ink)) 50%/14px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/1.5px 14px no-repeat;border-bottom:1px solid var(--line)}.zoom button:hover{background-color:rgb(255 250 241/.14)}.zoom button:focus-visible{outline-offset:-4px}.zoom button:disabled{opacity:.35}
 .hint{position:absolute;left:0;right:0;bottom:24px;margin:0;text-align:center;font-size:16px;color:var(--soft);pointer-events:none;transition:opacity .4s}.used .hint{opacity:0}
 aside{background:#000;border-left:1px solid var(--line);padding:30px 36px 28px;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
 h1{margin:0;font-weight:500;font-size:40px;line-height:44px;letter-spacing:-.025em}
 h2{margin:0 0 10px;font-size:18px;line-height:24px;font-weight:500}
 .row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.start{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:18px;background:none;transition:background-color .2s,color .2s}.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:#000;border-color:var(--ink)}
 fieldset{border:0;margin:0;padding:0}fieldset .in{display:grid;grid-template-columns:1fr 1fr;height:54px;border:1px solid var(--ink);border-radius:22px;overflow:hidden}
 legend{padding:0;margin:0 0 10px}
 fieldset label{display:grid;place-items:center;cursor:pointer;transition:background-color .2s,color .2s}fieldset label:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
@@ -44,19 +44,18 @@ fieldset .in:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px
 @media(max-height:830px) and (min-width:1000px){aside{gap:16px;padding-top:22px;padding-bottom:20px}h1{font-size:34px;line-height:38px}fieldset .in{height:46px}h2,legend{margin-bottom:6px}.want{min-height:52px}.sum{padding-top:14px;gap:10px}}
 @media(max-width:999px){main{display:block;height:auto;min-height:0}.stage{height:62vh;height:62svh;min-height:360px}aside{border-left:0;border-top:1px solid var(--line);padding:28px 24px 36px;overflow:visible}header{left:18px;top:16px}header img{width:104px}.sum{margin-top:8px}}
 @media(min-width:640px) and (max-width:999px){aside{padding:36px 60px 48px}}
-@media(max-width:560px){h1{font-size:34px;line-height:38px}.stage text{font-size:15px}.plus::before{width:30px;height:30px;border-radius:12px}.hint{bottom:10px;font-size:15px}}
+@media(max-width:560px){h1{font-size:34px;line-height:38px}.stage text{font-size:15px}.plus::before{width:30px;height:30px;border-radius:12px}.hint{bottom:10px;font-size:15px}.zoom{right:12px;bottom:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><a href="index.html" aria-label="Bijutsow, back to the site"><img src="logo.png" width="1207" height="236" alt="Bijutsow"></a></header>
 <main>
-<section class="stage" aria-label="Your Morpho"><canvas role="img" aria-label="Drawing of your Morpho"></canvas><svg aria-hidden="true"><path/><text/><text/><text/></svg><div class="spots"></div><div class="list sr"></div><p class="hint">Drag to turn it. Tap a piece to change it.</p></section>
+<section class="stage" aria-label="Your Morpho"><canvas role="img" aria-label="Drawing of your Morpho"></canvas><svg aria-hidden="true"><path/><text/><text/><text/></svg><div class="spots"></div><div class="list sr"></div><div class="zoom"><button type="button" data-z="1.5" aria-label="Zoom in"></button><button type="button" data-z=".6667" aria-label="Zoom out"></button></div><p class="hint"></p></section>
 <aside>
-<h1>Configure your Morpho</h1>
-<div><h2>Start from</h2><div class="start"></div></div>
+<h1>Configure yours</h1>
 <div class="row"><p class="who_" aria-live="polite"></p><button class="text all" type="button">Select all</button></div>
-<fieldset class="front"><legend>Front</legend><div class="in"><label><input class="sr" type="radio" name="t" value="a">Vista, open</label><label><input class="sr" type="radio" name="t" value="b">Vault, drawer</label></div></fieldset>
+<fieldset class="front"><legend>Front</legend><div class="in"><label><input class="sr" type="radio" name="t" value="a">Vista</label><label><input class="sr" type="radio" name="t" value="b">Vault</label></div></fieldset>
 <fieldset class="top"><legend>On top</legend><div class="in"><label><input class="sr" type="radio" name="c" value="c">Cushion</label><label><input class="sr cork" type="radio" name="c" value="k">Cork</label></div></fieldset>
 <div class="row"><button class="text undo" type="button">Undo</button><button class="text less" type="button">Remove this piece</button></div>
 <div class="sum"><p aria-live="polite"><b class="count"></b><span class="dims"></span></p><p class="wall" hidden>Four or five high, it has to be fixed to a wall.</p>
