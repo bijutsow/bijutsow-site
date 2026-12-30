@@ -14,7 +14,7 @@ body.night{--ink:var(--paper);--flat:#6d5f66;--on:var(--black)}
 button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--ink);outline-offset:4px}[hidden]{display:none!important}.mo{font:600 1.36em/0 Caveat,cursive;letter-spacing:0;margin-right:.04em}
 .stage{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 .stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.sky{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;transition:stroke .8s}.sky .far{opacity:.45}.sky .flat{fill:var(--flat);stroke:none;transition:fill .8s}.sky .land{fill:#fffaf1;stroke:none}.sky .dot{fill:#fffaf1;stroke:none}
+.sky{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;transition:stroke .8s}.sky .far{opacity:.45}.sky .flat{fill:var(--flat);stroke:none;transition:fill .8s}.sky .land{fill:#fffaf1;stroke:none}.sky .shade{fill:#eadfcb;stroke:none}.sky .dot{fill:#fffaf1;stroke:none}
 .mark{stroke-width:1}.mark>path:first-child{opacity:.28;stroke-dasharray:1 6}.mark .flat{fill:none;stroke:var(--ink)}.mark.past .flat{fill:var(--ink)}.mark text{fill:var(--ink);stroke:none;font-size:15px}
 .hud{position:fixed;left:20px;top:max(18px,env(safe-area-inset-top));pointer-events:none}
 .points{display:inline-block;font-size:76px;line-height:72px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.high{font-size:18px;margin-top:2px}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
 .do{display:flex;align-items:center;gap:26px}.go{height:60px;min-width:180px;padding:0 28px;border:0;border-radius:24px;background:var(--black);color:var(--paper);font-size:20px;transition:background-color .2s}.go:hover{background:#000}.go:active{scale:.98}
 .text{padding:10px 0;border:0;background:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.text:hover{text-decoration-thickness:2px}
 .tap{position:fixed;left:50%;translate:-50% 0;bottom:34px;margin:0;color:var(--black);white-space:nowrap;pointer-events:none}
-@media(min-width:760px){.hud{left:48px;top:36px}.points{font-size:112px;line-height:100px}.sound{right:38px;top:32px}.card{color:var(--ink)}.go{background:var(--ink);color:var(--on)}.go:hover{background:color-mix(in srgb,var(--ink) 88%,var(--on))}.card{left:auto;right:8vw;width:400px;bottom:50%;translate:0 50%}.card h1{font-size:72px;line-height:80px}.word.big{font-size:52px;line-height:60px}}
+@media(min-width:760px){.hud{left:48px;top:36px}.points{font-size:112px;line-height:100px}.sound{right:38px;top:32px}.card{color:var(--ink)}.go{background:var(--ink);color:var(--on)}.go:hover{background:color-mix(in srgb,var(--ink) 88%,var(--on))}.card{left:auto;right:8vw;width:400px;bottom:auto;top:30%}.card.low{color:var(--black)}.low .go{background:var(--black);color:var(--paper)}.low .go:hover{background:#000}.card h1{font-size:72px;line-height:80px}.word.big{font-size:52px;line-height:60px}}
 /* the result waits until the eye has stepped back and the whole tower is in sight */
 .end{animation:in .5s 1.3s both}@keyframes in{0%{opacity:0;visibility:hidden}1%{visibility:visible}100%{opacity:1;visibility:visible}}
 @media(prefers-reduced-motion:reduce){.word.on{animation-timing-function:linear}}
