@@ -3,14 +3,17 @@ s=open('engine2d.js').read(); a=s.index('/* ---- the drawing'); b=s.index('/* --
 def r(x,y):
     global e
     assert e.count(x)==1,(e.count(x),x[:80]); e=e.replace(x,y)
-i=e.index("  if(kind==0){"); j=e.index("  c=vec4(col*dim,1);"); e=e[:i]+"""  float l=dot(r,normalize(R*-.5+U*.62+D*.6));vec3 t=tint;if(kind==0&&o.x>26.&&o.x<354.&&o.z>28.&&o.z<384.)t=vec3(.29,.185,.235);          /* flat colour in three steps, like cut paper; inside the frame it is dusk */
-  col=t*(l>.42?1.:l>.02?.86:.7);
+i=e.index("  if(kind==0){"); j=e.index("  c=vec4(col*dim,1);"); e=e[:i]+"""  float l=dot(r,normalize(R*-.62+U*.6+D*.5));vec3 t=tint;                                    /* drawn, not painted: a clear tone, a shade, and fine hatching where the light does not reach */
+  if(kind==0){if(o.x>26.&&o.x<354.&&o.z>28.&&o.z<384.)t*=vec3(.62,.57,.52);float sh=smoothstep(.5,.44,l),dp=smoothstep(.06,.0,l);col=t*mix(1.,.9,sh)*mix(1.,.84,dp);
+   if(abs(n.y)<.9){float gap=dp>.5?8.:16.,x=o.y/gap,w=max(length(vec2(dFdx(x),dFdy(x))),1e-4),dd=abs(fract(x)-.5)/w;col=mix(col,ink,smoothstep(1.,.1,dd)*sh*mix(.3,.42,dp)*smoothstep(.6,.25,w));}}
+  else{vec3 base=t*mix(1.,.72,smoothstep(.45,.1,l));for(int i=0;i<2;i++){float s=i==0?9.:21.;vec2 g=q/s+float(i)*3.7,j=floor(g);float h=rnd(j);vec2 m=vec2(rnd(j+7.),rnd(j+13.))*.6+.2;float a=h*6.283;vec2 d=(g-j-m)*s;d=mat2(cos(a),-sin(a),sin(a),cos(a))*d;
+    base=mix(base,rnd(j+21.)>.3?t*vec3(.5,.4,.3):mix(t,vec3(1.,.93,.8),.6),smoothstep(.7,-.7,(length(d*vec2(1.,2.2))-(i==0?mix(.5,1.7,rnd(j+3.)):mix(1.,4.,rnd(j+3.))))*zoom)*step(.35,h)*.5);}col=base;}
 """+e[j:]
 r("uniform vec3 tip;out vec3 v;","uniform vec3 tip;uniform float sq;out vec3 v;"); r("void main(){o=a*.02;vec3 q=o+move;","void main(){o=a*.02;vec3 b=vec3(237.5+(o.x-237.5)*(1.-sq*.5),170.+(o.y-170.)*(1.-sq*.5),o.z*(1.+sq));vec3 q=b+move;")
-r("if(!here&&hard&&!bone)e=0.;",""); r("vec3 ink=cork?vec3(.1,.055,.02):vec3(1.,.98,.945);","vec3 ink=vec3(.2,.125,.1);")
-r("gl.uniform3fv(face.u('tip'),p.tip||[0,0,0]);","gl.uniform3fv(face.u('tip'),p.tip||[0,0,0]);gl.uniform1f(face.u('sq'),p.sq||0);"); r("gl.uniform1f(line.u('w'),.62*dpr*ss)","gl.uniform1f(line.u('w'),1.35*dpr*ss)")
-i=open('icon_bw.svg').read(); d=re.search(r' d="([^"]+)"',i)[1]; v=re.search(r'viewBox="([^"]+)"',i)[1]
-t=open('play_tail.js').read().replace('VISTAPATH',d).replace('VISTABOX',v).replace('const P=PLANCK,','const P=planck,')
+r("if(!here&&hard&&!bone)e=0.;",""); r("vec3 ink=cork?vec3(.1,.055,.02):vec3(1.,.98,.945);","vec3 ink=vec3(.105,.085,.075);")
+r("gl.uniform3fv(face.u('tip'),p.tip||[0,0,0]);","gl.uniform3fv(face.u('tip'),p.tip||[0,0,0]);gl.uniform1f(face.u('sq'),p.sq||0);"); r("gl.uniform1f(line.u('w'),.62*dpr*ss)","gl.uniform1f(line.u('w'),.6*dpr*ss)")
+r("return mix(b,vec4(ink*(pale?.45:1.),1),e);","return mix(b,vec4(ink*(pale?.45:1.),1),here?e*thin:e*thin*thin);"); r("uniform float ss,w,mm;","uniform float ss,w,mm,thin;"); r("gl.uniform1f(line.u('mm'),2*DEEP);","gl.uniform1f(line.u('mm'),2*DEEP);gl.uniform1f(line.u('thin'),Math.max(.12,Math.min(1,z*G/70)));")    # far away the lines thin out instead of turning everything black
+t=open('play_tail.js').read().replace('const P=PLANCK,','const P=planck,')
 open('/home/claude/three/game.js','w').write("import * as planck from 'planck';\nconst $=q=>document.querySelector(q),G=380;\n"+e+t)
 print(subprocess.run('cd /home/claude/three && npx esbuild game.js --bundle --minify --format=iife --target=es2022 --outfile=/mnt/user-data/outputs/slide/game.js 2>&1 | tail -3',shell=True,capture_output=True,text=True).stdout)
 open('/mnt/user-data/outputs/slide/index.html','w').write(open('play.html').read())

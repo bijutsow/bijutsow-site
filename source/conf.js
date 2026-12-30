@@ -4,13 +4,12 @@ import * as T from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoade
 const $=q=>document.querySelector(q),G=380,HIGH=5,WIDE=10,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const STOOL='a.c';
 const FORM=/^([ab]\d{0,2}){1,5}\.[ck]\d{0,2}(-([ab]\d{0,2}){1,5}\.[ck]\d{0,2}){0,9}$/;
-/* the corks: the plain board, then the sheets of the supplier; the covers: six cottons, then the textile corks. The first of each needs no number in the link */
-const CORK=['Natural','Fjord Black','Fjord Maroon','Fjord Moss','Fjord Ginger','Fjord White','Snow White','Samba','Iceberg Nat','Iceberg Grey','Iceberg Green','Iceberg Red','HD Sandwich','Tiger','Angola'],
- COTTON=[['Ecru','#e9dfcc'],['Ochre','#cf9433'],['Terracotta','#b04f33'],['Moss','#5b6843'],['Ocean','#32556f'],['Charcoal','#35332f']],
- SKIN=['Natural','Rustic','White','Mustard','Pink','Aubergine','Red','Turquoise','Green','Grey','Country','Brown','Snake','Dark Blue','Black'],slug=n=>n.toLowerCase().replace(' ','-');
+/* one cork and six cottons for now. A second cork added here brings its swatches back; the first of each needs no number in the link */
+const CORK=['Natural'],
+ COTTON=[['Ecru','#e9dfcc'],['Ochre','#cf9433'],['Terracotta','#b04f33'],['Moss','#5b6843'],['Ocean','#32556f'],['Charcoal','#35332f']],slug=n=>n.toLowerCase().replace(' ','-');
 let ids=0,cols=[],sel=null,past=[],last='b';
 const code=()=>cols.map(c=>c.m.map(p=>p.t+(p.k||'')).join('')+'.'+c.c+(c.f||'')).join('-');
-const read=s=>s.split('-').map(q=>{const[m,c]=q.split('.');return{m:m.match(/[ab]\d*/g).map(q=>({id:++ids,t:q[0],k:(+q.slice(1)||0)%CORK.length})),c:c[0],f:(+c.slice(1)||0)%(c[0]==='k'?CORK.length:COTTON.length+SKIN.length),id:++ids}});
+const read=s=>s.split('-').map(q=>{const[m,c]=q.split('.');return{m:m.match(/[ab]\d*/g).map(q=>({id:++ids,t:q[0],k:(+q.slice(1)||0)%CORK.length})),c:c[0],f:(+c.slice(1)||0)%(c[0]==='k'?CORK.length:COTTON.length),id:++ids}});
 const find=id=>{for(const[i,c]of cols.entries()){const r=c.m.findIndex(p=>p.id===id);if(r>=0)return{i,r,c,p:c.m[r]}}return null};
 const cm=x=>String(Math.round(x/5)/2);
 const span=()=>({w:475.4+G*(cols.length-1),d:380,h:G*Math.max(...cols.map(c=>c.m.length))+59.5});
@@ -27,10 +26,12 @@ const picture=(f,colour)=>tex[f]??=loader.loadAsync('cork/'+f+'.webp').then(t=>{
 /* one picture, laid a little differently on every piece; the piece shows itself in a plain colour until the picture is there */
 const lay=(m,slot,f,x,y,seed,tile)=>{picture(f,slot==='map').then(b=>{const t=b.clone();if(tile)t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/x,1/y);if(!tile)t.offset.set((seed*.37)%1,(seed*.61)%1);m[slot]=t;if(slot==='map')m.color.set('#fff'),m.userData.c&&(m.userData.c.set('#fff'),m.color.multiplyScalar(m.userData.dim??1));m.needsUpdate=true;wake()}).catch(()=>{});return m};
 const paint={
- petg:()=>{const m=new T.MeshPhysicalMaterial({color:'#efeae1',roughness:.42,clearcoat:.18,clearcoatRoughness:.5,vertexColors:true});m.normalScale.set(.9,.9);return lay(m,'normalMap','layers-normal',.008,.09,0,true)},
+ /* PETG: smooth, printed one millimetre at a time along the depth. The joints are drawn by the shader, so they stay fine up close and melt away, without a moiré, once they are smaller than the screen can show */
+ petg:()=>{const m=new T.MeshPhysicalMaterial({color:'#f1ede5',roughness:.4,clearcoat:.12,clearcoatRoughness:.45,vertexColors:true});m.onBeforeCompile=s=>{
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float deep_;varying vec3 along_;').replace('#include <begin_vertex>','#include <begin_vertex>\ndeep_=position.y*1000.;along_=normalize(normalMatrix*vec3(0.,1.,0.));');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float deep_;varying vec3 along_;').replace('#include <color_fragment>','#include <color_fragment>\nfloat bead_=deep_*6.28318,seen_=1.-smoothstep(.24,.46,fwidth(deep_));diffuseColor.rgb*=1.-.09*seen_*pow(.5+.5*cos(bead_),2.);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(abs(dot(normal,along_))<.7)normal=normalize(normal+along_*-sin(bead_)*.13*seen_);')};return m},
  cork:(i,seed)=>{const m=new T.MeshStandardMaterial({color:'#b98a55',roughness:.86,vertexColors:true});m.normalScale.set(.4,.4);lay(m,'map','sheet-'+slug(CORK[i]),.52,.52,seed);return lay(m,'normalMap','cork-normal',.4,.4,seed)},
- cover:(i,seed)=>{if(i<COTTON.length){const m=new T.MeshPhysicalMaterial({color:COTTON[i][1],roughness:.95,sheen:.25,sheenRoughness:.8,sheenColor:new T.Color(COTTON[i][1]),vertexColors:true});m.normalScale.set(.8,.8);return lay(m,'normalMap','weave-normal',.036,.036,0,true)}
-  const m=new T.MeshStandardMaterial({color:'#8a7a66',roughness:.72,vertexColors:true});m.normalScale.set(.16,.16);lay(m,'map','cloth-'+slug(SKIN[i-COTTON.length]),.46,.46,seed);return lay(m,'normalMap','cork-normal',.3,.3,seed)}};
+ cover:(i,seed)=>{const m=new T.MeshPhysicalMaterial({color:COTTON[i][1],roughness:.95,sheen:.25,sheenRoughness:.8,sheenColor:new T.Color(COTTON[i][1]),vertexColors:true});m.normalScale.set(.8,.8);return lay(m,'normalMap','weave-normal',.036,.036,0,true)}};
 const setup=async()=>{gl.toneMapping=T.NeutralToneMapping;gl.toneMappingExposure=.98;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;gl.setClearColor(0,0);loader=new T.TextureLoader;
  const p=new T.PMREMGenerator(gl);world.environment=p.fromScene(new RoomEnvironment,.03).texture;world.environmentRotation.set(Math.PI/2,0,0);world.environmentIntensity=.42;
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.0025;sun.shadow.radius=5;
@@ -57,7 +58,7 @@ const sync=()=>{const want=new Map;let late=0;                   /* a cushion ar
 const away=()=>{const b=view||{z:.4,W:1200,H:800,far:6000};return Math.min(b.far*.6,(b.W+b.H)/b.z*.7+700)};
 const box=()=>{const s=span();return[[0,s.w],[-20,360],[0,s.h]]};
 const corners=b=>[0,1,2,3,4,5,6,7].map(i=>[b[0][i&1],b[1][i>>1&1],b[2][i>>2]]);
-const FAR=5;let near=1,pan=[0,0];                     /* what the eye asked for: how close, and shifted by how much */
+const FAR=13;let near=1,pan=[0,0];                     /* what the eye asked for: how close, and shifted by how much */
 const aim=()=>{const W=stage.clientWidth,H=stage.clientHeight,small=W<620,s=span(),px=small?54:120,top=small?100:130,low=small?74:110,f=3*Math.max(W,H*1.2),c=[s.w/2,170,s.h/2];
  /* how far the eye has to stand for the whole to fit between the margins, from any side */
  let far=f/(small?.4:.78);const l=Math.hypot(s.w,s.d)/2;far=Math.max(far,l*2*f/(W-2*px)+l,(s.h*.93+l*.7)*f/(H-top-low)+l);for(const q of corners(box())){const v=q.map((a,i)=>a-c[i]);far=Math.max(far,Math.abs(dot(v,R))*2*f/(W-2*px)+dot(v,D),Math.abs(dot(v,U))*2*f/(H-top-low)+dot(v,D))}
@@ -117,7 +118,7 @@ const pickOne=id=>{sel=id;if(id)last=find(id).p.t;tell();wake()};
 const who=$('.who_'),all=$('.all'),less=$('.less'),undo=$('.undo'),list=$('.list'),want=$('.want'),tops=$('.top');
 const MO='<b class="mo">Morpho</b>',covers=$('.cover_');
 /* swatches: made once for each set, then only told which one is on. A set is a list of [name, background] */
-const strip=(f,n)=>(q,i)=>[q,`url(cork/${f}.webp) ${n>1?i/(n-1)*100:0}% 0/${n*100}% 100%`],SETS={cork:CORK.map(strip('sheets',CORK.length)),cover:[...COTTON.map(([n,h])=>[n+' cotton',h]),...SKIN.map(strip('cloths',SKIN.length)).map(([n,b])=>[n+' cork fabric',b])]};
+const strip=(f,n)=>(q,i)=>[q,`url(cork/${f}.webp) ${n>1?i/(n-1)*100:0}% 0/${n*100}% 100%`],SETS={cork:CORK.map(strip('sheets',CORK.length)),cover:COTTON};
 const paintbox=(q,set,name,on)=>{const b=$(q),r=b.querySelector('.dots');if(b.set!==set){b.set=set;r.replaceChildren(...set.map(([n,h],i)=>{const l=document.createElement('label'),o=document.createElement('input');l.style.background=h;l.title=n;o.type='radio';o.className='sr';o.name=q;o.value=i;o.ariaLabel=n;
   o.onchange=()=>change(()=>{const f=sel&&find(sel);for(const c of cols){if(q==='.cork_'){for(const p of c.m)if(!f||p===f.p)p.k=i}else if(!f||c===f.c)c.f=i}});l.append(o);return l}))}
  const one=on.every(x=>x===on[0])?on[0]:-1;[...r.querySelectorAll('input')].forEach((o,i)=>o.checked=i===one);b.querySelector('legend').textContent=name+': '+(one<0?'mixed':set[one][0])};
@@ -126,7 +127,7 @@ const tell=()=>{const f=sel&&find(sel);if(!f)sel=null;const every=cols.flatMap(c
  const t=f?[f.p.t]:every.map(p=>p.t),k=f?[f.c.c]:cols.map(c=>c.c),under=f&&f.r<f.c.m.length-1;tops.disabled=!!under;tops.querySelector('legend').innerHTML=under?'On top: another '+MO:'On top';
  for(const r of document.querySelectorAll('[name=t]'))r.checked=t.every(x=>x===r.value);for(const r of document.querySelectorAll('[name=c]'))r.checked=!under&&k.every(x=>x===r.value);
  $('.count').innerHTML=a.replace(/Morphos?/,w=>`<b class="mo">${w}</b>`);
- paintbox('.cork_',SETS.cork,'Cork',f?[f.p.k]:every.map(p=>p.k));const kind=k.every(x=>x===k[0])?k[0]:'';covers.hidden=!kind||!!under;if(kind)paintbox('.cover_',kind==='k'?SETS.cork:SETS.cover,kind==='k'?'Cork on top':'Fabric',f?[f.c.f]:cols.map(c=>c.f));$('.dims').textContent=b;$('.wall').hidden=!cols.some(c=>c.m.length>3);cvs.setAttribute('aria-label',`Drawing of your Morpho: ${a}, ${b}`);
+ $('.cork_').hidden=CORK.length<2;paintbox('.cork_',SETS.cork,'Cork',f?[f.p.k]:every.map(p=>p.k));const kind=k.every(x=>x===k[0])?k[0]:'';covers.hidden=!kind||!!under||kind==='k'&&CORK.length<2;if(kind)paintbox('.cover_',kind==='k'?SETS.cork:SETS.cover,kind==='k'?'Cork on top':'Fabric',f?[f.c.f]:cols.map(c=>c.f));$('.dims').textContent=b;$('.wall').hidden=!cols.some(c=>c.m.length>3);cvs.setAttribute('aria-label',`Drawing of your Morpho: ${a}, ${b}`);
  want.href=`index.html?morpho=${c}#talk`;try{history.replaceState(null,'','#'+c)}catch{}
  list.replaceChildren(...every.map((p,i)=>{const o=document.createElement('button'),g=find(p.id);o.type='button';o.textContent=`Morpho ${i+1}, column ${g.i+1}, level ${g.r+1}, ${p.t==='a'?'Vista':'Vault'}, ${CORK[p.k]} cork`;o.onclick=()=>pickOne(p.id);return o}))};
 all.onclick=()=>pickOne(null);
