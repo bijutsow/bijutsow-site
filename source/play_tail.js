@@ -23,33 +23,33 @@ const topOf=()=>tower.length?where(tower.at(-1)):{y:0,z:-G,a:0},metres=()=>tower
 const doomed=()=>{let sum=0,n=0;const q=tower.map(where);for(let i=q.length-1;i>0;i--){sum+=q[i].y;n++;const m=sum/n+DEEP_/2,lo=Math.max(q[i].y,q[i-1].y),hi=Math.min(q[i].y,q[i-1].y)+DEEP_;if(m<lo+2||m>hi-2)return true}return false};
 /* ---- play */
 const swing=()=>({amp:330,beat:Math.min(4.3,1.95+tower.length*.062)});
-const hang=()=>{const d=tower.length%2?1:-1;live={...fresh(),dir:d,s:d*Math.PI/2,in:0,rel:0,v:0}};
+const hang=()=>{const d=tower.length%2?1:-1;const u=topOf();live={...fresh(),dir:d,s:d*Math.PI/2,in:0,rel:0,v:0,y:u.y,z:u.z+G}};
 const score=n=>{points+=n;count.textContent=points;count.classList.remove('pop');void count.offsetWidth;count.classList.add('pop')};
 /* lives: a row of three, and the next one fills up by a third with every Perfect */
 const showLives=()=>[...hearts.children].forEach((e,i)=>{e.style.setProperty('--k',i<lives?1:i===lives?won/3:0);e.classList.toggle('has',i<lives)});
 for(let i=0;i<3;i++)hearts.insertAdjacentHTML('beforeend','<svg viewBox="VISTABOX"><path d="VISTAOUT"/><path d="VISTAOUT"/></svg>');
-const start=()=>{first.hidden=end.hidden=true;hud.hidden=false;begin();tower=[];loose=[];points=streak=clock=passed=won=0;lives=1;watch.lost=false;showLives();state='play';judged=true;settle({...fresh(),t:'b'},0,0,0);count.textContent=0;high.textContent=metres().toFixed(1)+' m';hang();hint.hidden=false;knock()};
+const start=()=>{first.hidden=end.hidden=true;hud.hidden=false;begin();tower=[];loose=[];points=streak=clock=passed=won=0;lives=1;watch.lost=false;watch.at=-9;showLives();state='play';judged=true;settle({...fresh(),t:'b'},0,0,0);count.textContent=0;high.textContent=metres().toFixed(1)+' m';hang();hint.hidden=false;knock()};
 const say=(t,big,p)=>{const[x,y]=spot(p);word.textContent=t;word.className='word'+(big?' big':'');void word.offsetWidth;const w=word.offsetWidth;word.style.transform=`translate(${Math.max(12,Math.min(view.W-w-12,x-w/2))}px,${Math.max(150,y)}px)`;word.classList.add('on')};
 const puff=(p,n)=>{for(let k=0;k<n;k++){const w=2+Math.random()*5,e=S('path',{d:`M${-w} 0l${w*.7} ${-w*.8} ${w*1.1} ${w*.5} ${-w*.6} ${w*.9}z`,fill:Math.random()<.3?INK:'#b9854f'});dust.append(e);const s=Math.random()<.5?-1:1;motes.push({e,p:[p[0]+(Math.random()-.5)*200,p[1]+(p[3]?s*DEEP_/2:0),p[2]],v:[(Math.random()-.5)*300,s*(160+Math.random()*420),60+Math.random()*260],t:0})}},motes=[];
-const tap=()=>{if(state!=='play'||!live||live.in<.8)return;hint.hidden=true;watch.lost=false;const u=topOf(),d=live.rel,off=Math.abs(d),good=off<SNAP,p=live;live=null;settle(p,good?u.y:u.y+d,u.z+G+1,u.a);p.rel=undefined;knock();navigator.vibrate?.(good?14:7);
+const tap=()=>{if(state!=='play'||!live||live.in<.8)return;hint.hidden=true;watch.lost=false;const u=topOf(),y=live.y+live.rel,d=y-u.y,off=Math.abs(d),still_=Math.abs(u.a)<.02&&live.z-u.z-G<12,good=still_&&off<SNAP,p=live,home=(tower.at(-1)?.home??-G)+G;live=null;settle(p,good?u.y:y,good?u.z+G+1:p.z+1,still_?u.a:0);p.home=Math.min(home,p.home);p.rel=undefined;knock();navigator.vibrate?.(good?14:7);
  const at=[237,u.y+d,u.z+G*2+130];judged=false;p.age=0;
- if(doomed()){streak=clock=0;wait=2.6;slow=.7;return}
- judged=true;wait=.1;puff([237,u.y+d+170,u.z+G+8,1],good?12:5);
- if(good){streak=clock>0?streak+1:1;clock=4.2;score(1+Math.min(streak,9));chime(streak);say(streak>1?`Perfect × ${streak}`:'Perfect',true,at);if(lives<3){if(++won===3){won=0;lives++;chime(8);setTimeout(()=>state==='play'&&view&&say('A life won',true,at),650)}showLives()}}
+ wait=.05;if(doomed()||!still_){streak=clock=0;return}
+ judged=true;puff([237,u.y+d+170,u.z+G+8,1],good?12:5);
+ if(good){streak=clock>0?streak+1:1;clock=4.2;score(1+Math.min(streak,9));chime(streak);say(streak>1?`Perfect × ${streak}`:'Perfect',true,at);if(lives<3){if(++won===3){won=0;lives++;chime(8);}showLives()}}
  else{score(1);if(clock<=0)streak=0;say((off/10).toFixed(off<100?1:0)+' cm out',false,at)}
  high.textContent=metres().toFixed(1)+' m';while(HIGH[passed]&&metres()>HIGH[passed][0])passed++};
 /* who has fallen? A piece that turned over, or that no longer stands where it stood */
 const watch=()=>{let cutAt=-1;for(let i=0;i<tower.length;i++){const q=where(tower[i]);if(Math.abs(q.a)>.42||q.z<tower[i].home-150){cutAt=i;break}}
  if(cutAt<0)return;const gone=tower.splice(cutAt);for(const p of gone){p.fell=true;p.gone=T;loose.push(p);if(p.b.getType()==='static')p.b.setType('dynamic')}
- if(state==='over')tally();if(state!=='play')return;live=null;streak=clock=0;wait=Math.max(wait,.9);judged=true;
- if(!watch.lost){watch.lost=true;watch.at=T;lives--;showLives();knock(.6);navigator.vibrate?.([20,40,60]);slow=.55;if(lives<1){state='fall';wait=1.5}else say(lives===1?'Last life':'2 lives left',true,[237,topOf().y,topOf().z+G*2+130])}
+ if(state==='over')tally();if(state!=='play')return;streak=clock=0;judged=true;if(live&&tower.length)live.t=tower.at(-1).t==='b'?'a':'b';
+ if(!watch.lost&&T-(watch.at??-9)>1.4){watch.lost=true;watch.at=T;lives--;showLives();knock(.6);navigator.vibrate?.([20,40,60]);if(lives<1){state='fall';live=null;slow=.55;wait=1.5}else say(lives===1?'Last life':'2 lives left',true,[237,topOf().y,topOf().z+G*2+130])}
  if(!tower.length)settle({...fresh(),t:'b'},0,0,0);high.textContent=metres().toFixed(1)+' m';if(state==='over')tally()};
 const tally=()=>{end.querySelector('p').textContent=`${tower.length} high, ${metres().toFixed(1)} m still standing. `+(over.new?'That is your best.':best?`Your best is ${best}.`:'')};
 const over=()=>{state='over';hint.hidden=true;const old=best;if(points>best){best=points;try{localStorage.setItem('morpho-tower',points)}catch{}}end.querySelector('h1').textContent=points+(points===1?' point':' points');over.new=points>old&&old;tally();end.hidden=false;hud.hidden=true};
 const step=dt=>{T+=dt;world.step(dt,10,8);if(clock>0){clock-=dt;if(clock<=0)streak=0}watch();
- if(live){live.in=Math.min(1,live.in+dt/.4);const w=swing(),r=live.rel;if(live.in>=1)live.s+=dt*w.beat;live.rel=w.amp*Math.sin(live.s)+live.dir*(1-live.in)**2*1700;live.v+=((live.rel-r)/dt-live.v)*Math.min(1,dt*14)}
+ if(live){const u=topOf(),k=1-Math.exp(-dt*9);live.y+=(u.y-live.y)*k;live.z+=(u.z+G-live.z)*k;live.in=Math.min(1,live.in+dt/.4);const w=swing(),r=live.rel;if(live.in>=1)live.s+=dt*w.beat;live.rel=w.amp*Math.sin(live.s)+live.dir*(1-live.in)**2*1700;live.v+=((live.rel-r)/dt-live.v)*Math.min(1,dt*14)}
  for(const p of[...tower,...loose,...(live?[live]:[])]){p.sv+=(-p.sq*420-p.sv*15)*dt;p.sq+=p.sv*dt}
- if(state==='play'&&!live){wait-=dt;const calm=tower.every(p=>p.b.getLinearVelocity().length()<.25&&Math.abs(p.b.getAngularVelocity())<.12);if(wait<=0&&(calm||wait<-3)){judged=true;hang()}}if(state==='fall'&&(wait-=dt)<=0)over();
+ if(state==='play'&&!live){wait-=dt;if(wait<=0){judged=true;hang()}}if(state==='fall'&&(wait-=dt)<=0)over();
  for(let i=loose.length-1;i>=0;i--){const p=loose[i];const w=where(p),low=w.z<520;p.b.setLinearDamping(low?Math.abs(w.y)>2200?7:2.2:0);p.b.setAngularDamping(low?2.4:.05)}
  bump*=Math.exp(-dt*11);slow+=(1-slow)*dt*1.5};
 /* ---- the sheet behind: an elevation of the beach at Espinho, then the evening, then the night; and at their true heights the things the tower passes */
@@ -61,8 +61,6 @@ const strokes=(n,w,gap)=>{let d='';for(let i=0;i<n;i++){const k=Math.sin((i+.7)/
 const sun=S('g');sun.innerHTML='<circle r="1" fill="#d98e5b" stroke="none"/>';sky.append(sun);
 /* the white floor runs back to the horizon, and the horizon stands high enough for whatever has rolled away on it */
 put_(0,0,1,'<path class="land" d="M-6000 0H6000V4000H-6000z"/><path d="M-6000 0H6000"/>');let level_=50;const shade=S('path',{class:'shade'});sky.append(shade);
-/* someone of 1.75 m looks up */
-const who=put_(0,0,0,'<path class="flat" d="M-4-175c7 0 12 5 12 12 0 6-2 10-5 13l1 5c9 3 14 8 15 18l4 34c1 6-1 10-4 15l-4 12c4 22 3 38 0 58l-1 5h9v3H4l2-40-6-24-7 24-4 40h-19v-3l9-2 2-34c0-14 1-24 3-34l-3-15c-3-14-3-28 0-40 2-9 6-14 14-17l1-5c-4-4-6-8-6-14 0-6 3-11 6-11z"/>');
 [[1.9,-.33,5,150],[3.2,.36,6,190],[4.6,-.36,5,220],[6.2,.33,7,240],[7.9,-.33,5,260],[9.8,.36,6,240],[12,-.36,5,200]].forEach(([h,x,n,w])=>put_(h,x,.6,strokes(n,w,9)));
 put_(2.4,.3,.6,'<path d="M-15 2q8-11 15-1 7-10 15 1M22-17q6-8 11-1 5-7 11 1M-34-22q5-6 9-1 4-5 9 1"/>');
 for(let k=0;k<9;k++){let d='',c='',x=0,y=0;for(let i=0;i<4+rnd()*3;i++){c+=`<circle class="dot" cx="${x|0}" cy="${y|0}" r="${(1.4+rnd()*1.8).toFixed(1)}"/>`;d+=(i?'L':'M')+(x|0)+' '+(y|0);x+=(rnd()-.35)*100;y+=(rnd()-.5)*90}put_(12+k*3.4,(k%2?1:-1)*(.18+rnd()*.2),.45,`<path class="far" d="${d}"/>${c}`)}
@@ -82,14 +80,14 @@ const loop=now=>{const raw=(now-then)/1000;then=now;left=Math.min(.12,left+Math.
  const at0=spot([237,170,0]),u=z*U[2];level_+=(Math.max(small?40:50,Math.min(H*.45,loose.length?(far_+430)*z*-U[1]*-1+34:0))-level_)*q;const sea=at0[1]-level_;
  for(const e of[first,end])if(small)e.style.top='';else if(!e.hidden){const h=e.offsetHeight,low=e===end&&sea+34+h<H-24;e.style.top=(low?Math.max(sea+34,(H-h)/2):Math.min((H-h)/2,sea-30-h))+'px';e.classList.toggle('low',low)}          /* the words keep to one side of the horizon */
  {let d='';for(const p of[tower[0],...loose]){if(!p)continue;const w=where(p),c=Math.abs(Math.cos(w.a)),n=Math.abs(Math.sin(w.a)),h=190*(c+n);if(w.z+190-h>60)continue;const a=w.y+170-h+20,b=w.y+170+h-40,P=[[10,a],[465,a],[640,a+70],[640,b+70],[180,b+70],[10,b]].map(([x,y])=>spot([x,y,0]).map(v=>v.toFixed(1)));d+='M'+P.join('L')+'z'}shade.setAttribute('d',d)}
- for(const a of air){let X,Y,k;if(a.g===who){const s_=Math.max(0,Math.min(1,(H*.62-1750*z)/(H*.16)));a.g.style.opacity=s_;k=z*10;X=spot([-700,170,0])[0]-(small?-40:120);Y=at0[1]}else if(!a.h){X=at0[0];Y=sea;k=1}else{k=small?.75:1.15;X=W/2+a.x*Math.min(W,1400);Y=H*.5+(m-a.h)*a.far*1000*near*U[2]}
-  const on=Y>-260&&(a.h?Y<H+60:Y<H+900);a.g.style.display=on?'':'none';if(on)a.g.setAttribute('transform',`translate(${X.toFixed(1)} ${Y.toFixed(1)}) scale(${k.toFixed(3)})`)}
+ for(const a of air){let X,Y,k;if(!a.h){X=at0[0];Y=sea;k=1}else{k=small?.75:1.15;X=W/2+a.x*Math.min(W,1400);Y=H*.5+(m-a.h)*a.far*1000*near*U[2]}
+  const on=Y>-260&&(a.h?Y<H+60:Y<H+900);a.g.style.display=on?'':'none';if(on&&a.h&&(a.x<0||small))a.g.style.opacity=idle?1:Math.max(0,Math.min(1,(Y-(small?150:220))/90));if(on)a.g.setAttribute('transform',`translate(${X.toFixed(1)} ${Y.toFixed(1)}) scale(${k.toFixed(3)})`)}
  const sr=Math.min(W,H)*(small?.24:.2);sun.setAttribute('transform',`translate(${W*(small?.7:.36)} ${Math.min(sea,H*.3+m*H*.085)}) scale(${sr})`);sun.style.opacity=Math.max(0,Math.min(1,(8.5-m)/3));
  for(const q of marks){const Y=at0[1]-q.h*1000*u,on=!idle&&Y>(small?150:230)&&Y<H-10&&(!small||q.h*1000>eye+260);q.g.style.display=on?'':'none';if(on){q.g.setAttribute('transform',`translate(${small?18:48} ${Y.toFixed(1)})`);q.g.classList.toggle('past',metres()>q.h)}}
  const list=[];
  const draw=(p,y,zz,a,cy,cz)=>{const v=p.t==='a'?'vista':'vault',id=(p.seed*5)%245+1,tip=[a,cy??y+170,cz??zz+190],sq=Math.max(-.3,Math.min(.3,p.sq));for(const[j,s]of['body','front','back',...(v==='vault'?['drawer']:[])].entries())list.push({mesh:(s==='back'?'vault':v)+'_'+s,at:[0,y,zz],kind:j===0?0:1,tone:j===0?cream:j===2?back_:cork,id:id+j,dim:1,seed:p.seed,tip,sq});};
  const base=idle?0:Math.max(0,tower.length-9);for(const p of loose){const w=where(p);draw(p,w.y,w.z,w.a)}tower.forEach((p,i)=>{if(i<base)return;const w=where(p);draw(p,w.y,w.z,w.a)});
- if(live){const u=top,y=u.y+live.rel,l=0;draw(live,y,u.z+G,u.a+l,y+170,u.z+G)}
+ if(live)draw(live,live.y+live.rel,live.z,0,live.y+live.rel+170,live.z+190)
  if(raw>0&&raw<.2){pace=mix(pace,raw,.1);if(pace>.021)lean=Math.max(.5,lean-.03);else if(pace<.0135&&lean<1)lean=Math.min(1,lean+.01)}
  render(list,view,true);fill.style.transform=`scaleX(${Math.max(0,clock/4.2)})`;bar.classList.toggle('on',clock>0);
  const d=Math.min(.05,Math.max(0,raw));for(let q=motes.length-1;q>=0;q--){const m=motes[q];m.t+=d;m.v[2]-=700*d;m.p=m.p.map((a,i)=>a+m.v[i]*d);if(m.t>.55){m.e.remove();motes.splice(q,1);continue}const[x,y]=spot(m.p);m.e.setAttribute('transform',`translate(${x} ${y}) scale(${(1-m.t/.55)*1.1}) rotate(${m.t*500})`)}
