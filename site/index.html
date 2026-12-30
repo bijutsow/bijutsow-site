@@ -556,6 +556,7 @@ const draw=data=>{
    const p=lines_.at(-1),b=p.querySelector('a'),c=W<=560?12:60;s.setProperty('--oy','0px');const at=p.parentElement.offsetTop+(wide?p.parentElement.clientHeight/2+Math.round(p.parentElement.getBoundingClientRect().height*0):0)+p.offsetTop*(wide?0:1)+b.offsetTop-(wide?p.getBoundingClientRect().height/2:0);s.setProperty('--oy',(wide?Math.round(at/c):Math.ceil(at/c-.1))*c-at+'px')}
   return{cx,half,wide}};
  const tell=()=>{const g=pull.value/1000,top=take.getBoundingClientRect().top,i=END.findIndex(e=>g<e),here=take.clientWidth>=1140?top<innerHeight*.45:scrollY-track.offsetTop-track.offsetParent.offsetTop>110||!pinned();
+  if(here&&i>0&&!tell.sent){tell.sent=true;for(const[h,a]of[['configure.js','script'],['model.json','fetch'],['cork/sheet-natural.webp','image'],['cork/cork-normal.webp','image'],['cork/weave-normal.webp','image']]){const l=document.createElement('link');l.rel='prefetch';l.href=h;l.as=a;l.crossOrigin='anonymous';document.head.append(l)}}          /* the configurator is probably next: its files come ahead */
   lines_.forEach((l,n)=>{l.classList.toggle('on',here&&n===i);l.classList.toggle('past',n<i)})};
  /* the scroll and the slider are one: scrolling moves the thumb, dragging the thumb moves the page */
  const LEAD=.07,TAIL=.09,pinned=()=>track.classList.contains('pin'),origin=()=>track.getBoundingClientRect().top+scrollY,long=()=>track.offsetHeight-take.offsetHeight;let hand=false;

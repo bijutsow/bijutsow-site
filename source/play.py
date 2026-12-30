@@ -13,7 +13,8 @@ r("if(!here&&hard&&!bone)e=0.;",""); r("if(dot(n,nor(m))<.8)e=1.;","if(dot(n,nor
 r("gl.uniform3fv(face.u('tip'),p.tip||[0,0,0]);","gl.uniform3fv(face.u('tip'),p.tip||[0,0,0]);gl.uniform1f(face.u('sq'),p.sq||0);"); r("gl.uniform1f(line.u('w'),.62*dpr*ss)","gl.uniform1f(line.u('w'),.6*dpr*ss)")
 r("return mix(b,vec4(ink*(pale?.45:1.),1),e);","return mix(b,vec4(ink*(pale?.45:1.),1),here?e*thin:e*thin*thin);"); r("uniform float ss,w,mm;","uniform float ss,w,mm,thin;"); r("gl.uniform1f(line.u('mm'),2*DEEP);","gl.uniform1f(line.u('mm'),2*DEEP);gl.uniform1f(line.u('thin'),Math.max(.12,Math.min(1,z*G/70)));")    # far away the lines thin out instead of turning everything black
 r('abs(s)*mm>9.','abs(s)*mm>(cork?9.:34.)')
-t=open('play_tail.js').read().replace('const P=PLANCK,','const P=planck,')
+_i=open('icon_bw.svg').read(); _d=re.search(r' d="([^"]+)"',_i)[1]; _o=_d; _v=re.search(r'viewBox="([^"]+)"',_i)[1]
+t=open('play_tail.js').read().replace('VISTAOUT',_o).replace('VISTABOX',_v).replace('const P=PLANCK,','const P=planck,')
 open('/home/claude/three/game.js','w').write("import * as planck from 'planck';\nconst $=q=>document.querySelector(q),G=380;\n"+e+t)
 print(subprocess.run('cd /home/claude/three && npx esbuild game.js --bundle --minify --format=iife --target=es2022 --outfile=/mnt/user-data/outputs/slide/game.js 2>&1 | tail -3',shell=True,capture_output=True,text=True).stdout)
 open('/mnt/user-data/outputs/slide/index.html','w').write(open('play.html').read())

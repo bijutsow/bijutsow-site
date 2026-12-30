@@ -1,12 +1,12 @@
-/* ---- the game. A Morpho slides to and fro on the last one, the one way the real piece moves; tap, and it stays. From there on nothing is acted: every piece is a solid body with weight and friction (Planck, a Box2D), so it rocks, tips, tumbles and knocks others over by itself. One fall ends it. */
+/* ---- the game. A Morpho slides to and fro on the last one, the one way the real piece moves; tap, and it stays. From there on nothing is acted: every piece is a solid body with weight and friction (Planck, a Box2D), so it rocks, tips, tumbles and knocks others over by itself. You start with one life; every three Perfects win another, up to three. */
 yaw=.92;pitch=.27;look();
 const P=PLANCK,N=100,DEEP_=380,SNAP=24,INK='#1b1613',WHITE='#f7f1e6';
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),tone=h=>({tint:rgb(h),bright:true}),cream=tone(WHITE),cork=tone('#cf9f6a'),back_=tone('#a97c4e');
 const HIGH=[[1.75,'A person'],[3.05,'A basketball hoop'],[4.4,'A double-decker bus'],[5.5,'A giraffe'],[8,'A two-storey house'],[11,'A telegraph pole'],[15,'A cork oak'],[20,'A cinema screen'],[30,'A blue whale, on its tail'],[46,'The Statue of Liberty'],[75,'The Clérigos tower']];
 const S=(n,a={})=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);return e};
-let world,tower=[],loose=[],live=null,state='wait',view=null,then=0,left=0,eye=0,side=0,zed=0,level=.5,off_=0,seed=1,points=0,streak=0,clock=0,T=0,passed=0,best=0,sound=true,ac=null,pace=.0167,wait=0,slow=1,bump=0,judged=true;
+let world,tower=[],loose=[],live=null,state='wait',view=null,then=0,left=0,eye=0,side=0,zed=0,level=.5,off_=0,seed=1,points=0,streak=0,clock=0,T=0,passed=0,lives=1,won=0,best=0,sound=true,ac=null,pace=.0167,wait=0,slow=1,bump=0,judged=true;
 try{best=+localStorage.getItem('morpho-tower')||0}catch{}
-const hud=$('.hud'),count=$('.points'),high=$('.high'),bar=$('.bar'),fill=$('.bar i'),word=$('.word'),first=$('.first'),end=$('.end'),hint=$('.tap'),dust=$('.dust');
+const hud=$('.hud'),count=$('.points'),high=$('.high'),bar=$('.bar'),fill=$('.bar i'),word=$('.word'),first=$('.first'),end=$('.end'),hint=$('.tap'),dust=$('.dust'),hearts=$('.lives');
 /* ---- sound */
 const voice=(f,to,l,g,type='triangle',d=0)=>{if(!sound)return;try{ac??=new(window.AudioContext||webkitAudioContext);if(ac.state==='suspended')ac.resume();const t=ac.currentTime+d,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+l);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+l+.02)}catch{}};
 const knock=(g=1)=>{voice(210,90,.11,.35*g);voice(900,300,.03,.08*g,'square')},chime=n=>{const f=392*2**([0,2,4,7,9,12,14,16,19,21][Math.min(n-1,9)]/12);voice(f,f,.28,.2);voice(f*2,f*2,.2,.07,'sine',.05)};
@@ -25,26 +25,31 @@ const doomed=()=>{let sum=0,n=0;const q=tower.map(where);for(let i=q.length-1;i>
 const swing=()=>({amp:330,beat:Math.min(4.3,1.95+tower.length*.062)});
 const hang=()=>{const d=tower.length%2?1:-1;live={...fresh(),dir:d,s:d*Math.PI/2,in:0,rel:0,v:0}};
 const score=n=>{points+=n;count.textContent=points;count.classList.remove('pop');void count.offsetWidth;count.classList.add('pop')};
-const start=()=>{first.hidden=end.hidden=true;hud.hidden=false;begin();tower=[];loose=[];points=streak=clock=passed=0;state='play';judged=true;settle({...fresh(),t:'b'},0,0,0);count.textContent=0;high.textContent=metres().toFixed(1)+' m';hang();hint.hidden=false;knock()};
+/* lives: a row of three, and the next one fills up by a third with every Perfect */
+const showLives=()=>[...hearts.children].forEach((e,i)=>{e.style.setProperty('--k',i<lives?1:i===lives?won/3:0);e.classList.toggle('has',i<lives)});
+for(let i=0;i<3;i++)hearts.insertAdjacentHTML('beforeend','<svg viewBox="VISTABOX"><path d="VISTAOUT"/><path d="VISTAOUT"/></svg>');
+const start=()=>{first.hidden=end.hidden=true;hud.hidden=false;begin();tower=[];loose=[];points=streak=clock=passed=won=0;lives=1;watch.lost=false;showLives();state='play';judged=true;settle({...fresh(),t:'b'},0,0,0);count.textContent=0;high.textContent=metres().toFixed(1)+' m';hang();hint.hidden=false;knock()};
 const say=(t,big,p)=>{const[x,y]=spot(p);word.textContent=t;word.className='word'+(big?' big':'');void word.offsetWidth;const w=word.offsetWidth;word.style.transform=`translate(${Math.max(12,Math.min(view.W-w-12,x-w/2))}px,${Math.max(150,y)}px)`;word.classList.add('on')};
 const puff=(p,n)=>{for(let k=0;k<n;k++){const w=2+Math.random()*5,e=S('path',{d:`M${-w} 0l${w*.7} ${-w*.8} ${w*1.1} ${w*.5} ${-w*.6} ${w*.9}z`,fill:Math.random()<.3?INK:'#b9854f'});dust.append(e);const s=Math.random()<.5?-1:1;motes.push({e,p:[p[0]+(Math.random()-.5)*200,p[1]+(p[3]?s*DEEP_/2:0),p[2]],v:[(Math.random()-.5)*300,s*(160+Math.random()*420),60+Math.random()*260],t:0})}},motes=[];
-const tap=()=>{if(state!=='play'||!live||live.in<.8)return;hint.hidden=true;const u=topOf(),d=live.rel,off=Math.abs(d),good=off<SNAP,p=live;live=null;settle(p,good?u.y:u.y+d,u.z+G+1,u.a);p.rel=undefined;knock();navigator.vibrate?.(good?14:7);
+const tap=()=>{if(state!=='play'||!live||live.in<.8)return;hint.hidden=true;watch.lost=false;const u=topOf(),d=live.rel,off=Math.abs(d),good=off<SNAP,p=live;live=null;settle(p,good?u.y:u.y+d,u.z+G+1,u.a);p.rel=undefined;knock();navigator.vibrate?.(good?14:7);
  const at=[237,u.y+d,u.z+G*2+130];judged=false;p.age=0;
  if(doomed()){streak=clock=0;wait=2.6;slow=.7;return}
  judged=true;wait=.1;puff([237,u.y+d+170,u.z+G+8,1],good?12:5);
- if(good){streak=clock>0?streak+1:1;clock=4.2;score(1+Math.min(streak,9));chime(streak);say(streak>1?`Perfect × ${streak}`:'Perfect',true,at);}
+ if(good){streak=clock>0?streak+1:1;clock=4.2;score(1+Math.min(streak,9));chime(streak);say(streak>1?`Perfect × ${streak}`:'Perfect',true,at);if(lives<3){if(++won===3){won=0;lives++;chime(8);setTimeout(()=>state==='play'&&view&&say('A life won',true,at),650)}showLives()}}
  else{score(1);if(clock<=0)streak=0;say((off/10).toFixed(off<100?1:0)+' cm out',false,at)}
  high.textContent=metres().toFixed(1)+' m';while(HIGH[passed]&&metres()>HIGH[passed][0])passed++};
 /* who has fallen? A piece that turned over, or that no longer stands where it stood */
 const watch=()=>{let cutAt=-1;for(let i=0;i<tower.length;i++){const q=where(tower[i]);if(Math.abs(q.a)>.42||q.z<tower[i].home-150){cutAt=i;break}}
  if(cutAt<0)return;const gone=tower.splice(cutAt);for(const p of gone){p.fell=true;p.gone=T;loose.push(p);if(p.b.getType()==='static')p.b.setType('dynamic')}
- if(state==='over')tally();if(state!=='play')return;{knock(.6);navigator.vibrate?.([20,40,60]);streak=clock=0;state='fall';live=null;slow=.55;wait=1.5}high.textContent=metres().toFixed(1)+' m';if(state==='over')tally()};
+ if(state==='over')tally();if(state!=='play')return;live=null;streak=clock=0;wait=Math.max(wait,.9);judged=true;
+ if(!watch.lost){watch.lost=true;watch.at=T;lives--;showLives();knock(.6);navigator.vibrate?.([20,40,60]);slow=.55;if(lives<1){state='fall';wait=1.5}else say(lives===1?'Last life':'2 lives left',true,[237,topOf().y,topOf().z+G*2+130])}
+ if(!tower.length)settle({...fresh(),t:'b'},0,0,0);high.textContent=metres().toFixed(1)+' m';if(state==='over')tally()};
 const tally=()=>{end.querySelector('p').textContent=`${tower.length} high, ${metres().toFixed(1)} m still standing. `+(over.new?'That is your best.':best?`Your best is ${best}.`:'')};
 const over=()=>{state='over';hint.hidden=true;const old=best;if(points>best){best=points;try{localStorage.setItem('morpho-tower',points)}catch{}}end.querySelector('h1').textContent=points+(points===1?' point':' points');over.new=points>old&&old;tally();end.hidden=false;hud.hidden=true};
 const step=dt=>{T+=dt;world.step(dt,10,8);if(clock>0){clock-=dt;if(clock<=0)streak=0}watch();
  if(live){live.in=Math.min(1,live.in+dt/.4);const w=swing(),r=live.rel;if(live.in>=1)live.s+=dt*w.beat;live.rel=w.amp*Math.sin(live.s)+live.dir*(1-live.in)**2*1700;live.v+=((live.rel-r)/dt-live.v)*Math.min(1,dt*14)}
  for(const p of[...tower,...loose,...(live?[live]:[])]){p.sv+=(-p.sq*420-p.sv*15)*dt;p.sq+=p.sv*dt}
- if(state==='play'&&!live){wait-=dt;if(wait<=0){judged=true;hang()}}if(state==='fall'&&(wait-=dt)<=0)over();
+ if(state==='play'&&!live){wait-=dt;const calm=tower.every(p=>p.b.getLinearVelocity().length()<.25&&Math.abs(p.b.getAngularVelocity())<.12);if(wait<=0&&(calm||wait<-3)){judged=true;hang()}}if(state==='fall'&&(wait-=dt)<=0)over();
  for(let i=loose.length-1;i>=0;i--){const p=loose[i];const w=where(p),low=w.z<520;p.b.setLinearDamping(low?Math.abs(w.y)>2200?7:2.2:0);p.b.setAngularDamping(low?2.4:.05)}
  bump*=Math.exp(-dt*11);slow+=(1-slow)*dt*1.5};
 /* ---- the sheet behind: an elevation of the beach at Espinho, then the evening, then the night; and at their true heights the things the tower passes */

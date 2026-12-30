@@ -21,25 +21,33 @@ let yaw=.5934,pitch=.3665,R,U,D,ready=false;const HOME=[.5934,.3665];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mix=(a,b,k)=>a+(b-a)*k;
 const look=()=>{const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);R=[cy,sy,0];U=[-sp*sy,sp*cy,cp];D=[sy*cp,-cy*cp,sp]};look();
 const world=new T.Scene,cam=new T.PerspectiveCamera(20,1,.1,200),sun=new T.DirectionalLight('#fff0dc',2.15),rim=new T.DirectionalLight('#dfe9ff',.7),floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.62}));cam.matrixAutoUpdate=false;floor.receiveShadow=true;world.add(floor,sun,sun.target,rim,rim.target);
-const mm=.001,shape={},tex={};let loader;
-const picture=(f,colour)=>tex[f]??=loader.loadAsync('cork/'+f+'.webp').then(t=>{t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.anisotropy=8;if(colour)t.colorSpace=T.SRGBColorSpace;return t});
+const mm=.001,shape={},tex={},got={};let loader;
+const picture=(f,colour)=>tex[f]??=loader.loadAsync('cork/'+f+'.webp').then(t=>{t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.anisotropy=8;if(colour)t.colorSpace=T.SRGBColorSpace;return got[f]=t});
 /* one picture, laid a little differently on every piece; the piece shows itself in a plain colour until the picture is there */
-const lay=(m,slot,f,x,y,seed,tile)=>{picture(f,slot==='map').then(b=>{const t=b.clone();if(tile)t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/x,1/y);if(!tile)t.offset.set((seed*.37)%1,(seed*.61)%1);m[slot]=t;if(slot==='map')m.color.set('#fff'),m.userData.c&&(m.userData.c.set('#fff'),m.color.multiplyScalar(m.userData.dim??1));m.needsUpdate=true;wake()}).catch(()=>{});return m};
+const lay=(m,slot,f,x,y,seed,tile)=>{const put=b=>{const t=b.clone();if(tile)t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/x,1/y);if(!tile)t.offset.set((seed*.37)%1,(seed*.61)%1);m[slot]=t;if(slot==='map')m.color.set('#fff'),m.userData.c&&(m.userData.c.set('#fff'),m.color.multiplyScalar(m.userData.dim??1));m.needsUpdate=true};if(got[f])put(got[f]);else picture(f,slot==='map').then(b=>{put(b);wake()}).catch(()=>{});return m};
 const paint={
  /* PETG: smooth, printed one millimetre at a time along the depth. The joints are drawn by the shader, so they stay fine up close and melt away, without a moiré, once they are smaller than the screen can show */
- petg:()=>{const m=new T.MeshPhysicalMaterial({color:'#f1ede5',roughness:.4,clearcoat:.12,clearcoatRoughness:.45,vertexColors:true});m.onBeforeCompile=s=>{
+ petg:()=>{const m=new T.MeshStandardMaterial({color:'#f1ede5',roughness:.38,vertexColors:true});m.onBeforeCompile=s=>{
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float deep_;varying vec3 along_;').replace('#include <begin_vertex>','#include <begin_vertex>\ndeep_=position.y*1000.;along_=normalize(normalMatrix*vec3(0.,1.,0.));');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float deep_;varying vec3 along_;').replace('#include <color_fragment>','#include <color_fragment>\nfloat bead_=deep_*6.28318,seen_=1.-smoothstep(.24,.46,fwidth(deep_));diffuseColor.rgb*=1.-.09*seen_*pow(.5+.5*cos(bead_),2.);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(abs(dot(normal,along_))<.7)normal=normalize(normal+along_*-sin(bead_)*.13*seen_);')};return m},
  cork:(i,seed)=>{const m=new T.MeshStandardMaterial({color:'#b98a55',roughness:.86,vertexColors:true});m.normalScale.set(.4,.4);lay(m,'map','sheet-'+slug(CORK[i]),.52,.52,seed);return lay(m,'normalMap','cork-normal',.4,.4,seed)},
- cover:(i,seed)=>{const m=new T.MeshPhysicalMaterial({color:COTTON[i][1],roughness:.95,sheen:.25,sheenRoughness:.8,sheenColor:new T.Color(COTTON[i][1]),vertexColors:true});m.normalScale.set(.8,.8);return lay(m,'normalMap','weave-normal',.036,.036,0,true)}};
+ cover:(i,seed)=>{const m=new T.MeshStandardMaterial({color:COTTON[i][1],roughness:.95,vertexColors:true});m.normalScale.set(.8,.8);return lay(m,'normalMap','weave-normal',.036,.036,0,true)}};
 const setup=async()=>{gl.toneMapping=T.NeutralToneMapping;gl.toneMappingExposure=.98;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;gl.setClearColor(0,0);loader=new T.TextureLoader;
  const p=new T.PMREMGenerator(gl);world.environment=p.fromScene(new RoomEnvironment,.03).texture;world.environmentRotation.set(Math.PI/2,0,0);world.environmentIntensity=.42;
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.0025;sun.shadow.radius=5;
- const glb=await fetch('morpho.glb').then(async r=>{const b=await r.arrayBuffer();if(!r.ok||new DataView(b).getUint32(0,true)!==0x46546C67)throw 0;return b}).catch(async()=>{const t=atob((await(await fetch('model.json')).json()).glb),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b.buffer});   /* the preview's host does not hand out .glb, so there it reads the same file from model.json */
+ const pics=Promise.all([picture('sheet-natural',true),picture('cork-normal'),picture('weave-normal')]).catch(()=>{});
+ const glb=await model();progress(.86);
  const g=await new GLTFLoader().parseAsync(glb,'');
  g.scene.traverse(o=>{if(!o.isMesh)return;const q=o.geometry,c=q.attributes.color,n=o.material.name;                   /* the baked shade, softened: light also comes round corners */
   if(c&&!c.soft){c.soft=true;const a=new Float32Array(c.count*3);for(let i=0;i<c.count;i++){const v=c.getX(i),s=.1+.9*Math.min(1,v*1.3)**.95;a[i*3]=a[i*3+1]=a[i*3+2]=s}const b=new T.BufferAttribute(a,3);b.soft=true;q.setAttribute('color',b)}
-  shape[n]=q});ready=true};
+  shape[n]=q});await pics;await warm();ready=true};
+/* the model travels packed inside a text file, which every host hands out; a browser that cannot unpack it takes the plain one */
+const model=async()=>{if(!window.DecompressionStream)return(await fetch('morpho.glb')).arrayBuffer();const r=await fetch('model.json');if(!r.ok)throw Error('model '+r.status);const q=r.body.getReader(),d=new TextDecoder;let n=0,t='';for(;;){const{done,value}=await q.read();if(done)break;n+=value.length;t+=d.decode(value,{stream:true});progress(.06+.78*Math.min(1,n/MODEL_BYTES))}
+ const s=atob(JSON.parse(t).gz),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
+const veil=$('.load'),progress=k=>veil.style.setProperty('--k',k);
+/* every kind of piece is painted once behind the veil, so that later nothing has to be prepared while it moves */
+const warm=async()=>{const w=[{mod:{t:'a',k:0}},{mod:{t:'b',k:0}},{cover:'c',col:{f:0}},{cover:'k',col:{f:0}}].map((p,i)=>{p.seed=i;dress(p,'warm');p.g.position.x=i*.4;return p});for(const t of Object.values(got))gl.initTexture(t);
+ progress(.94);view=aim();set(view);await gl.compileAsync(world,cam).catch(()=>{});shoot(false);for(const p of w)world.remove(p.g);warm.keep=w};
 const PARTS={a:['all_vista_body','face_vista_front','side_vista_front','face_vista_back','side_vista_back'],b:['all_vault_body','face_vault_front','side_vault_front','face_vault_back','side_vault_back','all_vault_drawer']};
 /* the body of a piece: built when it is first seen, repainted when its choice changes */
 const dress=(p,want)=>{if(p.g&&p.look===want)return;if(p.g){world.remove(p.g);p.g.traverse(o=>o.material?.dispose())}p.look=want;p.g=new T.Group;const s=p.seed;
@@ -48,12 +56,13 @@ const dress=(p,want)=>{if(p.g&&p.look===want)return;if(p.g){world.remove(p.g);p.
  else add('all_pillow',p.cover==='k'?paint.cork(p.col.f,s+5):paint.cover(p.col.f,s));world.add(p.g);p.dim=0};
 const shade=(p,dim)=>{if(p.dim===dim)return;p.dim=dim;p.g.traverse(o=>{if(!o.material)return;const m=o.material;m.userData.c??=m.color.clone();m.userData.dim=dim;m.color.copy(m.userData.c).multiplyScalar(dim);m.envMapIntensity=dim})};
 /* ---- the pieces move the only way they can: along the depth */
-const parts=new Map;let view=null,run=0,then=0,pace=.0167;
+const parts=new Map;let view=null,run=0,then=0;
+let born=false;                                  /* what is there on arrival simply stands there */
 const sync=()=>{const want=new Map;let late=0;                   /* a cushion arrives on its own Morpho, not after it */
  cols.forEach((c,i)=>{c.m.forEach((p,r)=>want.set('m'+p.id,{mod:p,to:[i*G,0,r*G]}));want.set(`c${c.id}${c.c}${c.m.length}`,{cover:c.c,col:c,id:c.id,to:[i*G,0,(c.m.length-1)*G],top:c.m.at(-1)})});
  for(const[k,p]of parts)if(!want.has(k)){p.out??=0;p.in=null}
  for(const[k,w]of want){let p=parts.get(k);if(p){p.to=w.to;p.mod=w.mod;p.col=w.col;p.top=w.top;p.out=null;p.in??=1;continue}
-  parts.set(k,{to:w.to,at:[w.to[0],0,w.to[2]],mod:w.mod,cover:w.cover,col:w.col,top:w.top,seed:w.mod?.id??w.id+50,in:still?1:w.mod?-(late+=.03):parts.get('m'+w.top.id)?.in<1?parts.get('m'+w.top.id).in:-.12})}
+  parts.set(k,{to:w.to,at:[w.to[0],0,w.to[2]],mod:w.mod,cover:w.cover,col:w.col,top:w.top,seed:w.mod?.id??w.id+50,in:still||!born?1:w.mod?-(late+=.03):parts.get('m'+w.top.id)?.in<1?parts.get('m'+w.top.id).in:-.12})}
  wake()};
 const away=()=>{const b=view||{z:.4,W:1200,H:800,far:6000};return Math.min(b.far*.6,(b.W+b.H)/b.z*.7+700)};
 const box=()=>{const s=span();return[[0,s.w],[-20,360],[0,s.h]]};
@@ -69,17 +78,17 @@ const hold=()=>{const W=stage.clientWidth,H=stage.clientHeight;pan=[W,H].map((l,
 const [closer,wider]=document.querySelectorAll('.zoom button'),ends=()=>{closer.disabled=near>=FAR;wider.disabled=near<=1};
 closer.onclick=()=>zoom(1.5);wider.onclick=()=>zoom(1/1.5);ends();
 const spot=p=>{const q=[p[0]-view.cx,p[1]-170,p[2]-view.cz],k=view.f*view.near/(view.far-dot(q,D));return[view.W/2+view.px+dot(q,R)*k,view.H/2+view.drop+view.py-dot(q,U)*k]};
-const shoot=busy=>{const{W,H,f,far,cx,cz,drop,near,px,py}=view,dpr=Math.min(devicePixelRatio||1,2)*(busy?lean:1);if(size!==W+'x'+H+'x'+dpr){size=W+'x'+H+'x'+dpr;gl.setPixelRatio(dpr);gl.setSize(W,H,false)}
+const shoot=busy=>{const{W,H,f,far,cx,cz,drop,near,px,py}=view,dpr=Math.min(devicePixelRatio||1,2);if(size!==W+'x'+H+'x'+dpr){size=W+'x'+H+'x'+dpr;gl.setPixelRatio(dpr);gl.setSize(W,H,false)}
  const e=[cx+D[0]*far,170+D[1]*far,cz+D[2]*far];cam.matrix.set(R[0],U[0],D[0],e[0]*mm,R[1],U[1],D[1],e[1]*mm,R[2],U[2],D[2],e[2]*mm,0,0,0,1);cam.matrixWorldNeedsUpdate=true;
  cam.near=Math.max(.05,(far-6000)*mm);cam.far=(far+9000)*mm;cam.fov=2*Math.atan(H/2/(f*near))*57.29578;cam.aspect=W/H;cam.updateProjectionMatrix();cam.projectionMatrix.elements[8]=-2*px/W;cam.projectionMatrix.elements[9]=2*(drop+py)/H;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
  const s=span(),r=Math.hypot(s.w,s.d,s.h)*mm*.62+.25,c=[cx*mm,.17,cz*mm],a=yaw*.55;                                /* the lamp goes half way round with the eye, so no side is left in the dark */
  sun.target.position.set(...c);sun.position.set(c[0]+(Math.sin(a)*1.1-Math.cos(a)*1.15)*r*2,c[1]+(-Math.cos(a)*1.1-Math.sin(a)*1.15)*r*2,c[2]+r*3.1);rim.target.position.set(...c);rim.position.set(c[0]+Math.cos(a)*r*3,c[1]+Math.sin(a)*r*3,c[2]+r*1.2);
- const k=sun.shadow.camera;if(k.right!==r){k.left=k.bottom=-r;k.right=k.top=r;k.near=.1;k.far=r*9;k.updateProjectionMatrix()}gl.render(world,cam)};let size='',lean=1;
+ const k=sun.shadow.camera;if(k.right!==r){k.left=k.bottom=-r;k.right=k.top=r;k.near=.1;k.far=r*9;k.updateProjectionMatrix()}gl.render(world,cam)};let size='';
 const ease=k=>1-(1-k)**3;
 const loop=now=>{
  const raw=(now-then)/1000,dt=Math.min(Math.max(0,raw),.05);then=now;let busy=turn(dt);const a=aim();
  if(!view||still||view.W!==a.W||view.H!==a.H)view=a;else{const k=1-Math.exp(-dt*7),q=1-Math.exp(-dt*14);view.f=a.f;view.drop=a.drop;for(const n of['far','cx','cz','near','px','py']){const e=a[n]-view[n];if(Math.abs(e)>(n==='near'?.0004:n==='far'?2:.3)){view[n]+=e*(n==='near'||n[0]==='p'?q:k);busy=true}else view[n]=a[n]}}
- set(view);if(raw>0&&raw<.2){pace=mix(pace,raw,.12);if(run>6){if(pace>.021)lean=Math.max(.5,lean-.04);else if(pace<.0135&&lean<1)lean=Math.min(1,lean+.01)}}run++;
+ set(view);run++;
  const far=away();
  for(const[k,p]of parts){
   for(const i of[0,2]){const e=p.to[i]-p.at[i];if(Math.abs(e)>.3&&!still){p.at[i]+=e*(1-Math.exp(-dt*11));busy=true}else p.at[i]=p.to[i]}
@@ -165,5 +174,5 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)pickOne(null);if((e.key=
 const open_=()=>{const h=decodeURIComponent(location.hash.slice(1));return FORM.test(h)?h:null};
 addEventListener('hashchange',()=>{const h=open_();if(h&&h!==code())use(h)});
 cols=read(open_()||STOOL);last=cols[0].m[0].t==='a'?'b':'a';tell();new ResizeObserver(wake).observe(stage);
-if(!gl)$('.hint').textContent='This browser cannot show the model, but the choices work.';
-else setup().then(sync).catch(e=>{console.warn(e);$('.hint').textContent='The model did not load. Reload the page to try again.'});
+if(!gl)veil.classList.add('gone'),$('.hint').textContent='This browser cannot show the model, but the choices work.';
+else setup().then(()=>{sync();born=true;progress(1);requestAnimationFrame(()=>requestAnimationFrame(()=>veil.classList.add('gone')))}).catch(e=>{console.warn(e);veil.classList.add('gone');$('.hint').textContent='The model did not load. Reload the page to try again.'});
