@@ -34,7 +34,7 @@ s=s[:i]+"""const b=form.querySelector('.go');b.disabled=true;said.textContent='S
  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw 0;m.value='';$('#note').value='';$('#morpho-code').value='';form.querySelector('.mine').hidden=true;said.textContent=w?'You are on the waitlist. We will write when the first pieces are ready.':'Message sent. We will answer by email.'}).catch(()=>{said.innerHTML='That did not go through. Try again, or write to us on <a href="https://instagram.com/bijutsow">Instagram</a>.'}).finally(()=>{b.disabled=false})"""+s[j+1:]
 s=s.replace('<style>\n','<style>\n'+css,1); open(D+'index.html','w').write(s)
 used={f for f in os.listdir(S) if f not in('index.html','privacy.html','configure.html') and (f in s or f.rsplit('.',1)[0] in('hero-tall','hero-tall-light','hero-light','poster-tall','many-wide','many-tall','hero','poster','proto'))}; print('left out',set(os.listdir(S))-used-{'index.html','privacy.html'})
-used|={'configure.js','morpho.glb','model.json'}; used-={'configure.html','morpho3d.json','cork'}; shutil.copytree(S+'cork',D+'cork',dirs_exist_ok=True)
+used|={'configure.js','morpho.glb','model.json','game.js','morpho3d.json'}; used-={'configure.html','play.html','cork'}; shutil.copytree(S+'cork',D+'cork',dirs_exist_ok=True)
 for f in used: shutil.copy(S+f,D)
 c=open(D+'configure.js').read(); assert c.count('index.html?morpho=')==1; open(D+'configure.js','w').write(c.replace('index.html?morpho=','/?morpho='))
 k=open(S+'configure.html').read(); k=re.sub(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>\n','',k); KT='Morpho Configurator | Bijutsow'; KX='Put your own Morpho together: up to ten wide and five high, open or with a drawer, under a cushion or cork.'
@@ -49,6 +49,18 @@ k=k.replace(f'<title>{KT}</title>',f'''<title>{KT}</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">''').replace('<style>\n','<style>\n'+css,1).replace('index.html?morpho=','/?morpho=').replace('href="index.html#talk"','href="/#talk"').replace('href="index.html"','href="/"'); assert 'index.html' not in k; open(D+'configure.html','w').write(k); shutil.copy('share-configure.jpg',D)
+g=open(S+'play.html').read(); g=re.sub(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>\n','',g); GT='Morpho Tower | Bijutsow'; GX='How high can you stack? Each Morpho slides over the last one: stop it as straight as you can.'; assert g.count(f'<title>{GT}</title>')==1
+g=g.replace(f'<title>{GT}</title>',f'''<title>{GT}</title>
+<meta name="description" content="{GX}">
+<link rel="canonical" href="https://www.bijutsow.com/play">
+<meta name="theme-color" content="#f3e4cb">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bijutsow"><meta property="og:url" content="https://www.bijutsow.com/play">
+<meta property="og:title" content="{GT}"><meta property="og:description" content="{GX}">
+<meta property="og:image" content="https://www.bijutsow.com/share-play.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">''').replace('<style>\n','<style>\n'+css,1).replace('href="index.html"','href="/"').replace('href="configure.html"','href="/configure"'); open(D+'play.html','w').write(g); shutil.copy('share-play.jpg',D)
 q=open(S+'privacy.html').read(); q=re.sub(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>\n','',q); q=q.replace('<style>\n','<link rel="icon" href="favicon.ico" sizes="32x32">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="canonical" href="https://www.bijutsow.com/privacy.html">\n<style>\n'+css,1).replace('href="index.html"','href="/"'); open(D+'privacy.html','w').write(q)
 i=Image.open(S+'poster.jpg').convert('RGB'); w,h=i.size; C=round(h*1200/630*.86); H=round(C*630/1200); i.crop(((w-C)//2-20,h-H,(w-C)//2-20+C,h)).resize((1200,630),Image.LANCZOS).save(D+'share.jpg',quality=88)
 m=re.search(r'<(?:path|symbol)[^>]*id="mod"[^>]*>',s).group(0); d=re.search(r' d="([^"]+)"',m) or re.search(r' d="([^"]+)"',s[s.index(m):])
