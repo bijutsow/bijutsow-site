@@ -139,11 +139,12 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 @media(max-width:560px){.lines{top:96px}.lines p{white-space:nowrap;font-size:min(31px,8.2vw)}}
 @media(max-width:560px){.track .take{height:max(440px,100svh);min-height:0}.track:not(.pin) .take{margin-top:-60px}}
 /* the way into the configurator: drawn in line only, so that the cork stays with "I want it!" */
-.lines a{display:flex;align-items:center;width:max-content;min-height:60px;margin-top:36px;padding:0 32px;border:1.5px solid var(--ink);border-radius:24px;background:#000;color:var(--ink);font-size:20px;line-height:24px;letter-spacing:0;text-decoration:none;visibility:hidden;transition:background-color .2s,color .2s}
+.lines .order{margin-top:var(--oy,0px)}
+.lines a{display:flex;align-items:center;justify-content:center;width:241px;height:61px;margin-top:36px;padding:0;border:1px solid var(--ink);border-radius:24px;background:#000;color:var(--ink);font-size:20px;line-height:24px;letter-spacing:0;text-decoration:none;visibility:hidden;transition:background-color .2s,color .2s}
 @media(min-width:1140px){.lines .order{font-size:calc(var(--tf,60px)*.88);white-space:nowrap}}
 .lines .on a{visibility:visible;pointer-events:auto}.lines a:hover{background:var(--ink);color:#000}
-@media(max-width:1139px){.lines .wide{display:none}.lines a{margin:16px auto 0;min-height:48px;padding:0 24px;font-size:18px;border-radius:20px}}
-@media(max-width:560px){.lines .order{font-size:min(25px,6.5vw)}.lines .order a{margin-top:10px;min-height:44px;font-size:17px}}
+@media(max-width:1139px){.lines .wide{display:none}.lines a{margin:16px auto 0;font-size:18px}}
+@media(max-width:560px){.lines .order{font-size:min(25px,6.5vw)}.lines .order a{margin-top:10px;height:49px;border-radius:20px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.lines p{transition:none}}
 @media(max-width:371px){.desk{--l:144px}}
 </style>
@@ -153,6 +154,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 .say{position:relative;height:240px}
 /* the letters stand on a line of the paper: --up is the distance from it to the bottom of the section */
 .say h2{--up:60px;--d:-24px;position:absolute;margin:0;left:calc(var(--cx) - var(--wide)/2);bottom:calc(var(--up) - 60px);width:var(--wide);text-align:center;font-weight:500;font-size:72px;line-height:120px;letter-spacing:-.02em;translate:0 var(--d)}
+.mo{font:600 1.36em/0 Caveat,cursive;letter-spacing:0;margin-right:.04em}
 .say span{font-family:Caveat,cursive;font-weight:600;font-size:1.5em;line-height:0;letter-spacing:0;margin-right:.05em}
 .say i{font-style:normal}
 /* the line never wraps: it steps down in size instead, so it can never climb onto the film */
@@ -189,6 +191,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 .key p{margin:0}.key li p{padding-top:6px;color:rgb(255 250 241/.72)}
 .key b{display:block;margin-bottom:12px;font-weight:500;color:var(--ink)}
 @media(max-width:1139px){.key{height:660px;margin-bottom:24px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
+@media(min-width:760px) and (max-width:1139px){.key{height:420px}.key li:nth-child(n){top:60px;width:240px;grid-template-columns:1fr;gap:15px}.key li:nth-child(1){left:calc(var(--cx) - 360px)}.key li:nth-child(2){left:calc(var(--cx) - 120px)}.key li:nth-child(3){left:calc(var(--cx) + 120px)}.key li p{padding-right:24px}}
 </style>
 <section class="key" aria-label="Materials">
 <ul><li><svg viewBox="0 0 240 240" aria-hidden="true"><defs><path id="flank" d="M-4.1 -6.5L0.0 6.7L1.0 15.9L1.5 31.3L4.7 46.8L8.7 57.0L18.0 73.5L22.0 85.2L23.1 93.5L22.4 105.9L14.3 133.4L12.4 149.7L13.7 166.1L16.3 176.7L20.2 186.9L25.3 196.5L31.6 205.4L43.1 217.2L51.8 223.7L61.4 229.1L71.4 233.3L86.4 238.1L95.7 242.5L101.5 247.1L104.1 251.3"/></defs><g fill="none" stroke="currentColor" stroke-width="1" opacity=".6"><use href="#flank" x="-36"/><use href="#flank" x="-24"/><use href="#flank" x="-12"/><use href="#flank" x="0"/><use href="#flank" x="12"/><use href="#flank" x="24"/><use href="#flank" x="36"/><use href="#flank" x="48"/><use href="#flank" x="60"/><use href="#flank" x="72"/><use href="#flank" x="84"/><use href="#flank" x="96"/><use href="#flank" x="108"/><use href="#flank" x="120"/><use href="#flank" x="132"/><use href="#flank" x="144"/><use href="#flank" x="156"/><use href="#flank" x="168"/><use href="#flank" x="180"/><use href="#flank" x="192"/><use href="#flank" x="204"/><use href="#flank" x="216"/><use href="#flank" x="228"/><use href="#flank" x="240"/><use href="#flank" x="252"/></g></svg><p><b>PETG structure</b>3D printed from pellets. One day our own, made from city and sea waste.</p></li>
@@ -230,7 +233,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <div class="cause"><p>Furniture is often thrown away when people move, even when it still works.</p></div>
 <svg class="sr" aria-hidden="true"><defs><path id="mod" d="M16.2 -363.3L10.1 -355.5L5.8 -346.6L4 -340.2L2.9 -330.3L3.4 -323.7L5.5 -314.8L7.8 -309.2L12.6 -301.1L15.4 -295.1L17.3 -288.7L18.2 -282.2L18.1 -275.5L17 -269L12.6 -256L11.3 -249.2L10.9 -238.7L12.6 -228.4L14.9 -221.8L17.9 -215.5L21.8 -209.7L26.4 -204.4L34.5 -197.8L40.5 -194.3L47 -191.6L57.8 -188.1L64.8 -184.9L68.5 -182.3L71.5 -179L73.6 -175L74.8 -170.7L75 -166.2L74.1 -161.7L70.9 -155.8L65.9 -151.3L61.8 -149.4L57.3 -148.5L52.9 -148.6L48.6 -149.7L44.1 -151.8L39.1 -153.4L31.3 -154.2L26.1 -153.5L21.1 -151.8L14.3 -147.8L10.5 -144.2L7.4 -140L4.3 -132.8L3.3 -127.6L3.2 -122.4L4.9 -114.7L8.6 -107.7L12 -103.7L16 -100.4L23.1 -96.9L30.8 -95.3L36 -95.5L41.2 -96.5L46 -98.5L50.5 -101.3L54.4 -104.9L57.5 -109L62.6 -120.3L65.3 -123.9L68.8 -126.8L74.9 -129.4L79.3 -130L83.8 -129.5L90.1 -126.7L93.5 -123.8L96.2 -120.2L98 -116L98.7 -111.6L98.4 -107.1L96.6 -101.2L91.4 -90.2L84.4 -80.3L78.7 -74.5L72.5 -69.4L62.1 -63.2L50.7 -59L42.8 -57.3L28.2 -56.5L20.9 -55L14.3 -51.5L8.9 -46.4L6.2 -42.2L4.3 -37.6L3.3 -32.8L3.5 -25.3L5.7 -18.2L8.3 -14L11.6 -10.2L15.5 -7.2L19.9 -4.9L24.6 -3.5L32.1 -3L37 -3.9L48.9 -7.7L58.7 -9.8L68.7 -10.8L78.7 -10.9L93.7 -9.2L103.5 -6.7L113.8 -3.1L116.5 -3.2L118.2 -3.9L119.6 -5.2L120.4 -6.9L120.6 -9.6L119.9 -11.4L118.8 -12.8L114.2 -15.6L112 -18.1L110.2 -22.9L110.2 -26.4L111.3 -29.7L113.3 -32.5L117.5 -35.3L120.9 -36L124.5 -35.7L143.8 -28.9L162.1 -24.7L180.8 -22.6L193.3 -22.4L205.8 -23.1L224.4 -25.9L242.6 -30.8L255.9 -35.7L259.3 -36L262.8 -35.3L265.9 -33.6L269 -29.7L270.2 -26.4L269.9 -21.3L268.4 -18.1L266.1 -15.6L261.6 -12.8L260.4 -11.4L259.8 -9.6L259.8 -7.8L260.3 -6L262.2 -3.9L263.8 -3.2L266.6 -3.1L276.9 -6.7L286.7 -9.2L296.6 -10.6L306.7 -11L316.7 -10.4L326.6 -8.9L345.8 -3.4L350.7 -3L355.5 -3.4L360.2 -4.8L364.5 -7L368.4 -10L373 -15.6L375.9 -22.3L376.8 -27.1L377.3 -35.2L379.7 -43.1L384 -50.2L390 -56.1L394.7 -59.1L402.5 -62L408 -62.8L418.6 -63.1L426.2 -64.3L433.5 -66.4L440.6 -69.5L447.2 -73.4L453.3 -78.1L461.3 -86.4L465.7 -92.8L470.7 -103.1L472.3 -108.5L472.4 -111.9L470.9 -116.8L468.9 -119.6L464.8 -122.5L461.5 -123.5L456.4 -123.3L453.2 -122.1L450.4 -120.1L447.4 -116L445.8 -111.5L443.1 -106.1L439.5 -101.2L435.2 -97L427.5 -92.2L418.8 -89.5L412.8 -89L406.8 -89.5L400.9 -90.9L395.4 -93.4L390.4 -96.7L386 -100.9L382.3 -105.7L379.6 -111.1L377.7 -116.8L376.9 -122.8L377.6 -131.9L379.3 -137.7L381.9 -143.1L385.4 -147.9L389.7 -152.2L394.7 -155.6L400.1 -158.2L409 -160.3L415 -160.4L421 -159.5L426.7 -157.6L431 -155.5L434.4 -154.7L439.5 -155.2L442.6 -156.6L446.3 -160.1L448.4 -164.8L448.6 -169.9L447.6 -173.2L445.8 -176.1L441.8 -179.3L435.4 -182.3L425.1 -185.6L418.2 -188.5L411.6 -192.2L405.6 -196.7L397.7 -204.8L393.4 -210.9L389.9 -217.5L387.2 -224.5L385.4 -231.8L384.5 -243.1L385.8 -254.3L391.4 -273.2L391.9 -281.7L391.1 -287.4L388.4 -295.5L382 -306.8L379.2 -313.8L377 -324.5L376.7 -335.1L376 -341.4L373.2 -350.5L370.3 -356.1L364.4 -363.6L359.7 -367.8L353 -372.1L344.4 -376.5L335.5 -379.9L326.3 -382.5L312.1 -384.5L302.5 -384.7L293 -383.8L278.9 -380.8L268.1 -377L264.7 -376.7L261.2 -377.4L258.1 -379.1L255.6 -381.7L254 -384.9L253.4 -388.3L253.9 -391.9L255.4 -395.1L257.7 -397.8L262.2 -400.5L263.9 -403.5L264 -405.2L263 -407.6L261.7 -408.8L259.3 -409.7L256.7 -409.3L238.3 -402.9L219.3 -398.6L206.4 -396.9L187 -396.1L173.9 -396.9L154.7 -399.8L142 -402.9L123.7 -409.3L121.1 -409.7L118.6 -408.8L117.4 -407.6L116.6 -406.1L116.4 -403.5L118.1 -400.5L122.6 -397.8L125 -395.1L126.5 -391.9L127 -388.3L126.4 -384.9L124.8 -381.7L122.3 -379.1L119.3 -377.4L115.7 -376.7L112.2 -377L97.4 -381.9L83.8 -384.3L70.1 -384.6L60.9 -383.8L47.5 -380.8L34.6 -375.9L23.7 -369.8Z" vector-effect="non-scaling-stroke"/></defs></svg>
 <div class="facts">
-<div class="fact weight"><div><b>21 kg</b><p>of furniture waste per person, every year, in the EU. That is about the weight of three Morpho frames.</p></div><svg viewBox="-4 -428 1260 436" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:2" class="on"/><use href="#mod" x="760" y="0" style="--i:4" class="on"/></svg></div>
+<div class="fact weight"><div><b>21 kg</b><p>of furniture waste per person, every year, in the EU. That is about the weight of three <b class="mo">Morpho</b> frames.</p></div><svg viewBox="-4 -428 1260 436" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:2" class="on"/><use href="#mod" x="760" y="0" style="--i:4" class="on"/></svg></div>
 <div class="fact"><div><b>1 in 10</b><p>is about how much of the furniture the EU buys gets recycled.</p></div><svg viewBox="-4 -428 3904 436" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:1"/><use href="#mod" x="760" y="0" style="--i:2"/><use href="#mod" x="1140" y="0" style="--i:3"/><use href="#mod" x="1520" y="0" style="--i:4"/><use href="#mod" x="1900" y="0" style="--i:5"/><use href="#mod" x="2280" y="0" style="--i:6"/><use href="#mod" x="2660" y="0" style="--i:7"/><use href="#mod" x="3040" y="0" style="--i:8"/><use href="#mod" x="3420" y="0" style="--i:9"/></svg></div>
 </div>
 <p class="from">EU figures: European Commission furniture study, 2026</p>
@@ -250,20 +253,20 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 /* the film's own edge climbs into the white like every other one: here the white is painted around it */
 .many::before{top:-1px;height:19.93px;background:#fffaf1;-webkit-mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;-webkit-mask-composite:xor;mask-composite:exclude}
 /* The working sheet: the first full size piece beside its title block. */
-.proto{position:relative;width:100%;padding:132px 0}
+.proto{position:relative;width:100%;padding:120px 0}
 .proto::before{bottom:calc(100% - 1px);background:#000}
 .proto .in{width:var(--wide);margin-left:calc(var(--cx) - var(--wide)/2);display:grid;grid-template-columns:minmax(0,1fr) 361px;gap:59px;align-items:start}
-.proto figure{position:relative;margin:0;aspect-ratio:4/3;background:#222;overflow:hidden}.proto video{width:100%;height:100%;object-fit:cover;display:block}
+.proto figure{position:relative;margin:0;height:calc((var(--wide) - 420px)*.75);height:round(calc((var(--wide) - 420px)*.75),60px);background:#222;overflow:hidden}.proto video{width:100%;height:100%;object-fit:cover;display:block}
 .proto .block{border:1px solid var(--ink);background:#000}
 .proto h2{font-size:48px;line-height:119px;padding:0 24px;border-bottom:1px solid var(--ink)}
 .proto dl{margin:0}.proto dl div{display:grid;grid-template-columns:119px 1fr;border-bottom:1px solid rgb(255 250 241/.35);line-height:24px;font-size:18px}
 .proto dl div:last-child{border:0}.proto dt,.proto dd{margin:0;padding:18px 12px 17px 24px}.proto dt{color:rgb(255 250 241/.7)}.proto dd{border-left:1px solid rgb(255 250 241/.35)}
-.proto .in>div>p{margin:30px 0 0;font-size:20px;line-height:30px;color:rgb(255 250 241/.85)}
-.proto .go{margin-top:30px;background:var(--ink);color:#000}.proto .go:hover{background:#fff}
-@media(max-width:1000px){.proto .in{grid-template-columns:minmax(0,1fr);gap:36px}}
+.proto .in>div>p{margin:30px 0 0;min-height:90px;font-size:20px;line-height:30px;color:rgb(255 250 241/.85)}
+.proto .go{display:grid;place-items:center;width:241px;height:61px;padding:0;margin-top:59px;background:var(--ink);color:#000}.proto .go:hover{background:#fff}
+@media(max-width:1000px){.proto .in{grid-template-columns:minmax(0,1fr);gap:60px}.proto figure{height:calc(var(--wide)*.75);height:round(calc(var(--wide)*.75),60px)}}
 @media(max-width:1139px){.many video{object-position:62% 100%}}
 @media(max-aspect-ratio:1/1){.many video{object-position:50% 40%}}
-@media(max-width:560px){.many .words{top:108px}.many p{font-size:20px;line-height:30px;margin-top:14px}.many{height:calc(100svh + 60px)}.many small{position:static;display:block;margin-top:14px}.proto{padding:96px 0}.proto h2{font-size:40px;line-height:95px}}
+@media(max-width:560px){.many .words{top:108px}.many p{font-size:20px;line-height:30px;margin-top:14px}.many{height:calc(100svh + 60px)}.many small{position:static;display:block;margin-top:14px}.proto h2{font-size:40px}}
 </style>
 <section class="many" aria-labelledby="many">
 <div class="words"><h2 id="many">One module.<br>Endless possibilities.</h2><p>From a standalone piece to an <span style="white-space:nowrap">ever-evolving</span> composition.</p><small>Filmed with 3D printed scale models</small></div>
@@ -274,7 +277,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <figure><video muted loop playsinline preload="none" data-film="proto" aria-label="Hands put the full size prototype together: drawer, front panel, cushion"></video>
 </figure>
 <div><div class="block"><h2 id="proto">Prototype 01</h2>
-<dl><div><dt>Piece</dt><dd>Morpho Vault</dd></div><div><dt>Scale</dt><dd>1:1</dd></div><div><dt>Size</dt><dd>47.5 × 38 × 44 cm</dd></div><div><dt>Made</dt><dd>Early 2026</dd></div><div><dt>Status</dt><dd>Not for sale yet</dd></div></dl></div>
+<dl><div><dt>Piece</dt><dd><b class="mo">Morpho</b> Vault</dd></div><div><dt>Scale</dt><dd>1:1</dd></div><div><dt>Size</dt><dd>47.5 × 38 × 44 cm</dd></div><div><dt>Made</dt><dd>Early 2026</dd></div><div><dt>Status</dt><dd>Not for sale yet</dd></div></dl></div>
 <p>Printed in parts, at full size, to test the shape and the fit. The panels are foam for now. Cork comes next.</p>
 <a class="go" href="#talk" data-topic="waitlist">Join the waitlist</a></div>
 </div></section>

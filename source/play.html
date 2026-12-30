@@ -2,39 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Slide, a Morpho game</title>
+<title>Morpho Tower</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Exo:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#fffaf1;--soft:rgb(255 250 241/.72);--line:rgb(255 250 241/.5);--cork:#cea578}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:#000;color:var(--ink);font:500 18px/26px Exo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}.mo{font:600 1.35em/0 Caveat,cursive}
 .stage{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;
-background-image:linear-gradient(rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(rgb(255 250 241/.036) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.036) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:0 var(--up,0)}
-.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.stage path{fill:none;stroke:var(--ink)}.ruler text{fill:var(--soft);font-size:16px}.ruler .mark{stroke:var(--cork)}.ruler .thing{fill:var(--cork)}
-.logo{position:fixed;left:24px;top:22px;width:112px;height:auto;pointer-events:none}
-.score{position:fixed;left:0;right:0;top:64px;margin:0;text-align:center;font-size:clamp(56px,11vw,104px);line-height:1;letter-spacing:-.03em;pointer-events:none;font-variant-numeric:tabular-nums}
-.word{position:fixed;left:0;right:0;top:calc(76px + clamp(56px,11vw,104px));margin:0;text-align:center;font-size:24px;color:var(--cork);pointer-events:none;opacity:0}.word.on{animation:say 1s ease-out}@keyframes say{0%{opacity:0;transform:translateY(8px)}15%,60%{opacity:1;transform:none}100%{opacity:0}}
-.sound{position:fixed;right:16px;top:12px;height:44px;padding:0 14px;border:0;background:none;color:var(--soft);font-size:16px}
-.card{position:fixed;z-index:2;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;width:min(420px,100% - 32px);max-height:calc(100svh - 48px);overflow:auto;padding:28px;background:#000;border:1px solid var(--line);border-radius:24px}
-.card h1{margin:0 0 10px;font-weight:500;font-size:44px;line-height:46px;letter-spacing:-.03em}.card p{margin:0 0 18px}
-.go{display:block;width:100%;min-height:60px;border:0;border-radius:24px;background:var(--cork);color:#140b03;font-size:20px}.go:hover{background:#dcbb93}.go:active{scale:.98}
-table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:17px}caption{text-align:left;color:var(--soft);font-size:15px;line-height:22px;padding-bottom:6px}td{padding:6px 0;border-top:1px solid rgb(255 250 241/.2)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}td:first-child{width:36px;color:var(--soft)}tr.me td{color:var(--cork)}
-.text{display:block;margin:14px auto 0;padding:6px 0;border:0;background:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-@media(min-width:1000px){.card{left:auto;right:60px;bottom:60px;translate:none}}
-@media(max-height:620px){.card{padding:18px}.card h1{font-size:34px;line-height:36px}}
+background-image:linear-gradient(rgb(255 250 241/.1) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.1) 1px,transparent 1px),linear-gradient(rgb(255 250 241/.034) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.034) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:50% var(--up,0)}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sky{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hud{position:fixed;left:20px;top:max(16px,env(safe-area-inset-top));pointer-events:none}
+.cats{display:inline-flex;align-items:center;gap:12px;font-size:56px;line-height:60px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cats svg{width:40px;height:40px}.cats.pop{animation:pop .3s}@keyframes pop{40%{scale:1.18}}
+.high{font-size:16px;line-height:20px;color:var(--soft)}
+.bar{width:120px;height:8px;margin:44px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;opacity:0;transition:opacity .2s}.bar.on{opacity:1}.bar i{display:block;height:100%;background:var(--cork);transform-origin:0 0}
+.lives{position:fixed;left:20px;top:108px;display:flex;gap:6px;pointer-events:none}.lives[hidden]{display:none}.lives svg{width:26px;height:26px;fill:var(--ink);transition:opacity .3s,transform .3s}.lives .lost{opacity:.2;transform:translateY(4px) rotate(14deg)}
+.sound{position:fixed;right:12px;top:12px;height:44px;padding:0 12px;border:0;background:none;color:var(--soft);font-size:16px}
+.word{position:absolute;left:0;top:0;margin:0;white-space:nowrap;font-size:30px;line-height:34px;pointer-events:none;opacity:0;text-shadow:0 0 8px #000,0 0 3px #000}.word.big{color:var(--cork);font-size:38px}.word.on{animation:say .95s ease-out}@keyframes say{0%{opacity:0;scale:.7}14%{opacity:1;scale:1.08}24%,62%{opacity:1;scale:1}100%{opacity:0;translate:0 -26px}}
+.card{position:fixed;z-index:2;left:50%;bottom:max(24px,env(safe-area-inset-bottom));translate:-50% 0;width:min(400px,100% - 32px);padding:26px 28px 28px;background:#000;border:1px solid var(--line);border-radius:24px;text-align:center}
+.card h1{margin:0 0 10px;font-weight:500;font-size:42px;line-height:46px;letter-spacing:-.03em}.card p{margin:0 0 18px;text-wrap:balance}
+.go{display:block;width:100%;height:60px;border:0;border-radius:24px;background:var(--cork);color:#140b03;font-size:20px}.go:hover{background:#dcbb93}.go:active{scale:.98}
+.text{margin:14px auto 0;padding:6px 0;border:0;background:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(min-width:760px){.hud{left:60px;top:40px}.lives{left:60px;top:132px}.card{left:auto;right:12vw;bottom:50%;translate:0 50%}}
+.tap{position:fixed;left:0;right:0;bottom:36px;margin:0;text-align:center;color:var(--soft);pointer-events:none}
 </style>
 </head>
 <body>
-<section class="stage" aria-label="Tap to stop the piece"><svg class="ruler" aria-hidden="true"><path/><path class="mark"/><g></g></svg><canvas></canvas></section>
-<img class="logo" src="logo.png" width="1207" height="236" alt="Bijutsow">
-<p class="score" aria-live="off" hidden>0.4 m</p><p class="word" role="status"></p>
-<button class="sound" type="button" aria-pressed="true">Sound on</button>
-<div class="card first"><h1>Slide</h1><p>Each Morpho slides over the last one. Tap to stop it. The better they line up, the higher you get before it falls.</p><button class="go" type="button">Play</button></div>
-<div class="card end" hidden><h1></h1><p></p><table><caption>Example of the world table, with made-up scores</caption><tbody></tbody></table><button class="go" type="button">Play again</button><button class="text share" type="button">Share</button></div>
+<section class="stage" aria-label="Tap to stop the piece"><svg class="back" aria-hidden="true"><g class="sky"></g></svg><canvas></canvas><svg class="front" aria-hidden="true"><defs>
+<g id="cat"><path d="M-17 0C-20-17-13-28-9-30L-10-44L-2-37H6L14-44L13-29C19-23 21-12 19 0Z"/><path d="M18-3C31-3 31-17 25-22" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><circle cx="-3" cy="-30" r="1.9" fill="#140b03"/><circle cx="7" cy="-30" r="1.9" fill="#140b03"/><path d="M0-26l2 2 2-2" fill="none" stroke="#140b03" stroke-width="1.6" stroke-linecap="round"/></g>
+</defs><g class="home"></g><g class="fly"></g><g class="dust"></g></svg><p class="word" role="status"></p></section>
+<div class="lives" aria-label="Lives" hidden></div>
+<div class="hud" hidden><div class="cats"><svg viewBox="-24 -48 60 52" style="--c:var(--cork);fill:var(--cork)" aria-hidden="true"><use href="#cat"/></svg><span>0</span></div><div class="high"></div><div class="bar"><i></i></div></div>
+<button class="sound" type="button" aria-pressed="true">Sound on</button><p class="tap" hidden>Tap to stop it</p>
+<div class="card first"><h1><b class="mo">Morpho</b> Tower</h1><p>Each <b class="mo">Morpho</b> slides over the last one. Tap to stop it. The straighter it sits, the more cats move in. Let three go over the edge and it ends.</p><button class="go" type="button">Play</button></div>
+<div class="card end" hidden><h1></h1><p></p><button class="go" type="button">Play again</button><button class="text share" type="button">Share</button></div>
 <script>
 PLAYJS
 </script>

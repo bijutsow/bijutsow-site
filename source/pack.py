@@ -36,7 +36,7 @@ s=s.replace('<style>\n','<style>\n'+css,1); open(D+'index.html','w').write(s)
 used={f for f in os.listdir(S) if f not in('index.html','privacy.html','configure.html') and (f in s or f.rsplit('.',1)[0] in('hero-tall','hero-tall-light','hero-light','poster-tall','many-wide','many-tall','hero','poster','proto'))}; print('left out',set(os.listdir(S))-used-{'index.html','privacy.html'})
 used|={'morpho3d.json'}; used-={'configure.html'}
 for f in used: shutil.copy(S+f,D)
-k=open(S+'configure.html').read(); k=re.sub(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>\n','',k); KT='Configure your Morpho | Bijutsow'; KX='Put your own Morpho together: up to ten wide and five high, open or with a drawer, under a cushion or cork.'
+k=open(S+'configure.html').read(); k=re.sub(r'<link (?:rel="preconnect"|href="https://fonts)[^>]*>\n','',k); KT='Morpho Configurator | Bijutsow'; KX='Put your own Morpho together: up to ten wide and five high, open or with a drawer, under a cushion or cork.'
 k=k.replace(f'<title>{KT}</title>',f'''<title>{KT}</title>
 <meta name="description" content="{KX}">
 <link rel="canonical" href="https://www.bijutsow.com/configure">

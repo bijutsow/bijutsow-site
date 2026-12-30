@@ -31,7 +31,7 @@
 <div class="cause"><p>Furniture is often thrown away when people move, even when it still works.</p></div>
 <svg class="sr" aria-hidden="true"><defs><path id="mod" d="SOLID" vector-effect="non-scaling-stroke"/></defs></svg>
 <div class="facts">
-<div class="fact weight"><div><b>21 kg</b><p>of furniture waste per person, every year, in the EU. That is about the weight of three Morpho frames.</p></div><svg viewBox="-4 -428 1260 436" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:2" class="on"/><use href="#mod" x="760" y="0" style="--i:4" class="on"/></svg></div>
+<div class="fact weight"><div><b>21 kg</b><p>of furniture waste per person, every year, in the EU. That is about the weight of three <b class="mo">Morpho</b> frames.</p></div><svg viewBox="-4 -428 1260 436" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:2" class="on"/><use href="#mod" x="760" y="0" style="--i:4" class="on"/></svg></div>
 <div class="fact"><div><b>1 in 10</b><p>is about how much of the furniture the EU buys gets recycled.</p></div><svg viewBox="-4 -428 3904 436" aria-hidden="true"><use href="#mod" x="0" y="0" style="--i:0" class="on"/><use href="#mod" x="380" y="0" style="--i:1"/><use href="#mod" x="760" y="0" style="--i:2"/><use href="#mod" x="1140" y="0" style="--i:3"/><use href="#mod" x="1520" y="0" style="--i:4"/><use href="#mod" x="1900" y="0" style="--i:5"/><use href="#mod" x="2280" y="0" style="--i:6"/><use href="#mod" x="2660" y="0" style="--i:7"/><use href="#mod" x="3040" y="0" style="--i:8"/><use href="#mod" x="3420" y="0" style="--i:9"/></svg></div>
 </div>
 <p class="from">EU figures: European Commission furniture study, 2026</p>
@@ -51,20 +51,20 @@
 /* the film's own edge climbs into the white like every other one: here the white is painted around it */
 .many::before{top:-1px;height:19.93px;background:#fffaf1;-webkit-mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;mask:linear-gradient(#000 0 0),var(--cut) var(--cx) 1px/180px 18.93px repeat-x;-webkit-mask-composite:xor;mask-composite:exclude}
 /* The working sheet: the first full size piece beside its title block. */
-.proto{position:relative;width:100%;padding:132px 0}
+.proto{position:relative;width:100%;padding:120px 0}
 .proto::before{bottom:calc(100% - 1px);background:#000}
 .proto .in{width:var(--wide);margin-left:calc(var(--cx) - var(--wide)/2);display:grid;grid-template-columns:minmax(0,1fr) 361px;gap:59px;align-items:start}
-.proto figure{position:relative;margin:0;aspect-ratio:4/3;background:#222;overflow:hidden}.proto video{width:100%;height:100%;object-fit:cover;display:block}
+.proto figure{position:relative;margin:0;height:calc((var(--wide) - 420px)*.75);height:round(calc((var(--wide) - 420px)*.75),60px);background:#222;overflow:hidden}.proto video{width:100%;height:100%;object-fit:cover;display:block}
 .proto .block{border:1px solid var(--ink);background:#000}
 .proto h2{font-size:48px;line-height:119px;padding:0 24px;border-bottom:1px solid var(--ink)}
 .proto dl{margin:0}.proto dl div{display:grid;grid-template-columns:119px 1fr;border-bottom:1px solid rgb(255 250 241/.35);line-height:24px;font-size:18px}
 .proto dl div:last-child{border:0}.proto dt,.proto dd{margin:0;padding:18px 12px 17px 24px}.proto dt{color:rgb(255 250 241/.7)}.proto dd{border-left:1px solid rgb(255 250 241/.35)}
-.proto .in>div>p{margin:30px 0 0;font-size:20px;line-height:30px;color:rgb(255 250 241/.85)}
-.proto .go{margin-top:30px;background:var(--ink);color:#000}.proto .go:hover{background:#fff}
-@media(max-width:1000px){.proto .in{grid-template-columns:minmax(0,1fr);gap:36px}}
+.proto .in>div>p{margin:30px 0 0;min-height:90px;font-size:20px;line-height:30px;color:rgb(255 250 241/.85)}
+.proto .go{display:grid;place-items:center;width:241px;height:61px;padding:0;margin-top:59px;background:var(--ink);color:#000}.proto .go:hover{background:#fff}
+@media(max-width:1000px){.proto .in{grid-template-columns:minmax(0,1fr);gap:60px}.proto figure{height:calc(var(--wide)*.75);height:round(calc(var(--wide)*.75),60px)}}
 @media(max-width:1139px){.many video{object-position:62% 100%}}
 @media(max-aspect-ratio:1/1){.many video{object-position:50% 40%}}
-@media(max-width:560px){.many .words{top:108px}.many p{font-size:20px;line-height:30px;margin-top:14px}.many{height:calc(100svh + 60px)}.many small{position:static;display:block;margin-top:14px}.proto{padding:96px 0}.proto h2{font-size:40px;line-height:95px}}
+@media(max-width:560px){.many .words{top:108px}.many p{font-size:20px;line-height:30px;margin-top:14px}.many{height:calc(100svh + 60px)}.many small{position:static;display:block;margin-top:14px}.proto h2{font-size:40px}}
 </style>
 <section class="many" aria-labelledby="many">
 <div class="words"><h2 id="many">One module.<br>Endless possibilities.</h2><p>From a standalone piece to an <span style="white-space:nowrap">ever-evolving</span> composition.</p><small>Filmed with 3D printed scale models</small></div>
@@ -75,7 +75,7 @@
 <figure><video muted loop playsinline preload="none" data-film="proto" aria-label="Hands put the full size prototype together: drawer, front panel, cushion"></video>
 </figure>
 <div><div class="block"><h2 id="proto">Prototype 01</h2>
-<dl><div><dt>Piece</dt><dd>Morpho Vault</dd></div><div><dt>Scale</dt><dd>1:1</dd></div><div><dt>Size</dt><dd>47.5 × 38 × 44 cm</dd></div><div><dt>Made</dt><dd>Early 2026</dd></div><div><dt>Status</dt><dd>Not for sale yet</dd></div></dl></div>
+<dl><div><dt>Piece</dt><dd><b class="mo">Morpho</b> Vault</dd></div><div><dt>Scale</dt><dd>1:1</dd></div><div><dt>Size</dt><dd>47.5 × 38 × 44 cm</dd></div><div><dt>Made</dt><dd>Early 2026</dd></div><div><dt>Status</dt><dd>Not for sale yet</dd></div></dl></div>
 <p>Printed in parts, at full size, to test the shape and the fit. The panels are foam for now. Cork comes next.</p>
 <a class="go" href="#talk" data-topic="waitlist">Join the waitlist</a></div>
 </div></section>

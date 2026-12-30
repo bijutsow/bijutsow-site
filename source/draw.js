@@ -7,10 +7,10 @@ form.onsubmit=e=>{e.preventDefault();const m=$('#mail');
  if(!m.value.trim()||!m.checkValidity()){said.textContent='Write your email so we can answer you.';m.focus();return}
  said.innerHTML='This form is not connected yet, so nothing was sent. Until then, write to us on <a href="https://instagram.com/bijutsow">Instagram</a>.'};
 /* Someone comes back from the configurator: what they made goes with their email. */
-{const c=new URLSearchParams(location.search).get('morpho')||'';if(/^[ab]{1,5}\.[ck](-[ab]{1,5}\.[ck]){0,9}$/.test(c)){
- const L=c.split('-'),cm=x=>String(Math.round(x/5)/2),N=L.reduce((a,x)=>a+x.indexOf('.'),0),
-  t=`${N} ${N===1?'piece':'pieces'}, ${cm(475.4+380*(L.length-1))} × 38 × ${cm(380*Math.max(...L.map(x=>x.indexOf('.')))+59.5)} cm`,m=form.querySelector('.mine');
- m.hidden=false;m.firstElementChild.textContent='Your Morpho: '+t+'.';m.querySelector('a').href='configure.html#'+c;$('#morpho-code').value=t+' https://bijutsow.com/configure#'+c;
+{const c=new URLSearchParams(location.search).get('morpho')||'';if(/^([ab][1-5]?){1,5}\.[ck][1-5]?(-([ab][1-5]?){1,5}\.[ck][1-5]?){0,9}$/.test(c)){
+ const L=c.replace(/([ab])\d/g,'$1').split('-'),cm=x=>String(Math.round(x/5)/2),N=L.reduce((a,x)=>a+x.indexOf('.'),0),
+  t=`${N} ${N===1?'Morpho':'Morphos'}, ${cm(475.4+380*(L.length-1))} × 38 × ${cm(380*Math.max(...L.map(x=>x.indexOf('.')))+59.5)} cm`,m=form.querySelector('.mine');
+ m.hidden=false;m.firstElementChild.innerHTML='You configured '+t.replace(/Morphos?/,w=>`<b class="mo">${w}</b>`)+'.';m.querySelector('a').href='configure.html#'+c;$('#morpho-code').value=t+' https://bijutsow.com/configure#'+c;
  history.scrollRestoration='manual';addEventListener('load',()=>$('#talk').scrollIntoView({behavior:'instant'}))}}
 const hot=window.claude?.hot,keep=['mail','note'];hot?.snapshot?.(()=>Object.fromEntries(keep.map(i=>[i,$('#'+i).value])));hot?.ready?.(d=>{for(const i of keep)if(d?.[i])$('#'+i).value=d[i]});
 
@@ -117,7 +117,9 @@ const draw=data=>{
  /* on wide screens the piece steps aside by whole cells of the paper and leaves the right to the line of text */
  const lines_=[...take.querySelectorAll('.lines p')],track=take.parentElement,END=[.2,.42,.8,2];let laid=0;
  const desk_=W=>{const wide=W>=1140,cx=Math.floor(W/2)-(wide?Math.round(W*.165/60)*60:0),half=wide?Math.min(600,cx-60):0;
-  if(laid!==W){laid=W;const s=take.style;if(wide){const x=cx+half+(W<1300?24:48),w=Math.min(W-x-40,620);s.setProperty('--tx',x+'px');s.setProperty('--tw',w+'px');s.setProperty('--tf',Math.min(80,w/7.1)+'px');s.setProperty('--cx',cx+'px')}else for(const k of['--tx','--tw','--tf','--cx'])s.removeProperty(k)}
+  const H=take.clientHeight;if(laid!==W+'x'+H){laid=W+'x'+H;const s=take.style;if(wide){const x=cx+Math.ceil((half+12)/60)*60,w=Math.min(W-x-40,620);s.setProperty('--tx',x+'px');s.setProperty('--tw',w+'px');s.setProperty('--tf',Math.min(80,w/7.1)+'px');s.setProperty('--cx',cx+'px')}else for(const k of['--tx','--tw','--tf','--cx'])s.removeProperty(k);
+   /* the button is four cells by one, on the lines of the paper */
+   const p=lines_.at(-1),b=p.querySelector('a'),c=W<=560?12:60;s.setProperty('--oy','0px');const at=p.parentElement.offsetTop+(wide?p.parentElement.clientHeight/2+Math.round(p.parentElement.getBoundingClientRect().height*0):0)+p.offsetTop*(wide?0:1)+b.offsetTop-(wide?p.getBoundingClientRect().height/2:0);s.setProperty('--oy',(wide?Math.round(at/c):Math.ceil(at/c-.1))*c-at+'px')}
   return{cx,half,wide}};
  const tell=()=>{const g=pull.value/1000,top=take.getBoundingClientRect().top,i=END.findIndex(e=>g<e),here=take.clientWidth>=1140?top<innerHeight*.45:scrollY-track.offsetTop-track.offsetParent.offsetTop>110||!pinned();
   lines_.forEach((l,n)=>{l.classList.toggle('on',here&&n===i);l.classList.toggle('past',n<i)})};
@@ -141,7 +143,7 @@ const draw=data=>{
   /* open, the measures are gone, so the piece may use their room and hardly has to shrink */
   const deep=phone?low:H-156,a0=set(A,phone?120:120,phone?12:60,room),b0=set(B,phone?30:120,12,phone?room:deep-(beside?84:210));b0[0]=Math.min(a0[0],b0[0]);
   if(t>JOIN){
-   const u=crowd(t),wide=Math.min(WW-(phone?30:120),1200),fit=u=>{const b=E.bounds(group(u,1e5));return[Math.min(a0[0],wide/(b[1]-b[0]),(deep-(phone?214:beside?84:276))/(b[3]-b[2])),(b[0]+b[1])/2,b[2]]};
+   const u=crowd(t),wide=Math.min(WW-(phone?30:120),1200),fit=u=>{const b=E.bounds(group(u,1e5));return[Math.min(a0[0],wide/(b[1]-b[0]),(deep-(phone?214:beside?84:324))/(b[3]-b[2])),(b[0]+b[1])/2,b[2]]};
    const v=[a0,fit(1),fit(2)],i=u<1?0:1,k=soft(i?(u-1)/.45:u/.9),z=mix(v[i][0],v[i+1][0],k),base=mix(low,deep,soft(u/.5)),mx=mix(v[i][1],v[i+1][1],k)-(cx-W/2)/z,my=mix(v[i][2],v[i+1][2],k)+(base-H/2)/z;
    size(W,H,z,mx,my,0);
    E.render(group(u,E.away(W+2*(W/2-cx),H,Math.min(z,v[2][0]))+1400),{W,H,z,mx,my,show,pen:mix(1.35,1.1,Math.min(1,u))});return}

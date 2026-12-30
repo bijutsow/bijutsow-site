@@ -36,6 +36,7 @@ CSS='''<style>
 .key p{margin:0}.key li p{padding-top:6px;color:rgb(255 250 241/.72)}
 .key b{display:block;margin-bottom:12px;font-weight:500;color:var(--ink)}
 @media(max-width:1139px){.key{height:660px;margin-bottom:24px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
+@media(min-width:760px) and (max-width:1139px){.key{height:420px}.key li:nth-child(n){top:60px;width:240px;grid-template-columns:1fr;gap:15px}.key li:nth-child(1){left:calc(var(--cx) - 360px)}.key li:nth-child(2){left:calc(var(--cx) - 120px)}.key li:nth-child(3){left:calc(var(--cx) + 120px)}.key li p{padding-right:24px}}
 </style>
 <section class="key" aria-label="Materials">
 '''+LEG+'''

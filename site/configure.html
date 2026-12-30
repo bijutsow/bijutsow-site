@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Configure your Morpho | Bijutsow</title>
+<title>Morpho Configurator | Bijutsow</title>
 <meta name="description" content="Put your own Morpho together: up to ten wide and five high, open or with a drawer, under a cushion or cork.">
 <link rel="canonical" href="https://www.bijutsow.com/configure">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Bijutsow"><meta property="og:url" content="https://www.bijutsow.com/configure">
-<meta property="og:title" content="Configure your Morpho | Bijutsow"><meta property="og:description" content="Put your own Morpho together: up to ten wide and five high, open or with a drawer, under a cushion or cork.">
+<meta property="og:title" content="Morpho Configurator | Bijutsow"><meta property="og:description" content="Put your own Morpho together: up to ten wide and five high, open or with a drawer, under a cushion or cork.">
 <meta property="og:image" content="https://www.bijutsow.com/share-configure.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -23,14 +23,17 @@
 *{box-sizing:border-box;min-width:0}::selection{background:var(--ink);color:#000}
 html,body{height:100%}
 body{margin:0;background-color:#000;color:var(--ink);font:500 18px/24px Exo,system-ui,sans-serif;
-background-image:linear-gradient(rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(rgb(255 250 241/.036) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.036) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+background-image:linear-gradient(rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(rgb(255 250 241/.036) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.036) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:right 0 top 0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 a{color:inherit;text-underline-offset:5px}button{font:inherit;color:inherit;cursor:pointer}
-main{display:grid;grid-template-columns:minmax(0,1fr) 420px;height:100vh;height:100svh;min-height:640px}
-header{position:absolute;z-index:3;left:36px;top:24px;height:48px;display:flex;align-items:center;gap:32px}
+main{background:inherit;display:grid;grid-template-columns:minmax(0,1fr) 420px;height:100vh;height:100svh;min-height:640px}
+header{position:absolute;z-index:3;left:36px;left:calc(100vw - 420px - round(down,100vw - 456px,60px));top:60px;height:30px;display:flex;align-items:center;gap:32px}
 header img{display:block;width:144px;height:auto}
-.stage{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}
+.mo{font:600 1.4em/0 Caveat,cursive;letter-spacing:0;margin-right:.04em}
+.dots{display:flex;gap:12px}.dots label{width:44px;height:44px;border-radius:14px;background:var(--h);border:1px solid rgb(255 250 241/.35);position:relative}.dots label:has(:checked){background:var(--h);outline:2px solid var(--ink);outline-offset:3px}.dots label:hover{border-color:var(--ink)}.dots label:has(:focus-visible){outline:2px dashed var(--ink);outline-offset:3px}fieldset[hidden]{display:none}
+/* the paper starts at the panel's edge, so that edge, the logo and the zoom all sit on its lines */
+.stage{background:inherit;position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.stage path{fill:none;stroke:var(--ink)}.stage text{fill:var(--ink);text-anchor:middle;font-size:18px}
 .plus{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center;transition:opacity .2s}
@@ -38,10 +41,10 @@ header img{display:block;width:144px;height:auto}
 .plus::after{content:"";grid-area:1/1;width:14px;height:14px;background:linear-gradient(var(--ink),var(--ink)) 50%/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/1.5px 100% no-repeat}
 .plus:hover::before{background:var(--cork)}.plus:hover::after{filter:brightness(0)}.plus[hidden]{display:none}
 .stage .plus,.stage svg{transition:opacity .2s}.turning .plus,.turning svg{opacity:0;transition-duration:.08s}.turning .plus{pointer-events:none}
-.zoom{position:absolute;right:24px;bottom:24px;display:grid;border:1px solid var(--line);border-radius:18px;background:#000;overflow:hidden}.zoom button{width:44px;height:44px;border:0;padding:0;background:linear-gradient(var(--ink),var(--ink)) 50%/14px 1.5px no-repeat}.zoom button:first-child{background:linear-gradient(var(--ink),var(--ink)) 50%/14px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/1.5px 14px no-repeat;border-bottom:1px solid var(--line)}.zoom button:hover{background-color:rgb(255 250 241/.14)}.zoom button:focus-visible{outline-offset:-4px}.zoom button:disabled{opacity:.35}
-.hint{position:absolute;left:0;right:0;bottom:24px;margin:0;text-align:center;font-size:16px;color:var(--soft);pointer-events:none;transition:opacity .4s}.used .hint{opacity:0}
+.zoom{position:absolute;right:60px;top:60px;width:61px;height:121px;margin:-1px -1px 0 0;display:grid;border:1px solid var(--line);border-radius:18px;background:#000;overflow:hidden}.zoom button{width:59px;height:60px;border:0;padding:0;background:linear-gradient(var(--ink),var(--ink)) 50%/14px 1.5px no-repeat}.zoom button:first-child{height:59px;background:linear-gradient(var(--ink),var(--ink)) 50%/14px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/1.5px 14px no-repeat;border-bottom:1px solid var(--line)}.zoom button:hover{background-color:rgb(255 250 241/.14)}.zoom button:focus-visible{outline-offset:-4px}.zoom button:disabled{opacity:.35}
+.hint{position:absolute;left:24px;right:24px;text-wrap:balance;bottom:24px;margin:0;text-align:center;font-size:16px;color:var(--soft);pointer-events:none;transition:opacity .4s}.used .hint{opacity:0}
 aside{background:#000;border-left:1px solid var(--line);padding:30px 36px 28px;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
-h1{margin:0;font-weight:500;font-size:40px;line-height:44px;letter-spacing:-.025em}
+h1{margin:0;font-weight:500;font-size:36px;line-height:44px;letter-spacing:-.025em;white-space:nowrap}
 h2{margin:0 0 10px;font-size:18px;line-height:24px;font-weight:500}
 .row{display:flex;align-items:center;justify-content:space-between;gap:16px}
 fieldset{border:0;margin:0;padding:0}fieldset .in{display:grid;grid-template-columns:1fr 1fr;height:54px;border:1px solid var(--ink);border-radius:22px;overflow:hidden}
@@ -50,13 +53,12 @@ fieldset label{display:grid;place-items:center;cursor:pointer;transition:backgro
 fieldset label:has(:checked){background:var(--ink);color:#000;text-decoration:none}fieldset label:has(.cork:checked){background:var(--cork)}
 fieldset .in:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}fieldset[disabled]{opacity:.4}fieldset[disabled] label{cursor:default;text-decoration:none}
 .text{border:0;background:none;padding:10px 0;margin:-10px 0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.text:hover{text-decoration-thickness:2px}.text:disabled{opacity:.35;cursor:default}
-.who_{margin:0;font-size:24px;line-height:30px;letter-spacing:-.01em}
-.sum{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:14px}.sum p{margin:0}.sum b{display:block;font-weight:500;font-size:24px;line-height:30px;letter-spacing:-.01em}.wall{color:var(--soft);font-size:16px}
+.sum{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:14px}.sum p{margin:0}.sum .count{display:block;font-weight:500;font-size:24px;line-height:30px;letter-spacing:-.01em}.wall{color:var(--soft);font-size:16px}
 .want{display:grid;place-items:center;min-height:60px;border-radius:24px;background:var(--cork);color:#140b03;font-size:20px;text-decoration:none;transition:background-color .2s}.want:hover{background:#dcbb93}.want:active{scale:.98}
 @media(max-height:830px) and (min-width:1000px){aside{gap:16px;padding-top:22px;padding-bottom:20px}h1{font-size:34px;line-height:38px}fieldset .in{height:46px}h2,legend{margin-bottom:6px}.want{min-height:52px}.sum{padding-top:14px;gap:10px}}
-@media(max-width:999px){main{display:block;height:auto;min-height:0}.stage{height:62vh;height:62svh;min-height:360px}aside{border-left:0;border-top:1px solid var(--line);padding:28px 24px 36px;overflow:visible}header{left:18px;top:16px}header img{width:104px}.sum{margin-top:8px}}
+@media(max-width:999px){main{display:block;height:auto;min-height:0}.stage{height:62vh;height:62svh;min-height:360px}aside{border-left:0;border-top:1px solid var(--line);padding:28px 24px 36px;overflow:visible}header{left:24px;top:24px}header img{width:104px}.sum{margin-top:8px}}
 @media(min-width:640px) and (max-width:999px){aside{padding:36px 60px 48px}}
-@media(max-width:560px){h1{font-size:34px;line-height:38px}.stage text{font-size:15px}.plus::before{width:30px;height:30px;border-radius:12px}.hint{bottom:10px;font-size:15px}.zoom{right:12px;bottom:44px}}
+@media(max-width:560px){h1{font-size:34px;line-height:38px}.stage text{font-size:15px}.plus::before{width:30px;height:30px;border-radius:12px}.hint{bottom:10px;font-size:15px}.zoom{right:12px;top:72px;width:49px;height:97px}.zoom button,.zoom button:first-child{width:47px;height:48px}.zoom button:first-child{height:47px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -65,28 +67,33 @@ fieldset .in:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px
 <main>
 <section class="stage" aria-label="Your Morpho"><canvas role="img" aria-label="Drawing of your Morpho"></canvas><svg aria-hidden="true"><path/><text/><text/><text/></svg><div class="spots"></div><div class="list sr"></div><div class="zoom"><button type="button" data-z="1.5" aria-label="Zoom in"></button><button type="button" data-z=".6667" aria-label="Zoom out"></button></div><p class="hint"></p></section>
 <aside>
-<h1>Configure yours</h1>
-<div class="row"><p class="who_" aria-live="polite"></p><button class="text all" type="button">Select all</button></div>
+<h1><b class="mo">Morpho</b> Configurator</h1>
+<p class="who_ sr" aria-live="polite"></p>
 <fieldset class="front"><legend>Front</legend><div class="in"><label><input class="sr" type="radio" name="t" value="a">Vista</label><label><input class="sr" type="radio" name="t" value="b">Vault</label></div></fieldset>
+<fieldset class="cork_"><legend>Cork</legend><div class="dots"></div></fieldset>
 <fieldset class="top"><legend>On top</legend><div class="in"><label><input class="sr" type="radio" name="c" value="c">Cushion</label><label><input class="sr cork" type="radio" name="c" value="k">Cork</label></div></fieldset>
-<div class="row"><button class="text undo" type="button">Undo</button><button class="text less" type="button">Remove this piece</button></div>
+<fieldset class="cover_"><legend>Fabric</legend><div class="dots"></div></fieldset>
+<div class="row"><button class="text undo" type="button">Undo</button><button class="text all" type="button">Select all</button><button class="text less" type="button">Remove this <b class="mo">Morpho</b></button></div>
 <div class="sum"><p aria-live="polite"><b class="count"></b><span class="dims"></span></p><p class="wall" hidden>Four or five high, it has to be fixed to a wall.</p>
-<a class="want" href="/#talk">I want this one</a><button class="text copy" type="button">Copy the link to this Morpho</button></div>
+<a class="want" href="/#talk">I want this one</a><button class="text copy" type="button">Copy the link</button></div>
 </aside>
 </main>
 <script>
 /* The configurator. A Morpho is a row of columns; a column is its pieces from the floor up and what lies on top.
-   Written down: "ba.k-a.c" is two columns, a Vault with a Vista on it under cork, then a Vista with a cushion. */
+   Written down: "b2a.k-a.c3" is two columns, a Vault in the third cork with a Vista on it under a cork top, then a Vista with a cushion in the fourth fabric. */
 const $=q=>document.querySelector(q),G=380,HIGH=5,WIDE=10,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const STOOL='a.c';
-const FORM=/^[ab]{1,5}\.[ck](-[ab]{1,5}\.[ck]){0,9}$/;
+const FORM=/^([ab][1-5]?){1,5}\.[ck][1-5]?(-([ab][1-5]?){1,5}\.[ck][1-5]?){0,9}$/;
+/* six corks, six fabrics; the first of each needs no number in the link */
+const CORK=[['Natural','#cea578'],['White','#e4dac8'],['Ginger','#bb6d33'],['Moss','#6d7047'],['Maroon','#70332c'],['Black','#2e2a27']],CLOTH=[['Ecru','#ece2d0'],['Ochre','#d29a3c'],['Terracotta','#b9573a'],['Moss','#66734c'],['Ocean','#3a5f7a'],['Charcoal','#3b3937']];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),tone=h=>{const t=rgb(h);return{tint:t,bright:t[0]*.3+t[1]*.59+t[2]*.11>.33}},PETG=tone('#f6f1e8'),corks=CORK.map(c=>tone(c[1])),cloths=CLOTH.map(c=>tone(c[1]));
 let ids=0,cols=[],sel=null,past=[],last='b';
-const code=()=>cols.map(c=>c.m.map(p=>p.t).join('')+'.'+c.c).join('-');
-const read=s=>s.split('-').map(q=>{const[m,c]=q.split('.');return{m:[...m].map(t=>({id:++ids,t})),c,id:++ids}});
+const code=()=>cols.map(c=>c.m.map(p=>p.t+(p.k||'')).join('')+'.'+c.c+(c.f||'')).join('-');
+const read=s=>s.split('-').map(q=>{const[m,c]=q.split('.');return{m:m.match(/[ab]\d?/g).map(q=>({id:++ids,t:q[0],k:+q[1]||0})),c:c[0],f:+c[1]||0,id:++ids}});
 const find=id=>{for(const[i,c]of cols.entries()){const r=c.m.findIndex(p=>p.id===id);if(r>=0)return{i,r,c,p:c.m[r]}}return null};
 const cm=x=>String(Math.round(x/5)/2);
 const span=()=>({w:475.4+G*(cols.length-1),d:380,h:G*Math.max(...cols.map(c=>c.m.length))+59.5});
-const say=()=>{const s=span(),n=cols.reduce((a,c)=>a+c.m.length,0);return[n+(n===1?' piece':' pieces'),`${cm(s.w)} cm wide, ${cm(s.d)} cm deep, ${cm(s.h)} cm high`]};
+const say=()=>{const s=span(),n=cols.reduce((a,c)=>a+c.m.length,0);return[n+(n===1?' Morpho':' Morphos'),`${cm(s.w)} cm wide, ${cm(s.d)} cm deep, ${cm(s.h)} cm high`]};
 
 /* ---- the drawing: the parts are painted flat with their hatching, then every line is found from what the eye can see, so it holds from any side */
 const stage=$('.stage'),cvs=stage.querySelector('canvas'),gl=cvs.getContext('webgl2',{antialias:false,alpha:true,premultipliedAlpha:true});
@@ -99,35 +106,35 @@ const setup=data=>{
  face=prog(`uniform vec3 R,U,D,move;uniform vec2 mid,half_;uniform float zoom;layout(location=0) in vec3 a;out vec3 o;
  uniform vec3 tip;out vec3 v;
  void main(){o=a*.02;vec3 q=o+move;float s=sin(tip.x),t=cos(tip.x);vec2 e=q.yz-tip.yz;q.yz=tip.yz+vec2(t*e.x-s*e.y,s*e.x+t*e.y);v=q;gl_Position=vec4((dot(q,R)-mid.x)*zoom/half_.x,(dot(q,U)-mid.y)*zoom/half_.y,-dot(q,D)/${DEEP}.,1);}`,
- `in vec3 o,v;uniform vec3 R,U,D,seed;uniform int kind;uniform float zoom,id,dim;layout(location=0) out vec4 c;layout(location=1) out vec4 k;
+ `in vec3 o,v;uniform vec3 R,U,D,seed,tint;uniform int kind;uniform bool bright;uniform float zoom,id,dim;layout(location=0) out vec4 c;layout(location=1) out vec4 k;
  float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
  float line(float x,float gap,float w){float d=abs(fract(x/gap)-.5)*gap*zoom;return smoothstep(w+.55,w-.55,d);}
  void main(){
   vec3 n=normalize(cross(dFdx(o),dFdy(o))),r=normalize(cross(dFdx(v),dFdy(v)));if(dot(r,D)<0.)r=-r;
   float dark=clamp(.62-dot(r,normalize(R*-.55+U*.6+D*.55))*.62,0.,1.);
   vec2 q=abs(n.y)>.6?o.xz:abs(n.x)>.6?o.yz:o.xy;q+=seed.xy;
-  vec3 ink=vec3(1.,.98,.945),col=vec3(0);
+  vec3 ink=bright?vec3(.1,.07,.04):vec3(1.,.98,.945),col=vec3(0);
   if(kind==0){                                       /* PETG: one line for every ten printed layers, along the depth */
-   if(abs(n.y)<.9){float l=o.y/10.,e=max(length(vec2(dFdx(l),dFdy(l))),1e-4),d=abs(fract(l)-.5)/e,w=mix(.15,.4,dark);col=ink*(smoothstep(w+.55,w-.55,d)*mix(.14,.4,smoothstep(.1,.6,dark))*smoothstep(.75,.4,e)+.02);}
+   if(abs(n.y)<.9){float l=o.y/10.,e=max(length(vec2(dFdx(l),dFdy(l))),1e-4),d=abs(fract(l)-.5)/e,w=mix(.15,.4,dark);col=mix(tint*mix(1.,.5,smoothstep(.12,.95,dark)),ink,smoothstep(w+.55,w-.55,d)*mix(.16,.42,smoothstep(.1,.6,dark))*smoothstep(.75,.4,e));}else col=tint*mix(1.,.5,smoothstep(.12,.95,dark));
   }else if(kind==1){                                 /* cork, in its own colour */
-   vec3 base=vec3(.808,.647,.471)*mix(1.06,.62,smoothstep(.1,.85,dark));
+   vec3 base=tint*mix(1.06,.62,smoothstep(.1,.85,dark)),lo=tint*(bright?vec3(.52,.42,.3):vec3(.35)),hi=mix(tint,vec3(1.,.93,.8),bright?.6:.34);
    for(int i=0;i<2;i++){float s=i==0?6.2:15.;vec2 g=q/s+float(i)*3.7,j=floor(g);float r=rnd(j);vec2 m=vec2(rnd(j+7.),rnd(j+13.))*.6+.2;float a=r*6.283;vec2 d=(g-j-m)*s;d=mat2(cos(a),-sin(a),sin(a),cos(a))*d;
-    float h=smoothstep(.7,-.7,(length(d*vec2(1.,2.))-(i==0?mix(.4,1.5,rnd(j+3.)):mix(.8,3.6,rnd(j+3.))))*zoom)*step(.3,r)*(i==0?.45:.38);base=mix(base,rnd(j+21.)>.35?vec3(.42,.27,.14):vec3(.93,.8,.62),h*smoothstep(.12,.5,zoom));}
+    float h=smoothstep(.7,-.7,(length(d*vec2(1.,2.))-(i==0?mix(.4,1.5,rnd(j+3.)):mix(.8,3.6,rnd(j+3.))))*zoom)*step(.3,r)*(i==0?.45:.38);base=mix(base,rnd(j+21.)>.35?lo:hi,h*smoothstep(.12,.5,zoom));}
    col=base;
   }else{                                             /* cushion: woven cotton */
    vec2 g=q/7.,i=floor(g);bool odd=mod(i.x+i.y,2.)>.5;vec2 f=fract(g)-.5;vec2 e=odd?f:f.yx;
-   float h=smoothstep(.5,-.5,(abs(e.y)*7.-.4)*zoom)*step(abs(e.x),.34)*mix(.3,.8,smoothstep(.2,.7,dark));
-   col=ink*mix(.13+.1*(1.-dark),h,smoothstep(.16,.4,zoom));
+   float h=smoothstep(.5,-.5,(abs(e.y)*7.-.4)*zoom)*step(abs(e.x),.34)*mix(.2,.5,smoothstep(.2,.7,dark));
+   col=mix(tint*mix(1.05,.6,smoothstep(.12,.9,dark)),ink,h*smoothstep(.16,.4,zoom));
   }
-  c=vec4(col*dim,1);k=vec4(vec2(dot(r,R),dot(r,U))*.5+.5,id,(kind==1?2.:1.)*.25+(dim<1.?.5:0.));}`);
+  c=vec4(col*dim,1);k=vec4(vec2(dot(r,R),dot(r,U))*.5+.5,id,(bright?2.:1.)*.25+(dim<1.?.5:0.));}`);
  line=prog(`void main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.;gl_Position=vec4(p,0,1);}`,
  `uniform sampler2D paint,key,deep;uniform vec2 px;uniform float ss,w,mm;uniform bool quick;out vec4 c;
  vec3 nor(vec4 k){vec2 v=k.xy*2.-1.;return vec3(v,sqrt(max(0.,1.-dot(v,v))));}
  vec4 one(vec2 p){                                   /* one look at one spot: is there a line here, and of which ink */
-  vec4 k=texture(key,p);float z=texture(deep,p).r;bool here=k.a>.1;bool cork=here&&(k.a>.4&&k.a<.6||k.a>.9);bool pale=here&&k.a>.6;vec3 n=nor(k);
-  float e=0.;bool hard=false,bone=!cork&&here;vec2 off[2]=vec2[2](vec2(w,0),vec2(0,w));
+  vec2 u=(floor(p/px)+.5)*px;float g=max(1.,floor(w+.5));vec4 k=texture(key,u);float z=texture(deep,u).r;bool here=k.a>.1;bool cork=here&&(k.a>.4&&k.a<.6||k.a>.9);bool pale=here&&k.a>.6;vec3 n=nor(k);
+  float e=0.;bool hard=false,bone=!cork&&here;vec2 off[2]=vec2[2](vec2(g,0),vec2(0,g));
   for(int i=0;i<2;i++){float s=0.;int on=0;
-   for(int j=-1;j<=1;j+=2){vec2 q=p+off[i]*px*float(j);vec4 m=texture(key,q);bool there=m.a>.1;
+   for(int j=-1;j<=1;j+=2){vec2 q=u+off[i]*px*float(j);vec4 m=texture(key,q);bool there=m.a>.1;
     if(there!=here||abs(m.b-k.b)>.001){e=1.;if(there){bool mc=m.a>.4&&m.a<.6||m.a>.9;if(!mc)bone=true;if(!here)pale=m.a>.6;if(!here&&mc)hard=true;}}
     if(there&&here){if(dot(n,nor(m))<.8)e=1.;s+=texture(deep,q).r-z;on++;}}
    if(on==2&&abs(s)*mm>9.)e=1.;}
@@ -148,18 +155,18 @@ let lean=1;const render=(list,{W,H,z,mx,my},quick)=>{
  const ss=(dpr<1.5?2:1.5)*(quick?lean:1),w=Math.round(cw*ss),h=Math.round(ch*ss),zoom=z*dpr*ss;room(w,h);
  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
  gl.useProgram(face.p);gl.uniform3fv(face.u('R'),R);gl.uniform3fv(face.u('U'),U);gl.uniform3fv(face.u('D'),D);gl.uniform2f(face.u('mid'),mx,my);gl.uniform2f(face.u('half_'),w/2,h/2);gl.uniform1f(face.u('zoom'),zoom);
- for(const p of list){const m=mesh[p.mesh];gl.uniform3fv(face.u('move'),p.at);gl.uniform1i(face.u('kind'),p.kind);gl.uniform1f(face.u('id'),p.id/255);gl.uniform1f(face.u('dim'),p.dim);gl.uniform3fv(face.u('tip'),p.tip||[0,0,0]);gl.uniform3f(face.u('seed'),p.seed*173%997,p.seed*71%613,0);gl.bindVertexArray(m.A);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+ for(const p of list){const m=mesh[p.mesh];gl.uniform3fv(face.u('move'),p.at);gl.uniform1i(face.u('kind'),p.kind);gl.uniform3fv(face.u('tint'),p.tone.tint);gl.uniform1i(face.u('bright'),p.tone.bright?1:0);gl.uniform1f(face.u('id'),p.id/255);gl.uniform1f(face.u('dim'),p.dim);gl.uniform3fv(face.u('tip'),p.tip||[0,0,0]);gl.uniform3f(face.u('seed'),p.seed*173%997,p.seed*71%613,0);gl.bindVertexArray(m.A);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cw,ch);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);gl.useProgram(line.p);
  ['paint','key','deep'].forEach((n,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.uniform1i(line.u(n),i)});gl.activeTexture(gl.TEXTURE0);
  gl.uniform2f(line.u('px'),1/w,1/h);gl.uniform1f(line.u('ss'),ss);gl.uniform1i(line.u('quick'),quick&&lean<1);gl.uniform1f(line.u('w'),.62*dpr*ss);gl.uniform1f(line.u('mm'),2*DEEP);gl.bindVertexArray(anyVao);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null)};
 
 /* ---- the pieces move the only way they can: along the depth */
 const parts=new Map;let view=null,run=0,then=0,pace=.0167;
-const sync=()=>{const want=new Map;let late=0;
- cols.forEach((c,i)=>{c.m.forEach((p,r)=>want.set('m'+p.id,{mod:p,to:[i*G,0,r*G]}));want.set(`c${c.id}${c.c}${c.m.length}`,{cover:c.c,id:c.id,to:[i*G,0,(c.m.length-1)*G],top:c.m.at(-1)})});
+const sync=()=>{const want=new Map;let late=0;                   /* a cushion arrives on its own Morpho, not after it */
+ cols.forEach((c,i)=>{c.m.forEach((p,r)=>want.set('m'+p.id,{mod:p,to:[i*G,0,r*G]}));want.set(`c${c.id}${c.c}${c.m.length}`,{cover:c.c,col:c,id:c.id,to:[i*G,0,(c.m.length-1)*G],top:c.m.at(-1)})});
  for(const[k,p]of parts)if(!want.has(k)){p.out??=0;p.in=null}
- for(const[k,w]of want){let p=parts.get(k);if(p){p.to=w.to;p.mod=w.mod;p.top=w.top;p.out=null;p.in??=1;continue}
-  parts.set(k,{to:w.to,at:[w.to[0],0,w.to[2]],mod:w.mod,cover:w.cover,top:w.top,seed:w.mod?.id??w.id+50,in:still?1:-(w.cover?.38:.05)-(late+=.035)})}
+ for(const[k,w]of want){let p=parts.get(k);if(p){p.to=w.to;p.mod=w.mod;p.col=w.col;p.top=w.top;p.out=null;p.in??=1;continue}
+  parts.set(k,{to:w.to,at:[w.to[0],0,w.to[2]],mod:w.mod,cover:w.cover,col:w.col,top:w.top,seed:w.mod?.id??w.id+50,in:still?1:w.mod?-(late+=.03):parts.get('m'+w.top.id)?.in<1?parts.get('m'+w.top.id).in:-.12})}
  wake()};
 const away=()=>{const b=view||{z:.4,W:1200,H:800};return Math.min(DEEP*.6,(b.W+b.H)/b.z*.75+900)};
 const box=()=>{const s=span();return[[0,s.w],[-20,360],[0,s.h]]};
@@ -182,11 +189,11 @@ const loop=now=>{
  const far=away(),list=[];
  for(const[k,p]of parts){
   for(const i of[0,2]){const e=p.to[i]-p.at[i];if(Math.abs(e)>.3&&!still){p.at[i]+=e*(1-Math.exp(-dt*11));busy=true}else p.at[i]=p.to[i]}
-  let y=0;if(p.out!=null){p.out+=dt/.45;if(p.out>=1||still){parts.delete(k);continue}y=-far*p.out**2.2;busy=true}
-  else if(p.in<1){p.in=Math.min(1,p.in+dt/.7);y=-far*(1-ease(Math.max(0,p.in)));busy=true;if(p.in<=0)continue}
+  let y=0;if(p.out!=null){p.out+=dt/.3;if(p.out>=1||still){parts.delete(k);continue}y=-far*p.out**2.2;busy=true}
+  else if(p.in<1){p.in=Math.min(1,p.in+dt/.46);y=-far*(1-ease(Math.max(0,p.in)));busy=true;if(p.in<=0)continue}
   const at=[p.at[0],y,p.at[2]],dim=sel&&(p.mod?p.mod.id!==sel:p.top?.id!==sel)?.42:1,n=(p.seed*5)%245+1;
-  if(p.mod){const v=p.mod.t==='a'?'vista':'vault';for(const[i,s]of['body','front','back',...(v==='vault'?['drawer']:[])].entries())list.push({mesh:v+'_'+s,at,kind:i?1:0,id:n+i,dim,seed:p.seed+i*3})}
-  else list.push({mesh:'pillow',at,kind:p.cover==='k'?1:2,id:n,dim,seed:p.seed})}
+  if(p.mod){const v=p.mod.t==='a'?'vista':'vault';for(const[i,s]of['body','front','back',...(v==='vault'?['drawer']:[])].entries())list.push({mesh:v+'_'+s,at,kind:i?1:0,tone:i?corks[p.mod.k]:PETG,id:n+i,dim,seed:p.seed+i*3})}
+  else list.push({mesh:'pillow',at,kind:p.cover==='k'?1:2,tone:(p.cover==='k'?corks:cloths)[p.col.f],id:n,dim,seed:p.seed})}
  render(list,view,busy);if(!moving){measure();place()}
  if(busy)requestAnimationFrame(loop);else run=0};
 const wake=()=>{if(!run&&ready){run=1;then=performance.now();requestAnimationFrame(loop)}};
@@ -207,29 +214,35 @@ const measure=()=>{const b=box(),s=span(),mid=spot([s.w/2,170,s.h/2]),near=(b,i)
 const spots=$('.spots'),plus=[];
 const spare=n=>{while(plus.length<n){const b=document.createElement('button');b.type='button';b.className='plus';spots.append(b);b.onclick=()=>b.go();plus.push(b)}return plus};
 const place=()=>{const L=[],f=sel&&find(sel),tight=G*view.z*Math.abs(R[0])<50;
- cols.forEach((c,i)=>{if(c.m.length<HIGH&&(!tight||(f?f.i===i:i===0)))L.push([[i*G+190,170,c.m.length*G+59.5],[0,-34],'Add a piece on top of column '+(i+1),()=>add(i)])});
- if(cols.length<WIDE){const s=R[0]>=0?1:-1;L.push([[0,170,190],[(view.W<620?12:-46)*s,0],'Add a piece on the left',()=>add(-1)],[[cols.length*G+95,170,190],[34*s,0],'Add a piece on the right',()=>add(cols.length)])}
+ cols.forEach((c,i)=>{if(c.m.length<HIGH&&(!tight||(f?f.i===i:i===0)))L.push([[i*G+190,170,c.m.length*G+59.5],[0,-34],'Add a Morpho on top of column '+(i+1),()=>add(i)])});
+ if(cols.length<WIDE){const s=R[0]>=0?1:-1;L.push([[0,170,190],[(view.W<620?12:-46)*s,0],'Add a Morpho on the left',()=>add(-1)],[[cols.length*G+95,170,190],[34*s,0],'Add a Morpho on the right',()=>add(cols.length)])}
  spare(L.length).forEach((b,i)=>{const l=L[i];b.hidden=!l;if(!l)return;const[x,y]=spot(l[0]);if(view.near>1.05&&(x<20||y<20||x>view.W-20||y>view.H-20)){b.hidden=true;return}b.style.transform=`translate(${Math.min(view.W-24,Math.max(24,x+l[1][0]))}px,${Math.max(24,y+l[1][1])}px)`;if(b.ariaLabel!==l[2])b.ariaLabel=l[2];b.go=l[3]})};
 
 /* ---- changes */
 const change=(f,keep)=>{past.push(JSON.stringify([cols,sel]));if(past.length>60)past.shift();f();tell();sync()};
-const add=i=>change(()=>{const p={id:++ids,t:last};if(i<0||i>=cols.length){const c={id:++ids,m:[p],c:cols.at(i<0?0:-1).c};i<0?cols.unshift(c):cols.push(c);if(i<0)for(const q of parts.values()){q.at[0]+=G}}else cols[i].m.push(p);sel=p.id});
+const add=i=>change(()=>{const by=cols.at(i<0?0:Math.min(i,cols.length-1)),p={id:++ids,t:last,k:by.m.at(-1).k};if(i<0||i>=cols.length){const c={id:++ids,m:[p],c:by.c,f:by.f};i<0?cols.unshift(c):cols.push(c);if(i<0)for(const q of parts.values()){q.at[0]+=G}}else cols[i].m.push(p);sel=p.id});
 const use=s=>change(()=>{const old=cols;cols=read(s);cols.forEach((c,i)=>{const o=old[i];if(!o)return;c.id=o.id;c.m.forEach((p,r)=>{const q=o.m[r];if(q?.t===p.t)p.id=q.id})});sel=null});
 const pickOne=id=>{sel=id;if(id)last=find(id).p.t;tell();wake()};
 const who=$('.who_'),all=$('.all'),less=$('.less'),undo=$('.undo'),list=$('.list'),want=$('.want'),tops=$('.top');
+const MO='<b class="mo">Morpho</b>',covers=$('.cover_');
+/* a row of swatches: made once for each set, then only told which one is on */
+const paintbox=(q,set,name,on)=>{const b=$(q),r=b.querySelector('.dots');if(b.set!==set){b.set=set;r.replaceChildren(...set.map(([n,h],i)=>{const l=document.createElement('label'),o=document.createElement('input');l.style.setProperty('--h',h);l.title=n;o.type='radio';o.className='sr';o.name=q;o.value=i;o.ariaLabel=n;
+  o.onchange=()=>change(()=>{const f=sel&&find(sel);for(const c of cols){if(q==='.cork_'){for(const p of c.m)if(!f||p===f.p)p.k=i}else if(!f||c===f.c)c.f=i}});l.append(o);return l}))}
+ const one=on.every(x=>x===on[0])?on[0]:-1;[...r.querySelectorAll('input')].forEach((o,i)=>o.checked=i===one);b.querySelector('legend').textContent=name+': '+(one<0?'mixed':set[one][0])};
 const tell=()=>{const f=sel&&find(sel);if(!f)sel=null;const every=cols.flatMap(c=>c.m),n=every.length,c=code(),[a,b]=say();
- who.textContent=f?(n===1?'This piece':`Piece ${every.findIndex(p=>p.id===sel)+1} of ${n}`):n===1?'One piece':`All ${n} pieces`;all.hidden=!f||n===1;less.hidden=!f;less.disabled=n===1;undo.disabled=!past.length;
- const t=f?[f.p.t]:every.map(p=>p.t),k=f?[f.c.c]:cols.map(c=>c.c),under=f&&f.r<f.c.m.length-1;tops.disabled=!!under;tops.querySelector('legend').textContent=under?'On top: another piece':'On top';
+ who.innerHTML=f?(n===1?'This '+MO:`${MO} ${every.findIndex(p=>p.id===sel)+1} of ${n}`):n===1?'One '+MO:`All ${n} ${MO.replace('o<','os<')}`;all.hidden=!f||n===1;less.hidden=!f;less.disabled=n===1;undo.disabled=!past.length;
+ const t=f?[f.p.t]:every.map(p=>p.t),k=f?[f.c.c]:cols.map(c=>c.c),under=f&&f.r<f.c.m.length-1;tops.disabled=!!under;tops.querySelector('legend').innerHTML=under?'On top: another '+MO:'On top';
  for(const r of document.querySelectorAll('[name=t]'))r.checked=t.every(x=>x===r.value);for(const r of document.querySelectorAll('[name=c]'))r.checked=!under&&k.every(x=>x===r.value);
- $('.count').textContent=a;$('.dims').textContent=b;$('.wall').hidden=!cols.some(c=>c.m.length>3);cvs.setAttribute('aria-label',`Drawing of your Morpho: ${a}, ${b}`);
+ $('.count').innerHTML=a.replace(/Morphos?/,w=>`<b class="mo">${w}</b>`);
+ paintbox('.cork_',CORK,'Cork',f?[f.p.k]:every.map(p=>p.k));const kind=k.every(x=>x===k[0])?k[0]:'';covers.hidden=!kind||!!under;if(kind)paintbox('.cover_',kind==='k'?CORK:CLOTH,kind==='k'?'Cork on top':'Fabric',f?[f.c.f]:cols.map(c=>c.f));$('.dims').textContent=b;$('.wall').hidden=!cols.some(c=>c.m.length>3);cvs.setAttribute('aria-label',`Drawing of your Morpho: ${a}, ${b}`);
  want.href=`/?morpho=${c}#talk`;try{history.replaceState(null,'','#'+c)}catch{}
- list.replaceChildren(...every.map((p,i)=>{const o=document.createElement('button'),g=find(p.id);o.type='button';o.textContent=`Piece ${i+1}, column ${g.i+1}, level ${g.r+1}, ${p.t==='a'?'Vista':'Vault'}`;o.onclick=()=>pickOne(p.id);return o}))};
+ list.replaceChildren(...every.map((p,i)=>{const o=document.createElement('button'),g=find(p.id);o.type='button';o.textContent=`Morpho ${i+1}, column ${g.i+1}, level ${g.r+1}, ${p.t==='a'?'Vista':'Vault'}, ${CORK[p.k][0]} cork`;o.onclick=()=>pickOne(p.id);return o}))};
 all.onclick=()=>pickOne(null);
 for(const r of document.querySelectorAll('[name=t]'))r.onchange=()=>change(()=>{last=r.value;for(const c of cols)for(const p of c.m)if(!sel||p.id===sel)p.t=r.value});
-for(const r of document.querySelectorAll('[name=c]'))r.onchange=()=>change(()=>{const f=sel&&find(sel);for(const c of cols)if(!f||c===f.c)c.c=r.value});
+for(const r of document.querySelectorAll('[name=c]'))r.onchange=()=>change(()=>{const f=sel&&find(sel);for(const c of cols)if((!f||c===f.c)&&c.c!==r.value){c.c=r.value;c.f=0}});
 less.onclick=()=>change(()=>{const f=find(sel);f.c.m.splice(f.r,1);if(!f.c.m.length)cols.splice(f.i,1);sel=null});
 undo.onclick=()=>{if(past.length){[cols,sel]=JSON.parse(past.pop());tell();sync()}};
-$('.copy').onclick=async e=>{const b=e.currentTarget,u=location.origin.startsWith('http')&&!/claude/.test(location.host)?location.origin+location.pathname.replace(/\.html$/,'')+'#'+code():'https://bijutsow.com/configure#'+code();try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch{b.textContent=u}setTimeout(()=>b.textContent='Copy the link to this Morpho',2600)};
+$('.copy').onclick=async e=>{const b=e.currentTarget,u=location.origin.startsWith('http')&&!/claude/.test(location.host)?location.origin+location.pathname.replace(/\.html$/,'')+'#'+code():'https://bijutsow.com/configure#'+code();try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch{b.textContent=u}setTimeout(()=>b.textContent='Copy the link',2600)};
 
 /* ---- turning it, and touching a piece */
 /* the hand sets where it should face; the piece follows a moment behind, always about its own middle */
@@ -251,7 +264,7 @@ const drop=e=>{if(!hands.delete(e.pointerId))return;if(two){if(!hands.size)two=n
 stage.addEventListener('pointerup',drop);stage.addEventListener('pointercancel',drop);stage.addEventListener('contextmenu',e=>e.preventDefault());
 /* the wheel comes closer, towards the pointer; where the page itself scrolls it only does so with a pinch on the trackpad */
 stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&innerWidth<1000)return;e.preventDefault();stage.classList.add('used');zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:e.deltaMode?.05:.0016)),...here(e))},{passive:false});
-$('.hint').textContent=matchMedia('(pointer:coarse)').matches?'Drag to turn, pinch to zoom, tap a piece to change it.':'Drag to turn, scroll to zoom, click a piece to change it.';
+$('.hint').innerHTML=matchMedia('(pointer:coarse)').matches?'Drag to turn, pinch to zoom, tap a <b class="mo">Morpho</b> to change it.':'Drag to turn, scroll to zoom, click a <b class="mo">Morpho</b> to change it.';
 const hit=e=>{const r=stage.getBoundingClientRect(),u=(e.clientX-r.left-view.W/2)/view.z+view.mx,v=(view.H/2-(e.clientY-r.top))/view.z+view.my,o=[0,1,2].map(i=>R[i]*u+U[i]*v+D[i]*DEEP);let best=1e9,id=null;
  cols.forEach((c,i)=>c.m.forEach((p,r)=>{const b=[[i*G,i*G+(i===cols.length-1?440:G)],[-20,360],[r*G,r*G+(r===c.m.length-1?440:G)]];let a=-1e9,z=1e9;for(let k=0;k<3;k++){const d=-D[k];if(Math.abs(d)<1e-6){if(o[k]<b[k][0]||o[k]>b[k][1])return;continue}const s=(b[k][0]-o[k])/d,t=(b[k][1]-o[k])/d;a=Math.max(a,Math.min(s,t));z=Math.min(z,Math.max(s,t))}if(a<z&&a<best){best=a;id=p.id}}));
  stage.classList.add('used');pickOne(id===sel?null:id)};
