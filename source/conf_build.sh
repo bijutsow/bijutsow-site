@@ -1,0 +1,1 @@
+cd /home/claude/three && cp /home/claude/word/conf.js entry.js && npx esbuild entry.js --bundle --minify --format=esm --target=es2022 --outfile=/mnt/user-data/outputs/site/configure.js 2>&1 | tail -4; cp /home/claude/word/conf.html /mnt/user-data/outputs/site/configure.html

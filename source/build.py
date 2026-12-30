@@ -93,6 +93,9 @@ m.onchange=()=>{const t=v.currentTime,p=v.paused;pick();v.currentTime=t;if(!p||v
 .sheet::before,.sheet::after{content:"";position:absolute;z-index:-1;left:0;right:0;pointer-events:none;background-color:#000;
 background-image:linear-gradient(rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(rgb(255 250 241/.036) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.036) 1px,transparent 1px);
 background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(--cx) 0;}
+/* every part drawn on the paper brings its own sheet, laid from its own top: whatever stands above it, and however the page holds it still, it stays on its lines */
+.take,.pin .take::after,.key,.proto{background-color:#000;background-image:linear-gradient(rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(rgb(255 250 241/.036) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.036) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(--cx) 0}
+.pin .take::after{content:"";position:absolute;top:100%;left:0;right:0;height:60px;pointer-events:none}
 .sheet::before{top:0;bottom:0}
 .sheet::after{bottom:100%;height:300px;height:round(46vh,var(--c));opacity:var(--rise,0);
 -webkit-mask:linear-gradient(transparent,rgb(0 0 0/.35) 35%,#000);mask:linear-gradient(transparent,rgb(0 0 0/.35) 35%,#000)}
@@ -128,16 +131,16 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 @media(max-width:890px) and (min-width:561px){.desk{--l:240px}}
 @media(max-width:890px) and (min-width:561px){.take{max-height:840px}}
 @media(max-width:560px){.take{height:720px;margin-top:-180px}.desk{--l:180px;--y:144px}.pick{bottom:23px}.pull{--t:30px}}
-@media(max-width:560px) and (max-height:620px){.desk{--y:114px}.pick{bottom:11px}.lines{top:84px}}
+@media(max-width:560px) and (max-height:620px){.desk{--y:120px}.pick{bottom:11px}.lines{top:84px}}
 /* Everyone passes through it: the section holds still while the scroll moves the slider from one end to the other, and a line beside the piece says what is happening to it. */
 .track:not(.pin) .take{margin-top:0}
 .lines{position:absolute;z-index:1;pointer-events:none;left:var(--tx,50%);width:var(--tw,80vw);top:calc(50% - 60px)}
 .lines p{position:absolute;left:0;top:50%;margin:0;width:100%;font-weight:500;font-size:var(--tf,60px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .lines p.on{opacity:1;transform:translateY(-50%);transition-delay:.12s}.lines p.past{transform:translateY(calc(-50% - 18px))}
-.track.pin{height:calc(100svh + 270svh)}.pin .take{position:sticky;top:0;max-height:none;min-height:440px}
+.track.pin{height:calc(100svh + 270svh)}.pin .take{position:sticky;top:0;max-height:none;min-height:420px}
 @media(max-width:1139px){.lines{left:0;width:100%;top:132px;text-align:center}.lines p{top:0;transform:translateY(14px);left:50%;translate:-50%;width:min(100% - 32px,17em);font-size:clamp(28px,5.4vw,52px)}.lines p.on{transform:none}.lines p.past{transform:translateY(-14px)}}
 @media(max-width:560px){.lines{top:96px}.lines p{white-space:nowrap;font-size:min(31px,8.2vw)}}
-@media(max-width:560px){.track .take{height:max(440px,100svh);min-height:0}.track:not(.pin) .take{margin-top:-60px}}
+@media(max-width:560px){.track .take{height:max(420px,round(down,100svh,60px));min-height:0}.track:not(.pin) .take{margin-top:-60px}}
 /* the way into the configurator: drawn in line only, so that the cork stays with "I want it!" */
 .lines .order{margin-top:var(--oy,0px)}
 .lines a{display:flex;align-items:center;justify-content:center;width:241px;height:61px;margin-top:36px;padding:0;border:1px solid var(--ink);border-radius:24px;background:#000;color:var(--ink);font-size:20px;line-height:24px;letter-spacing:0;text-decoration:none;visibility:hidden;transition:background-color .2s,color .2s}
@@ -178,20 +181,20 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <label for="vista"><input class="sr" type="radio" name="v" id="vista" checked>Vista</label>
 <label for="vault"><input class="sr" type="radio" name="v" id="vault">Vault</label></fieldset>
 </div>
-<div class="lines"><p>No screws, no tools</p><p>New look, same structure</p><p>Just slide them together</p><p class="order">Made to order, <br class="wide">composed by you<a href="configure.html">Configure yours</a></p></div>
+<div class="lines"><p>No screws, no tools</p><p>New look, same structure</p><p>Just slide them together</p><p class="order">Made to order, <br class="wide">composed by you<a href="configure.html">Build yours</a></p></div>
 </section></div><script>if(innerHeight>=440&&document.createElement('canvas').getContext('webgl2'))document.querySelector('.track').classList.add('pin')</script>
 
 <style>
 /* Key to the drawing: two cells square, each with its name beside it. */
-.key{position:relative;height:360px;margin-bottom:108px;font-size:18px;line-height:24px}
+.key{position:relative;height:468px;font-size:18px;line-height:24px}
 .key ul{list-style:none;margin:0;padding:0}
 .key li{--gap:min(480px,var(--wide)/2 - 180px);position:absolute;top:120px;width:min(360px,var(--wide));left:calc(var(--cx) - 180px - var(--gap));display:grid;grid-template-columns:121px 1fr;gap:23px}
 .key li:nth-child(2){left:calc(var(--cx) - 180px)}.key li:nth-child(3){left:calc(var(--cx) - 180px + var(--gap))}
 .key svg{display:block;width:121px;height:121px;border:1px solid var(--ink);background:#000;overflow:hidden}
 .key p{margin:0}.key li p{padding-top:6px;color:rgb(255 250 241/.72)}
 .key b{display:block;margin-bottom:12px;font-weight:500;color:var(--ink)}
-@media(max-width:1139px){.key{height:660px;margin-bottom:24px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
-@media(min-width:760px) and (max-width:1139px){.key{height:420px}.key li:nth-child(n){top:60px;width:240px;grid-template-columns:1fr;gap:15px}.key li:nth-child(1){left:calc(var(--cx) - 360px)}.key li:nth-child(2){left:calc(var(--cx) - 120px)}.key li:nth-child(3){left:calc(var(--cx) + 120px)}.key li p{padding-right:24px}}
+@media(max-width:1139px){.key{height:684px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
+@media(min-width:760px) and (max-width:1139px){.key{height:444px}.key li:nth-child(n){top:60px;width:240px;grid-template-columns:1fr;gap:15px}.key li:nth-child(1){left:calc(var(--cx) - 360px)}.key li:nth-child(2){left:calc(var(--cx) - 120px)}.key li:nth-child(3){left:calc(var(--cx) + 120px)}.key li p{padding-right:24px}}
 </style>
 <section class="key" aria-label="Materials">
 <ul><li><svg viewBox="0 0 240 240" aria-hidden="true"><defs><path id="flank" d="M-4.1 -6.5L0.0 6.7L1.0 15.9L1.5 31.3L4.7 46.8L8.7 57.0L18.0 73.5L22.0 85.2L23.1 93.5L22.4 105.9L14.3 133.4L12.4 149.7L13.7 166.1L16.3 176.7L20.2 186.9L25.3 196.5L31.6 205.4L43.1 217.2L51.8 223.7L61.4 229.1L71.4 233.3L86.4 238.1L95.7 242.5L101.5 247.1L104.1 251.3"/></defs><g fill="none" stroke="currentColor" stroke-width="1" opacity=".6"><use href="#flank" x="-36"/><use href="#flank" x="-24"/><use href="#flank" x="-12"/><use href="#flank" x="0"/><use href="#flank" x="12"/><use href="#flank" x="24"/><use href="#flank" x="36"/><use href="#flank" x="48"/><use href="#flank" x="60"/><use href="#flank" x="72"/><use href="#flank" x="84"/><use href="#flank" x="96"/><use href="#flank" x="108"/><use href="#flank" x="120"/><use href="#flank" x="132"/><use href="#flank" x="144"/><use href="#flank" x="156"/><use href="#flank" x="168"/><use href="#flank" x="180"/><use href="#flank" x="192"/><use href="#flank" x="204"/><use href="#flank" x="216"/><use href="#flank" x="228"/><use href="#flank" x="240"/><use href="#flank" x="252"/></g></svg><p><b>PETG structure</b>3D printed from pellets. One day our own, made from city and sea waste.</p></li>
@@ -353,5 +356,5 @@ DRAWJS
 </body>
 </html>
 '''
-open('/mnt/user-data/outputs/site/configure.html','w').write(open('/home/claude/word/conf.html').read().replace('CONFJS',open('/home/claude/word/conf.js').read()))
+import subprocess; subprocess.run(['bash','/home/claude/word/conf_build.sh'],check=True,capture_output=True)
 open('/mnt/user-data/outputs/site/index.html','w').write(o.replace('DRAWJS',open('/home/claude/word/draw.js').read()).replace('OUTLINE',OUT).replace('ENDHTML',END))

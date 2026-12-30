@@ -28,15 +28,15 @@ tx=[('PETG structure','3D printed from pellets. One day our own, made from city 
 LEG='<ul>'+''.join(f'<li><svg viewBox="0 0 240 240" aria-hidden="true">{s}</svg><p><b>{a}</b>{b}</p></li>\n' for s,(a,b) in zip(sw,tx))+'</ul>'
 CSS='''<style>
 /* Key to the drawing: two cells square, each with its name beside it. */
-.key{position:relative;height:360px;margin-bottom:108px;font-size:18px;line-height:24px}
+.key{position:relative;height:468px;font-size:18px;line-height:24px}
 .key ul{list-style:none;margin:0;padding:0}
 .key li{--gap:min(480px,var(--wide)/2 - 180px);position:absolute;top:120px;width:min(360px,var(--wide));left:calc(var(--cx) - 180px - var(--gap));display:grid;grid-template-columns:121px 1fr;gap:23px}
 .key li:nth-child(2){left:calc(var(--cx) - 180px)}.key li:nth-child(3){left:calc(var(--cx) - 180px + var(--gap))}
 .key svg{display:block;width:121px;height:121px;border:1px solid var(--ink);background:#000;overflow:hidden}
 .key p{margin:0}.key li p{padding-top:6px;color:rgb(255 250 241/.72)}
 .key b{display:block;margin-bottom:12px;font-weight:500;color:var(--ink)}
-@media(max-width:1139px){.key{height:660px;margin-bottom:24px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
-@media(min-width:760px) and (max-width:1139px){.key{height:420px}.key li:nth-child(n){top:60px;width:240px;grid-template-columns:1fr;gap:15px}.key li:nth-child(1){left:calc(var(--cx) - 360px)}.key li:nth-child(2){left:calc(var(--cx) - 120px)}.key li:nth-child(3){left:calc(var(--cx) + 120px)}.key li p{padding-right:24px}}
+@media(max-width:1139px){.key{height:684px}.key li:nth-child(n){left:calc(var(--cx) - var(--wide)/2)}.key li:nth-child(1){top:60px}.key li:nth-child(2){top:240px}.key li:nth-child(3){top:420px}}
+@media(min-width:760px) and (max-width:1139px){.key{height:444px}.key li:nth-child(n){top:60px;width:240px;grid-template-columns:1fr;gap:15px}.key li:nth-child(1){left:calc(var(--cx) - 360px)}.key li:nth-child(2){left:calc(var(--cx) - 120px)}.key li:nth-child(3){left:calc(var(--cx) + 120px)}.key li p{padding-right:24px}}
 </style>
 <section class="key" aria-label="Materials">
 '''+LEG+'''

@@ -7,8 +7,8 @@ form.onsubmit=e=>{e.preventDefault();const m=$('#mail');
  if(!m.value.trim()||!m.checkValidity()){said.textContent='Write your email so we can answer you.';m.focus();return}
  said.innerHTML='This form is not connected yet, so nothing was sent. Until then, write to us on <a href="https://instagram.com/bijutsow">Instagram</a>.'};
 /* Someone comes back from the configurator: what they made goes with their email. */
-{const c=new URLSearchParams(location.search).get('morpho')||'';if(/^([ab][1-5]?){1,5}\.[ck][1-5]?(-([ab][1-5]?){1,5}\.[ck][1-5]?){0,9}$/.test(c)){
- const L=c.replace(/([ab])\d/g,'$1').split('-'),cm=x=>String(Math.round(x/5)/2),N=L.reduce((a,x)=>a+x.indexOf('.'),0),
+{const c=new URLSearchParams(location.search).get('morpho')||'';if(/^([ab]\d{0,2}){1,5}\.[ck]\d{0,2}(-([ab]\d{0,2}){1,5}\.[ck]\d{0,2}){0,9}$/.test(c)){
+ const L=c.replace(/([ab])\d+/g,'$1').split('-'),cm=x=>String(Math.round(x/5)/2),N=L.reduce((a,x)=>a+x.indexOf('.'),0),
   t=`${N} ${N===1?'Morpho':'Morphos'}, ${cm(475.4+380*(L.length-1))} × 38 × ${cm(380*Math.max(...L.map(x=>x.indexOf('.')))+59.5)} cm`,m=form.querySelector('.mine');
  m.hidden=false;m.firstElementChild.innerHTML='You configured '+t.replace(/Morphos?/,w=>`<b class="mo">${w}</b>`)+'.';m.querySelector('a').href='configure.html#'+c;$('#morpho-code').value=t+' https://bijutsow.com/configure#'+c;
  history.scrollRestoration='manual';addEventListener('load',()=>$('#talk').scrollIntoView({behavior:'instant'}))}}
