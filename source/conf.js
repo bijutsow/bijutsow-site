@@ -34,7 +34,8 @@ const paint={
 const setup=async()=>{gl.toneMapping=T.NeutralToneMapping;gl.toneMappingExposure=.98;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;gl.setClearColor(0,0);loader=new T.TextureLoader;
  const p=new T.PMREMGenerator(gl);world.environment=p.fromScene(new RoomEnvironment,.03).texture;world.environmentRotation.set(Math.PI/2,0,0);world.environmentIntensity=.42;
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.0025;sun.shadow.radius=5;
- const g=await new GLTFLoader().loadAsync('morpho.glb');
+ const glb=await fetch('morpho.glb').then(async r=>{const b=await r.arrayBuffer();if(!r.ok||new DataView(b).getUint32(0,true)!==0x46546C67)throw 0;return b}).catch(async()=>{const t=atob((await(await fetch('model.json')).json()).glb),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b.buffer});   /* the preview's host does not hand out .glb, so there it reads the same file from model.json */
+ const g=await new GLTFLoader().parseAsync(glb,'');
  g.scene.traverse(o=>{if(!o.isMesh)return;const q=o.geometry,c=q.attributes.color,n=o.material.name;                   /* the baked shade, softened: light also comes round corners */
   if(c&&!c.soft){c.soft=true;const a=new Float32Array(c.count*3);for(let i=0;i<c.count;i++){const v=c.getX(i),s=.1+.9*Math.min(1,v*1.3)**.95;a[i*3]=a[i*3+1]=a[i*3+2]=s}const b=new T.BufferAttribute(a,3);b.soft=true;q.setAttribute('color',b)}
   shape[n]=q});ready=true};
