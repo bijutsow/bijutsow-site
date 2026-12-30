@@ -99,6 +99,7 @@ const draw=data=>{
  /* the measures of a whole piece, as on a drawing: in line with its three edges, folding away as soon as it opens (k: 1 to 0) */
  const lines=take.querySelector('.size path'),words=[...take.querySelectorAll('.size text')],[X0,X1,Y0,Y1,Z0,Z1]=SPAN;
  const size=(W,H,z,mx,my,k)=>{
+  if(!k&&size.k===0)return;size.k=k;
   const dot=(p,a)=>p[0]*a[0]+p[1]*a[1]+p[2]*a[2],P=(...p)=>[W/2+(dot(p,E.R)-mx)*z,H/2-(dot(p,E.U)-my)*z],n=24,e_=Math.hypot(E.R[0],E.U[0]),side=[35*E.R[0]/e_,-35*E.U[0]/e_];
   const L=[[P(X0,Y0,Z0),P(X1,Y0,Z0),[0,n]],[P(X1,Y0,Z0),P(X1,Y1,Z0),side],[P(X0,Y0,Z0),P(X0,Y0,Z1),[-24,0]]];let d='';
   L.forEach(([a,b,o],i)=>{
@@ -117,7 +118,7 @@ const draw=data=>{
  /* on wide screens the piece steps aside by whole cells of the paper and leaves the right to the line of text */
  const lines_=[...take.querySelectorAll('.lines p')],track=take.parentElement,END=[.2,.42,.8,2];let laid=0;
  const desk_=W=>{const wide=W>=1140,cx=Math.floor(W/2)-(wide?Math.round(W*.165/60)*60:0),half=wide?Math.min(600,cx-60):0;
-  const H=take.clientHeight;if(laid!==W+'x'+H){laid=W+'x'+H;const s=take.style;if(wide){const x=cx+Math.ceil((half+12)/60)*60,w=Math.min(W-x-40,620);s.setProperty('--tx',x+'px');s.setProperty('--tw',w+'px');s.setProperty('--tf',Math.min(80,w/7.1)+'px');s.setProperty('--cx',cx+'px')}else for(const k of['--tx','--tw','--tf','--cx'])s.removeProperty(k);
+  const H=H_;if(laid!==W+'x'+H){laid=W+'x'+H;const s=take.style;if(wide){const x=cx+Math.ceil((half+12)/60)*60,w=Math.min(W-x-40,620);s.setProperty('--tx',x+'px');s.setProperty('--tw',w+'px');s.setProperty('--tf',Math.min(80,w/7.1)+'px');s.setProperty('--cx',cx+'px')}else for(const k of['--tx','--tw','--tf','--cx'])s.removeProperty(k);
    /* the button is four cells by one, on the lines of the paper */
    const p=lines_.at(-1),b=p.querySelector('a'),c=W<=560?12:60;s.setProperty('--oy','0px');const at=p.parentElement.offsetTop+(wide?p.parentElement.clientHeight/2+Math.round(p.parentElement.getBoundingClientRect().height*0):0)+p.offsetTop*(wide?0:1)+b.offsetTop-(wide?p.getBoundingClientRect().height/2:0);s.setProperty('--oy',(wide?Math.round(at/c):Math.ceil(at/c-.1))*c-at+'px')}
   return{cx,half,wide}};
@@ -126,16 +127,19 @@ const draw=data=>{
   lines_.forEach((l,n)=>{l.classList.toggle('on',here&&n===i);l.classList.toggle('past',n<i)})};
  /* the scroll and the slider are one: scrolling moves the thumb, dragging the thumb moves the page */
  const LEAD=.07,TAIL=.09,pinned=()=>track.classList.contains('pin'),origin=()=>track.getBoundingClientRect().top+scrollY,long=()=>track.offsetHeight-take.offsetHeight;let hand=false;
+ /* a finger moves the page in small uneven steps. There the drawing follows like something with weight: no step is ever seen, only the movement */
+ const finger=matchMedia('(pointer:coarse)').matches;let aim=0,pace=0;
  /* only the first way down is guided. Once the slider has reached its end and the page rests, the section lets go: it takes its normal height, and what is on the screen does not move */
  let rest=0,touch=false;addEventListener('touchstart',()=>touch=true,{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{touch=false;follow()},{passive:true});
  const free=()=>{if(!pinned()||hand)return;if(touch){rest=setTimeout(free,180);return}
   const root=document.documentElement,y=take.getBoundingClientRect().top;root.style.overflowAnchor='none';track.classList.remove('pin');scrollBy({top:take.getBoundingClientRect().top-y,behavior:'instant'});requestAnimationFrame(()=>root.style.overflowAnchor='');tell()};
- const follow=()=>{if(pinned()&&!hand){const v=Math.round(1000*Math.min(1,Math.max(0,((scrollY-origin())/long()-LEAD)/(1-LEAD-TAIL))));
+ const follow=()=>{if(pinned()&&!hand){const f=Math.min(1,Math.max(0,((scrollY-origin())/long()-LEAD)/(1-LEAD-TAIL))),v=Math.round(1000*f);
    clearTimeout(rest);if(v===1000)rest=setTimeout(free,180);
-   if(+pull.value!==v){pull.value=v;if(v>10)take.classList.add('used');ticks();say();wake()}}tell()};
+   if(aim!==f){aim=f;if(+pull.value!==v){pull.value=v;if(v>10)take.classList.add('used');ticks();say()}wake()}}tell()};
  const lead=()=>{if(pinned())scrollTo({top:origin()+(pull.value/1000*(1-LEAD-TAIL)+LEAD)*long(),behavior:'instant'})};
+ let W_=0,H_=0;const measure=()=>{W_=take.clientWidth;H_=take.clientHeight};
  const paint=()=>{
-  const W=take.clientWidth,H=take.clientHeight;
+  if(!W_)measure();const W=W_,H=H_;
   const S=SEQ[which],a=Math.min(1,t/JOIN),s=1-Math.abs(2*a-1),at_=steps(which),lift=bit(s,at_.lift),open=bit(s,at_.open),pr=at_.pillow,off=Math.min(1,Math.max(0,(s-pr[0])/(pr[1]-pr[0])));
   /* frame: the outermost points of the piece land on vertical lines of the paper and its lowest point on a horizontal one,
      both when it is whole and when it is fully open */
@@ -154,8 +158,8 @@ const draw=data=>{
   const at={body:[0,0,0],back:[0,0,lift*RISE],front:[0,-open*OPEN,lift*RISE],drawer:[0,-open*OPEN,0],pillow:[0,-gone,0]};
   E.render(S.parts.filter(n=>n!=='pillow'||off<1).map(n=>[full(which,n),at[n]]),{W,H,z,mx:mx-dx,my,show})};
  const loop=now=>{
-  const dt=Math.min(Math.max(0,now-last)/1000,.05);last=now;const goal=pull.value/1000;
-  t+=(goal-t)*(still?1:1-Math.exp(-dt*14));if(Math.abs(goal-t)<.0004)t=goal;
+  const dt=Math.min(Math.max(0,now-last)/1000,.05);last=now;const goal=aim;
+  if(finger&&!still)for(let i=0;i<4;i++){pace+=((goal-t)*144-pace*24)*dt/4;t+=pace*dt/4}else t+=(goal-t)*(still?1:1-Math.exp(-dt*14));if(Math.abs(goal-t)<.0004&&Math.abs(pace)<.004){t=goal;pace=0}
   show+=Math.sign(to-show)*dt/(next?.16:.5);show=still?to:Math.min(1,Math.max(0,show));if(Math.abs(to-show)<.02)show=to;if(show===1&&!next)held=false;
   if(next&&show===0){which=next;next=null;to=1;t=goal;ticks()}
   paint();if(near&&(t!==goal||show!==to))requestAnimationFrame(loop);else run=0};
@@ -167,16 +171,16 @@ const draw=data=>{
  const ticks=()=>{const a=steps(next||which),c=[0,...Object.values(a).map(r=>r[1])],all=[...new Set([...[...c,...c.map(x=>2-x)].map(x=>x/2*JOIN),...[1,2,3,4,5,6].map(n=>JOIN+n/12)].map(x=>+x.toFixed(4)))],g=pull.value/1000;
   /* the thumb is 48px wide, so its centre runs from 24px to 100% - 24px; every mark is one pixel, on a line of the paper */
   const at=x=>`calc(24px + (100% - 48px)*${x})`,bar=(c,x,y,w,h)=>`linear-gradient(${c},${c}) ${x} ${y}/${w} ${h} no-repeat`;
-  take.style.setProperty('--ticks',[...all.map(x=>{const h=x===.5||x===0||x===1?25:13;return`linear-gradient(var(--ink),var(--ink)) 0 0/0 0 no-repeat,linear-gradient(90deg,transparent ${at(x)},var(--ink) 0 calc(${at(x)} + 1px),transparent 0) 0 ${24-(h-1)/2}px/100% ${h}px no-repeat`}),
-   `linear-gradient(90deg,transparent 24px,var(--ink) 0 ${at(g)},transparent 0) 0 23px/100% 3px no-repeat`].join(','))};
+  const base=[...all.map(x=>{const h=x===.5||x===0||x===1?25:13;return`linear-gradient(var(--ink),var(--ink)) 0 0/0 0 no-repeat,linear-gradient(90deg,transparent ${at(x)},var(--ink) 0 calc(${at(x)} + 1px),transparent 0) 0 ${24-(h-1)/2}px/100% ${h}px no-repeat`})].join(',');
+  pull.style.setProperty('--ticks',base+`,linear-gradient(90deg,transparent 24px,var(--ink) 0 ${at(g)},transparent 0) 0 23px/100% 3px no-repeat`)};
  take.style.setProperty('--morpho',mark('#000','#fffaf1'));
- pull.onpointerdown=()=>{hand=true;take.classList.add('used')};for(const e of['pointerup','pointercancel','touchend'])addEventListener(e,()=>{if(hand){hand=false;lead();follow()}});
- pull.oninput=()=>{take.classList.add('used');ticks();say();wake();lead();tell()};addEventListener('scroll',follow,{passive:true});addEventListener('resize',()=>{if(innerHeight<440&&innerWidth>innerHeight)track.classList.remove('pin');follow()});        /* a phone turned on its side has no room to hold the section */
+ pull.onpointerdown=()=>{hand=true;take.classList.add('used');clearTimeout(rest);if(finger&&pinned()){if(Math.abs(take.getBoundingClientRect().top)>1)lead();track.classList.add('held')}};for(const e of['pointerup','pointercancel','touchend'])addEventListener(e,()=>{if(hand){lead();if(track.classList.contains('held'))requestAnimationFrame(()=>requestAnimationFrame(()=>{track.classList.remove('held');hand=false;follow()}));else{hand=false;follow()}}});
+ pull.oninput=()=>{aim=pull.value/1000;take.classList.add('used');ticks();say();wake();if(!track.classList.contains('held'))lead();tell()};addEventListener('scroll',follow,{passive:true});addEventListener('resize',()=>{if(innerHeight<440&&innerWidth>innerHeight)track.classList.remove('pin');follow()});        /* a phone turned on its side has no room to hold the section */
  for(const r of take.querySelectorAll('[name=v]'))r.onchange=()=>{held=held||t<.004&&show===1;                      /* two whole pieces of one size: their measures stay where they are */
   next=r.id===which?null:r.id;to=next?0:1;ticks();say();wake()};
  if($('#vault').checked)which='vault';
  follow();ticks();say();
- new ResizeObserver(()=>{ticks();say();near&&paint()}).observe(take);
+ new ResizeObserver(()=>{measure();ticks();say();near&&paint()}).observe(take);
  new IntersectionObserver(([e])=>{near=e.isIntersecting;wake()},{rootMargin:'10%'}).observe(take)};
 /* The two real films load when they come near and only run while they are seen. */
 document.querySelectorAll('[data-film]').forEach(v=>{

@@ -95,7 +95,7 @@ background-image:linear-gradient(rgb(255 250 241/.11) 1px,transparent 1px),linea
 background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(--cx) 0;}
 /* every part drawn on the paper brings its own sheet, laid from its own top: whatever stands above it, and however the page holds it still, it stays on its lines */
 .take,.pin .take::after,.key,.proto{background-color:#000;background-image:linear-gradient(rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.11) 1px,transparent 1px),linear-gradient(rgb(255 250 241/.036) 1px,transparent 1px),linear-gradient(90deg,rgb(255 250 241/.036) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(--cx) 0}
-.pin .take::after{content:"";position:absolute;top:100%;left:0;right:0;height:62px;pointer-events:none}
+.pin .take::after{content:"";position:absolute;top:100%;left:0;right:0;height:240px;pointer-events:none}
 .sheet::before{top:0;bottom:0}
 .sheet::after{bottom:100%;height:300px;height:round(46vh,var(--c));opacity:var(--rise,0);
 -webkit-mask:linear-gradient(transparent,rgb(0 0 0/.35) 35%,#000);mask:linear-gradient(transparent,rgb(0 0 0/.35) 35%,#000)}
@@ -138,6 +138,8 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 .lines p{position:absolute;left:0;top:50%;margin:0;width:100%;font-weight:500;font-size:var(--tf,60px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance;opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .lines p.on{opacity:1;transform:translateY(-50%);transition-delay:.12s}.lines p.past{transform:translateY(calc(-50% - 18px))}
 .track.pin{height:calc(100svh + 270svh)}.pin .take{position:sticky;top:0;max-height:none;min-height:420px}
+/* while a finger holds the slider the section is nailed to the screen, and the page is only moved underneath it, once, when the finger lets go */
+.track.pin.held .take{position:fixed;left:0;right:0;margin-top:0}
 @media(max-width:1139px){.lines{left:0;width:100%;top:132px;text-align:center}.lines p{top:0;transform:translateY(14px);left:50%;translate:-50%;width:min(100% - 32px,17em);font-size:clamp(28px,5.4vw,52px)}.lines p.on{transform:none}.lines p.past{transform:translateY(-14px)}}
 @media(max-width:560px){.lines{top:96px}.lines p{white-space:nowrap;font-size:min(31px,8.2vw)}}
 @media(max-width:560px){.track .take{height:max(420px,round(down,100svh - 2px,60px));min-height:0}.track:not(.pin) .take{margin-top:-60px}}
@@ -292,9 +294,6 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <p>Printed in parts, at full size, to test the shape and the fit. The panels are foam for now. Cork comes next.</p>
 <a class="go" href="#talk" data-topic="waitlist">Join the waitlist</a></div>
 </div></section>
-
-<section class="game" aria-labelledby="game"><picture><source media="(max-width:760px)" srcset="game-tall.webp"><img src="game-wide.webp" width="1920" height="720" alt="" loading="lazy"></picture>
-<div class="in"><div><h2 id="game">How high can you stack?</h2><p>Each <b class="mo">Morpho</b> slides over the last one. Stop it as straight as you can.</p><a class="go" href="play.html">Play</a></div></div></section>
 
 <!--/J-->
 ENDHTML
