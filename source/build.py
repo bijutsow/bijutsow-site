@@ -160,6 +160,8 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 /* the letters stand on a line of the paper: --up is the distance from it to the bottom of the section */
 .say h2{--up:60px;--d:-24px;position:absolute;margin:0;left:calc(var(--cx) - var(--wide)/2);bottom:calc(var(--up) - 60px);width:var(--wide);text-align:center;font-weight:500;font-size:72px;line-height:120px;letter-spacing:-.02em;translate:0 var(--d)}
 .mo{font:600 1.36em/0 Caveat,cursive;letter-spacing:0;margin-right:.04em}
+/* the name is always the logo, in the colour and at the height of the letters around it */
+.bj{display:inline-block;width:4.55em;height:.89em;vertical-align:-.17em;background:currentColor;-webkit-mask:url(logo.png) 0 0/100% 100% no-repeat;mask:url(logo.png) 0 0/100% 100% no-repeat;color:inherit;text-indent:110%;white-space:nowrap;overflow:hidden;letter-spacing:0}
 .say span{font-family:Caveat,cursive;font-weight:600;font-size:1.5em;line-height:0;letter-spacing:0;margin-right:.05em}
 .say i{font-style:normal}
 /* the line never wraps: it steps down in size instead, so it can never climb onto the film */
