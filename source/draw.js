@@ -122,18 +122,20 @@ const draw=data=>{
    /* the button is four cells by one, on the lines of the paper */
    const p=lines_.at(-1),b=p.querySelector('a'),c=W<=560?12:60;s.setProperty('--oy','0px');const at=p.parentElement.offsetTop+(wide?p.parentElement.clientHeight/2+Math.round(p.parentElement.getBoundingClientRect().height*0):0)+p.offsetTop*(wide?0:1)+b.offsetTop-(wide?p.getBoundingClientRect().height/2:0);s.setProperty('--oy',(wide?Math.round(at/c):Math.ceil(at/c-.1))*c-at+'px')}
   return{cx,half,wide}};
- const tell=()=>{const g=pull.value/1000,top=take.getBoundingClientRect().top,i=END.findIndex(e=>g<e),here=take.clientWidth>=1140?top<innerHeight*.45:scrollY-track.offsetTop-track.offsetParent.offsetTop>110||!pinned();
+ const tell=()=>{const g=pull.value/1000,wide=W_>=1140,top=wide?take.getBoundingClientRect().top:0,i=END.findIndex(e=>g<e),here=wide?top<innerHeight*.45:scrollY-origin()>110||!pinned();if(tell.i===i&&tell.here===here)return;tell.i=i;tell.here=here;
   if(here&&i>0&&!tell.sent){tell.sent=true;for(const[h,a]of[['configure.js','script'],['model.json','fetch'],['cork/sheet-natural.webp','image'],['cork/cork-normal.webp','image'],['cork/weave-normal.webp','image']]){const l=document.createElement('link');l.rel='prefetch';l.href=h;l.as=a;l.crossOrigin='anonymous';document.head.append(l)}}          /* the configurator is probably next: its files come ahead */
   lines_.forEach((l,n)=>{l.classList.toggle('on',here&&n===i);l.classList.toggle('past',n<i)})};
  /* the scroll and the slider are one: scrolling moves the thumb, dragging the thumb moves the page */
- const LEAD=.07,TAIL=.09,pinned=()=>track.classList.contains('pin'),origin=()=>track.getBoundingClientRect().top+scrollY,long=()=>track.offsetHeight-take.offsetHeight;let hand=false;
+ const finger=matchMedia('(pointer:coarse)').matches,LEAD=.07,TAIL=.09,pinned=()=>track.classList.contains('pin'),at0={o:0,l:1,h:0},plan=()=>{at0.o=track.getBoundingClientRect().top+scrollY;at0.l=track.offsetHeight-take.offsetHeight;at0.h=innerHeight},origin=()=>{if(!finger||!at0.h)plan();return at0.o},long=()=>at0.l;
+ /* on a phone the page is measured once, when a finger lands or the section comes near, never while it moves. All along the run the section is nailed to the screen like the menu (position:sticky shakes by up to 4 px in every frame on an iPhone; position:fixed does not move at all), and the glass of the menu goes plain: nothing but the drawing is left to redraw */
+ const nail=()=>{if(!finger)return;const y=scrollY-at0.o,on=pinned()&&y>0&&y<at0.l,mid=pinned()&&(hand||y>1&&y<at0.l-48);if(nail.on!==on){nail.on=on;document.documentElement.classList.toggle('drawing',on)}if(nail.mid!==mid){nail.mid=mid;track.classList.toggle('held',mid)}};addEventListener('touchstart',()=>pinned()&&plan(),{passive:true});let hand=false;
  /* a finger moves the page in small uneven steps. There the drawing follows like something with weight: no step is ever seen, only the movement */
- const finger=matchMedia('(pointer:coarse)').matches;let aim=0,pace=0;
+ let aim=0,pace=0;
  /* only the first way down is guided. Once the slider has reached its end and the page rests, the section lets go: it takes its normal height, and what is on the screen does not move */
  let rest=0,touch=false;addEventListener('touchstart',()=>touch=true,{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{touch=false;follow()},{passive:true});
  const free=()=>{if(!pinned()||hand)return;if(touch){rest=setTimeout(free,180);return}
-  const root=document.documentElement,y=take.getBoundingClientRect().top;root.style.overflowAnchor='none';track.classList.remove('pin');scrollBy({top:take.getBoundingClientRect().top-y,behavior:'instant'});requestAnimationFrame(()=>root.style.overflowAnchor='');tell()};
- const follow=()=>{if(pinned()&&!hand){const f=Math.min(1,Math.max(0,((scrollY-origin())/long()-LEAD)/(1-LEAD-TAIL))),v=Math.round(1000*f);
+  const root=document.documentElement,y=take.getBoundingClientRect().top;root.style.overflowAnchor='none';track.classList.remove('pin');nail();scrollBy({top:take.getBoundingClientRect().top-y,behavior:'instant'});requestAnimationFrame(()=>root.style.overflowAnchor='');tell()};
+ const follow=()=>{nail();if(pinned()&&!hand){const f=Math.min(1,Math.max(0,((scrollY-origin())/long()-LEAD)/(1-LEAD-TAIL))),v=Math.round(1000*f);
    clearTimeout(rest);if(v===1000)rest=setTimeout(free,180);
    if(aim!==f){aim=f;if(+pull.value!==v){pull.value=v;if(v>10)take.classList.add('used');ticks();say()}wake()}}tell()};
  const lead=()=>{if(pinned())scrollTo({top:origin()+(pull.value/1000*(1-LEAD-TAIL)+LEAD)*long(),behavior:'instant'})};
@@ -164,24 +166,25 @@ const draw=data=>{
   if(next&&show===0){which=next;next=null;to=1;t=goal;ticks()}
   paint();if(near&&(t!==goal||show!==to))requestAnimationFrame(loop);else run=0};
  const wake=()=>{if(!run&&near){run=1;last=performance.now();requestAnimationFrame(loop)}};
- const say=()=>{const v=next||which,g=pull.value/1000,u=crowd(g);if(g>JOIN+.01){pull.setAttribute('aria-valuetext',u<.4?'A second piece slides in':u<.9?'Two pieces joined':u<1.2?'Three pieces joined':u<1.95?'A second row slides in':'Six pieces joined');return}
+ const voice=x=>{if(voice.x!==x)pull.setAttribute('aria-valuetext',voice.x=x)};
+ const say=()=>{const v=next||which,g=pull.value/1000,u=crowd(g);if(g>JOIN+.01){voice(u<.4?'A second piece slides in':u<.9?'Two pieces joined':u<1.2?'Three pieces joined':u<1.95?'A second row slides in':'Six pieces joined');return}
   const a=Math.min(1,g/JOIN),s=1-Math.abs(2*a-1),m=steps(v);let x=SEQ[v].words.find(w=>s<(m[w[0]]?.[1]??w[0]))[1];
   if(a>.5)x=s<.02?'Whole again':{'The cushion slides off':'The cushion slides back','The drawer opens with its panel':'The drawer closes','The cork panels lift out':'The cork panels drop in'}[x];
-  pull.setAttribute('aria-valuetext',x)};
+  voice(x)};
  const ticks=()=>{const a=steps(next||which),c=[0,...Object.values(a).map(r=>r[1])],all=[...new Set([...[...c,...c.map(x=>2-x)].map(x=>x/2*JOIN),...[1,2,3,4,5,6].map(n=>JOIN+n/12)].map(x=>+x.toFixed(4)))],g=pull.value/1000;
   /* the thumb is 48px wide, so its centre runs from 24px to 100% - 24px; every mark is one pixel, on a line of the paper */
   const at=x=>`calc(24px + (100% - 48px)*${x})`,bar=(c,x,y,w,h)=>`linear-gradient(${c},${c}) ${x} ${y}/${w} ${h} no-repeat`;
   const base=[...all.map(x=>{const h=x===.5||x===0||x===1?25:13;return`linear-gradient(var(--ink),var(--ink)) 0 0/0 0 no-repeat,linear-gradient(90deg,transparent ${at(x)},var(--ink) 0 calc(${at(x)} + 1px),transparent 0) 0 ${24-(h-1)/2}px/100% ${h}px no-repeat`})].join(',');
-  pull.style.setProperty('--ticks',base+`,linear-gradient(90deg,transparent 24px,var(--ink) 0 ${at(g)},transparent 0) 0 23px/100% 3px no-repeat`)};
+  pull.style.setProperty('--g',g);if(ticks.v===(next||which))return;ticks.v=next||which;pull.style.setProperty('--ticks',base+`,linear-gradient(90deg,transparent 24px,var(--ink) 0 ${at('var(--g)')},transparent 0) 0 23px/100% 3px no-repeat`)};
  take.style.setProperty('--morpho',mark('#000','#fffaf1'));
- pull.onpointerdown=()=>{hand=true;take.classList.add('used');clearTimeout(rest);if(finger&&pinned()){if(Math.abs(take.getBoundingClientRect().top)>1)lead();track.classList.add('held')}};for(const e of['pointerup','pointercancel','touchend'])addEventListener(e,()=>{if(hand){lead();if(track.classList.contains('held'))requestAnimationFrame(()=>requestAnimationFrame(()=>{track.classList.remove('held');hand=false;follow()}));else{hand=false;follow()}}});
+ pull.onpointerdown=()=>{hand=true;take.classList.add('used');clearTimeout(rest);if(finger&&pinned()){plan();if(Math.abs(take.getBoundingClientRect().top)>1)lead();nail()}};for(const e of['pointerup','pointercancel','touchend'])addEventListener(e,()=>{if(hand){lead();if(track.classList.contains('held'))requestAnimationFrame(()=>requestAnimationFrame(()=>{hand=false;follow()}));else{hand=false;follow()}}});
  pull.oninput=()=>{aim=pull.value/1000;take.classList.add('used');ticks();say();wake();if(!track.classList.contains('held'))lead();tell()};addEventListener('scroll',follow,{passive:true});addEventListener('resize',()=>{if(innerHeight<440&&innerWidth>innerHeight)track.classList.remove('pin');follow()});        /* a phone turned on its side has no room to hold the section */
  for(const r of take.querySelectorAll('[name=v]'))r.onchange=()=>{held=held||t<.004&&show===1;                      /* two whole pieces of one size: their measures stay where they are */
   next=r.id===which?null:r.id;to=next?0:1;ticks();say();wake()};
  if($('#vault').checked)which='vault';
  follow();ticks();say();
- new ResizeObserver(()=>{measure();ticks();say();near&&paint()}).observe(take);
- new IntersectionObserver(([e])=>{near=e.isIntersecting;wake()},{rootMargin:'10%'}).observe(take)};
+ new ResizeObserver(()=>{measure();plan();ticks();say();near&&paint()}).observe(take);
+ new IntersectionObserver(([e])=>{near=e.isIntersecting;if(near)plan();wake()},{rootMargin:'10%'}).observe(take)};
 /* The two real films load when they come near and only run while they are seen. */
 document.querySelectorAll('[data-film]').forEach(v=>{
  const n=v.dataset.film,tall=matchMedia(n==='game'?'(max-width:760px)':'(max-aspect-ratio:1/1)');let seen=false;

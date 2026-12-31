@@ -22,14 +22,14 @@ JS='''()=>{window.requestAnimationFrame=()=>0;Math.random=(n=>()=>(n=n*16807%214
  begin();tower=[];loose=[];seed=1;coat_=0;settle({...fresh(),t:'b'},0,0,0);{const u=topOf();settle(fresh(),u.y,u.z+G+1,0)}state='wait';live=null;
  const ring=document.createElement('i'),say_=document.createElement('b');ring.style.cssText='position:fixed;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #1b1613;opacity:0;z-index:9';say_.style.cssText='position:fixed;left:0;top:0;font:500 30px/34px Exo;color:#1b1613;opacity:0;z-index:9;white-space:nowrap';stage.append(ring,say_);
  /* when to tap, and how far out: straight, straight, a little out, straight, and one too far */
- const PLAN=[[0,1],[60,1],[0,1],[-300,1]];let g=0,now=1e6,k=0,at=-9,pos=[0,0],wait=0,prev=null;then=now;
+ const PLAN=[[0,1],[60,1],[0,1],[-300,1]];let side_=0,g=0,now=1e6,k=0,at=-9,pos=[0,0],wait=0,prev=null;then=now;
  window.tick=()=>{now+=1000/30;lean=1;pace=.016;
   if(window.GO){if(!live&&k<PLAN.length&&--wait<0){hang();live.dir=-1;live.s=-Math.PI/2;prev=null}
-   if(live&&live.in>=1&&k<PLAN.length){const x=live.rel;g=PLAN[k][0];if(prev!==null&&(prev-PLAN[k][0])*(x-PLAN[k][0])<=0&&(window.F||0)>0){live.rel=g;const p=spot([237,live.y+g+20,live.z+190]);state='play';lives=9;tap();state='wait';pos=p;at=now;say_.textContent=g===0?'Perfect':g>0?'6 cm out':'Too far';k++;wait=3}prev=x}window.F=(window.F||0)+1}
+   if(live&&live.in>=1&&k<PLAN.length){const x=live.rel;g=PLAN[k][0];if(prev!==null&&(prev-PLAN[k][0])*(x-PLAN[k][0])<=0&&(window.F||0)>0){live.rel=g;const p=spot([237,live.y+g+20,live.z+190]);state='play';lives=9;tap();state='wait';pos=p;at=now;side_=SHIFT;say_.textContent=k===2?'':g===0?'Perfect':g>0?'6 cm out':'Too far';k++;wait=3}prev=x}window.F=(window.F||0)+1}
   loop(now);document.querySelector('.word').style.display='none';document.querySelector('.hud').hidden=true;for(const a of air)if(a.h===2.4)a.g.style.display='none';
   const e=(now-at)/1000,q=Math.min(1,e/.45);ring.style.opacity=e<.45?1-q:0;ring.style.transform=`translate(${pos[0]}px,${pos[1]}px) scale(${.4+q*1.1})`;
-  const o=e<0||e>.95?0:Math.min(1,e/.1,(.95-e)/.25);say_.style.opacity=o;say_.style.transform=`translate(${pos[0]+SHIFT}px,${pos[1]-16}px)`};
- for(let i=0;i<150;i++)tick();window.GO=true}'''.replace('SHIFT','(g===-300?-250:170)' if n=='wide' else '(g===-300?-130:110)')
+  const o=e<0||e>.95?0:Math.min(1,e/.1,(.95-e)/.25);say_.style.opacity=o;say_.style.transform=`translate(${pos[0]+side_}px,${pos[1]-16}px)`};
+ for(let i=0;i<150;i++)tick();window.GO=true}'''.replace('SHIFT','(g===-300?-250:170)' if n=='wide' else '(g===-300?-122:74)').replace('500 30px/34px',"500 30px/34px" if n=='wide' else '500 23px/34px')
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader']); g=b.new_page(viewport={'width':w,'height':h},device_scale_factor=f); g.on('pageerror',lambda m:print('ERR',m)); g.goto(f'http://127.0.0.1:{H.server_port}/index.html'); g.wait_for_timeout(1500)
     g.add_style_tag(content='.sound,.card,.tap,.hud,.home{display:none!important}'); g.evaluate(JS); F=[]; done=None; i=0
