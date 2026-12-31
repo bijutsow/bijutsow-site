@@ -1,5 +1,5 @@
 /* Without internet, every page of the site is the game. With it, nothing changes: each file still comes from the network first, so nobody is ever left with an old version. */
-const KEEP='morpho-44cb3e0ab0',FILES=["/play", "/game.js", "/morpho3d.json", "/logo.png", "/icon.svg", "/favicon.ico", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/play.webmanifest", "/fonts/exo-latin-500.woff2", "/fonts/caveat-latin-600.woff2"];
+const KEEP='morpho-72be463561',FILES=["/play", "/game.js", "/morpho3d.json", "/logo.png", "/icon.svg", "/favicon.ico", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/play.webmanifest", "/fonts/exo-latin-500.woff2", "/fonts/caveat-latin-600.woff2"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(KEEP).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('morpho-')&&n!==KEEP).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 /* the same page of the game, told that there is no internet */
