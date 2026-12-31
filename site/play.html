@@ -59,6 +59,6 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
 <div class="card first"><h1><b class="mo">Morpho</b> Tower</h1><p>Each <b class="mo">Morpho</b> slides over the last one. Tap to stop it, as straight as you can. Three Perfects win you a life.</p><div class="do"><button class="go" type="button">Play</button></div></div>
 <div class="card end" hidden><h1></h1><p></p><div class="do"><button class="go" type="button">Play again</button><button class="text share" type="button">Share</button><a class="text site" href="/configure">Build yours</a></div></div>
 <script src="game.js"></script>
-<script>if('serviceWorker'in navigator)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}),300))</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
 </body>
 </html>

@@ -88,7 +88,7 @@ g=open(D+'play.html').read(); FILES=['/play','/game.js','/morpho3d.json','/logo.
 g=g.replace('<link rel="apple-touch-icon"','<link rel="manifest" href="play.webmanifest">\n<meta name="apple-mobile-web-app-title" content="Morpho Tower">\n<link rel="apple-touch-icon"',1)
 _j.dump({'name':'Morpho Tower','short_name':'Morpho Tower','description':GX,'id':'/play','start_url':'/play','scope':'/','display':'fullscreen','background_color':'#f3e4cb','theme_color':'#f3e4cb','icons':[{'src':'/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/icon-512.png','sizes':'512x512','type':'image/png','purpose':'any'},{'src':'/icon-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open(D+'play.webmanifest','w'))
 for n in(192,512): shutil.copy(f'icon-{n}.png',D)
-REG="<script>if('serviceWorker'in navigator)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}),WAIT))</script>\n</body>"
+REG="<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>\n</body>"
 open(D+'play.html','w').write(g)
 for f,w in(('index.html',4000),('configure.html',4000),('privacy.html',1000),('play.html',300)):
     t=open(D+f).read(); assert t.count('</body>')==1,f; open(D+f,'w').write(t.replace('</body>',REG.replace('WAIT',str(w))))

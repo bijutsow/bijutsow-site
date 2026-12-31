@@ -52,6 +52,6 @@ a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:2px solid #fff
 <p>If you think we got something wrong, you can complain to the Portuguese data protection authority, the <a href="https://www.cnpd.pt">CNPD</a>, or to the authority where you live.</p>
 <p class="date">Last updated on 31 December 2026.</p>
 </main>
-<script>if('serviceWorker'in navigator)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}),1000))</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
 </body>
 </html>
