@@ -1,5 +1,5 @@
 /* Without internet, every page of the site is the game. With it, nothing changes: each file still comes from the network first, so nobody is ever left with an old version. */
-const KEEP='morpho-73dcae148e',FILES=["/play", "/game.js", "/morpho3d.json", "/logo.png", "/icon.svg", "/favicon.ico", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/play.webmanifest", "/fonts/exo-latin-500.woff2", "/fonts/caveat-latin-600.woff2"];
+const KEEP='morpho-cf447107c5',FILES=["/play", "/game.js", "/morpho3d.json", "/logo.png", "/icon.svg", "/favicon.ico", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/play.webmanifest", "/fonts/exo-latin-500.woff2", "/fonts/caveat-latin-600.woff2"];
 /* what the game needs comes first; the icons follow, and nothing waits for them */
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(KEEP).then(c=>{const get=l=>c.addAll(l.map(f=>new Request(f,{cache:'reload'}))),icon=f=>/icon|manifest/.test(f);return get(FILES.filter(f=>!icon(f))).then(()=>{get(FILES.filter(icon)).catch(()=>{})})}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('morpho-')&&n!==KEEP).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
