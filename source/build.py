@@ -272,12 +272,12 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 /* The game, as it looks when you open it: the same drawing, with the words where the game puts its own. */
 .game{--ink:#1b1613;position:relative;height:720px;background:#eedcc0;color:var(--ink)}
 .game::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:calc(100% - 1px);height:18.93px;background:inherit;--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 39.97'%3E%3Cpath d='M380.0 9.1L378.2 9.6L376.7 10.9L376.2 12.0L375.9 13.8L373.0 20.4L368.3 26.0L364.5 29.0L360.2 31.2L355.5 32.6L350.7 33.0L345.7 32.5L326.3 27.0L316.5 25.6L306.5 25.0L296.8 25.4L286.9 26.7L277.1 29.2L266.6 32.9L263.8 32.8L262.2 32.1L260.3 30.0L259.8 28.2L259.8 26.4L260.4 24.6L261.6 23.2L265.9 20.4L268.5 17.7L269.9 14.3L270.1 9.6L268.8 6.1L265.8 2.4L263.0 0.8L259.5 0.0L255.7 0.3L242.5 5.2L224.3 10.1L205.9 12.9L193.2 13.6L180.7 13.4L162.0 11.2L143.7 7.0L124.7 0.3L121.1 0.0L118.3 0.5L116.9 1.1L113.1 3.8L111.3 6.5L110.2 9.8L110.3 13.1L112.1 17.8L114.4 20.5L118.8 23.2L119.9 24.6L120.6 26.4L120.4 29.1L119.5 30.8L118.2 32.1L116.5 32.8L113.9 32.9L103.7 29.3L94.0 26.8L78.5 25.1L68.5 25.2L58.9 26.1L48.7 28.3L36.9 32.1L32.1 33.0L24.6 32.5L19.8 31.0L15.5 28.8L11.6 25.8L8.3 22.0L5.7 17.8L3.4 10.9L1.9 9.6L0.0 9.1L0.0 40.0L380.0 40.0Z'/%3E%3C/svg%3E");-webkit-mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x;mask:var(--cut) var(--cx) 0/180px 18.93px repeat-x}
-.game img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:33% 100%}
+.game :is(video,.stand){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:33% 100%}
 .game .in{position:relative;width:var(--wide);height:100%;margin-left:calc(var(--cx) - var(--wide)/2);display:grid;justify-content:end;align-items:center}.game .in>div{width:min(480px,40vw);padding-bottom:120px}
 .game h2{margin:0;font-weight:500;font-size:clamp(40px,5.4vw,80px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}.game p{margin:24px 0 36px;font-size:24px;line-height:36px;text-wrap:pretty}
 .game .go{display:grid;place-items:center;width:181px;height:61px;padding:0;color:#fffaf1}.game .go:hover{background:#000}
-@media(max-width:1000px){.game img{object-position:40% 100%}}
-@media(max-width:760px){.game{height:840px}.game img{object-position:50% 100%}.game .in{justify-content:start;align-items:end}.game .in>div{width:auto;padding-bottom:48px}.game p{font-size:20px;line-height:30px;margin:14px 0 24px}}
+@media(max-width:1000px){.game :is(video,.stand){object-position:40% 100%}}
+@media(max-width:760px){.game{height:840px}.game :is(video,.stand){object-position:50% 100%}.game .in{justify-content:start;align-items:end}.game .in>div{width:auto;padding-bottom:48px}.game p{font-size:20px;line-height:30px;margin:14px 0 24px}}
 @media(max-width:1000px){.proto .in{grid-template-columns:minmax(0,1fr);gap:60px}.proto figure{height:calc(var(--wide)*.75);height:round(calc(var(--wide)*.75),60px)}}
 @media(max-width:1139px){.many video{object-position:62% 100%}}
 @media(max-aspect-ratio:1/1){.many video{object-position:50% 40%}}
@@ -292,7 +292,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <figure><video muted loop playsinline preload="none" data-film="proto" aria-label="Hands put the full size prototype together: drawer, front panel, cushion"></video>
 </figure>
 <div><div class="block"><h2 id="proto">Prototype 01</h2>
-<dl><div><dt>Piece</dt><dd><b class="mo">Morpho</b> Vault</dd></div><div><dt>Scale</dt><dd>1:1</dd></div><div><dt>Size</dt><dd>47.5 × 38 × 44 cm</dd></div><div><dt>Made</dt><dd>Early 2026</dd></div><div><dt>Status</dt><dd>Not for sale yet</dd></div></dl></div>
+<dl><div><dt>Piece</dt><dd><b class="mo">Morpho</b> Vault</dd></div><div><dt>Scale</dt><dd>1:1</dd></div><div><dt>Size</dt><dd>47.5 × 38 × 44 cm</dd></div><div><dt>Made</dt><dd>Sep. 2026</dd></div><div><dt>Status</dt><dd>Not for sale yet</dd></div></dl></div>
 <p>Printed in parts, at full size, to test the shape and the fit. The panels are foam for now. Cork comes next.</p>
 <a class="go" href="#talk" data-topic="waitlist">Join the waitlist</a></div>
 </div></section>

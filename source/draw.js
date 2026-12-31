@@ -184,8 +184,8 @@ const draw=data=>{
  new IntersectionObserver(([e])=>{near=e.isIntersecting;wake()},{rootMargin:'10%'}).observe(take)};
 /* The two real films load when they come near and only run while they are seen. */
 document.querySelectorAll('[data-film]').forEach(v=>{
- const n=v.dataset.film,tall=matchMedia('(max-aspect-ratio:1/1)');let seen=false;
- const src=()=>{const f=n==='many'?(tall.matches?'many-tall':'many-wide'):n;if(v.dataset.on===f)return;v.dataset.on=f;v.poster=f+'.jpg';v.src=f+'.mp4';if(seen&&!still)run(v)};
+ const n=v.dataset.film,tall=matchMedia(n==='game'?'(max-width:760px)':'(max-aspect-ratio:1/1)');let seen=false;
+ const src=()=>{const f=n==='proto'?n:n+(tall.matches?'-tall':'-wide');if(v.dataset.on===f)return;v.dataset.on=f;v.poster=f+'.jpg';v.src=f+'.mp4';if(seen&&!still)run(v)};
  tall.addEventListener('change',()=>v.dataset.on&&src());
  new IntersectionObserver((l,o)=>{if(l.some(e=>e.isIntersecting)){src();o.disconnect()}},{rootMargin:'100%'}).observe(v);
  new IntersectionObserver(l=>{seen=l[l.length-1].isIntersecting;if(still)return;seen?run(v):v.pause()},{threshold:.2}).observe(v)});
