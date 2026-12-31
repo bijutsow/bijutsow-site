@@ -75,15 +75,17 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 <video muted loop playsinline aria-label="Morpho drawn in line, becoming cork, then joining and stacking"></video><div class="rise" aria-hidden="true"></div><div class="rise" aria-hidden="true"></div>
 <script>
 // Safari shows a film inside a picture and lets the video chip decode it; other browsers, and a Safari that cannot, get the moving picture.
+// The light copy (AV1) for the browsers that read it, the common one (H.264) for the rest.
+const AV=document.createElement('video').canPlayType('video/mp4; codecs="av01.0.12M.10"')==='probably'?'-av1.mp4':'.mp4';
 const run=v=>v.play().catch(e=>{if(e.name!=='NotAllowedError')return;
- let i=v.nextElementSibling;const f=v.getAttribute('src'),web=f.replace('.mp4','.webp'),chip=typeof v.webkitSetPresentationMode==='function';
+ let i=v.nextElementSibling;const f=v.getAttribute('src').replace('-av1',''),web=f.replace('.mp4','.webp'),chip=typeof v.webkitSetPresentationMode==='function';
  if(!i||i.className!=='stand'){i=new Image;i.className='stand';i.alt='';v.after(i);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&i.isConnected&&i.src.includes('.mp4')){const u=i.src;i.src='';i.src=u}})}   // Safari leaves such a picture stopped after a visit to another app
  v.style.visibility='hidden';if(i.film===f)return;i.film=f;
  i.style.backgroundImage=`url(${v.poster})`;i.style.objectPosition=i.style.backgroundPosition=getComputedStyle(v).objectPosition;
  i.onerror=()=>{if(!i.getAttribute('src'))return;if(i.src.includes('.mp4'))i.src=web;else{i.remove();v.style.visibility=''}};
  i.src=chip?f.replace(/^hero(-tall)?/,'$&-light'):web});
-{const v=document.querySelector('.hero video'),m=matchMedia('(max-aspect-ratio:1/1)'),pick=()=>{const t=m.matches?'-tall':'';v.poster='poster'+t+'.jpg';v.src='hero'+t+'.mp4'};pick();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)run(v);
+{const v=document.querySelector('.hero video'),m=matchMedia('(max-aspect-ratio:1/1)'),pick=()=>{const t=m.matches?'-tall':'';v.poster='poster'+t+'.jpg';v.src='hero'+t+AV};pick();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)run(v);
 m.onchange=()=>{const t=v.currentTime,p=v.paused;pick();v.currentTime=t;if(!p||v.style.visibility)run(v)}}</script>
 </header>
 
