@@ -30,6 +30,6 @@ def q(a,b):
     global h
     assert h.count(a)==1,a; h=h.replace(a,b)
 q('<html lang="en">','<html lang="en" data-site="https://bijutsow.com/play">'); q('<title>Morpho Tower</title>','<title>Morpho Tower | Bijutsow</title>')
-q('<!--SITE0-->','<a class="home" href="index.html" aria-label="Bijutsow, back to the site"><img src="logo.png" width="1207" height="236" alt="Bijutsow"></a>'); q('<!--SITE1-->','<a class="text" href="configure.html">Build yours</a>')
+q('<!--SITE0-->','<a class="home" href="index.html" aria-label="Bijutsow, back to the site"><img src="logo.png" width="1207" height="236" alt="Bijutsow"></a>'); q('<!--SITE1-->','<a class="text site" href="configure.html">Build yours</a>')
 q('/* the result waits','.home{position:fixed;left:20px;top:22px}.home img{display:block;width:120px;height:auto;filter:brightness(0);transition:filter .8s}.night .home img{filter:none}.hud:not([hidden])~.home{display:none}a.text{color:inherit}\n@media(min-width:760px){.home{left:48px;top:40px}.home img{width:144px}}\n/* the result waits')
 open(S+'play.html','w').write(h); shutil.copy('/mnt/user-data/outputs/slide/game.js',S); shutil.copy('/mnt/user-data/outputs/slide/morpho3d.json',S)

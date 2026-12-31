@@ -657,5 +657,6 @@ scrollY>0?first():addEventListener('scroll',first,{passive:true});
 
 }
 </script>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}),4000))</script>
 </body>
 </html>

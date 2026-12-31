@@ -12,6 +12,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="play.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Morpho Tower">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -42,6 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
 .card{color:var(--ink)}.go{background:var(--ink);color:var(--on)}.go:hover{background:color-mix(in srgb,var(--ink) 88%,var(--on))}
 .card.low{color:var(--black)}.low .go{background:var(--black);color:var(--paper)}.low .go:hover{background:#000}
 @media(min-width:760px){.hud{left:48px;top:36px}.points{font-size:112px;line-height:100px}.sound{right:38px;top:32px}.card{left:auto;right:8vw;width:400px;bottom:auto;top:30%}.card h1{font-size:72px;line-height:80px}.word.big{font-size:28px;line-height:34px}}
+.offline .share,.offline .site{display:none}.offline .first h1{white-space:normal;text-wrap:balance}
 .home{position:fixed;left:20px;top:22px}.home img{display:block;width:120px;height:auto;filter:brightness(0);transition:filter .8s}.night .home img{filter:none}.hud:not([hidden])~.home{display:none}a.text{color:inherit}
 @media(min-width:760px){.home{left:48px;top:40px}.home img{width:144px}}
 /* the result waits until the eye has stepped back and the whole tower is in sight */
@@ -54,7 +57,8 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
 <div class="hud" hidden><div class="points">0</div><div class="high"></div><div class="lives" role="img" aria-label="Lives"></div><div class="bar"><i></i></div></div>
 <a class="home" href="/" aria-label="Bijutsow, back to the site"><img src="logo.png" width="1207" height="236" alt="Bijutsow"></a><button class="sound" type="button" aria-pressed="true">Sound on</button><p class="tap" hidden>Tap to stop it</p>
 <div class="card first"><h1><b class="mo">Morpho</b> Tower</h1><p>Each <b class="mo">Morpho</b> slides over the last one. Tap to stop it, as straight as you can. Three Perfects win you a life.</p><div class="do"><button class="go" type="button">Play</button></div></div>
-<div class="card end" hidden><h1></h1><p></p><div class="do"><button class="go" type="button">Play again</button><button class="text share" type="button">Share</button><a class="text" href="/configure">Build yours</a></div></div>
+<div class="card end" hidden><h1></h1><p></p><div class="do"><button class="go" type="button">Play again</button><button class="text share" type="button">Share</button><a class="text site" href="/configure">Build yours</a></div></div>
 <script src="game.js"></script>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}),300))</script>
 </body>
 </html>

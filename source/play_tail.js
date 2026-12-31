@@ -1,4 +1,4 @@
-const SITE=document.documentElement.dataset.site;
+const OFF=document.documentElement.hasAttribute('data-offline'),SITE=document.documentElement.dataset.site;
 /* ---- the game. A Morpho slides to and fro on the last one, the one way the real piece moves; tap, and it stays. From there on nothing is acted: every piece is a solid body with weight and friction (Planck, a Box2D), so it rocks, tips, tumbles and knocks others over by itself. You start with one life; every three Perfects win another, up to three. */
 yaw=.92;pitch=.27;look();
 const P=PLANCK,N=100,DEEP_=380,SNAP=24,INK='#1b1613',WHITE='#f7f1e6';
@@ -45,7 +45,7 @@ const watch=()=>{let cutAt=-1;for(let i=0;i<tower.length;i++){const q=where(towe
  if(state==='over')tally();if(state!=='play')return;streak=clock=0;judged=true;if(live&&tower.length)live.t=tower.at(-1).t==='b'?'a':'b';
  if(!watch.lost&&T-(watch.at??-9)>1.4){watch.lost=true;watch.at=T;lives--;showLives();knock(.6);navigator.vibrate?.([20,40,60]);if(lives<1){state='fall';live=null;slow=.55;wait=1.5}else say(lives===1?'Last life':'2 lives left',true,[237,topOf().y,topOf().z+G*2+130])}
  if(!tower.length)settle({...fresh(),t:'b'},0,0,0);high.textContent=metres().toFixed(1)+' m';if(state==='over')tally()};
-const tally=()=>{end.querySelector('p').textContent=`${tower.length} high, ${metres().toFixed(1)} m still standing. `+(over.new?'That is your best.':best?`Your best is ${best}.`:'')};
+const tally=()=>{end.querySelector('p').textContent=`${tower.length} high, ${metres().toFixed(1)} m still standing. `+(over.new?'That is your best.':best?`Your best is ${best}.`:'')+(OFF&&!document.querySelector('.back')?' Still no internet, so one more?':'')};
 const over=()=>{state='over';hint.hidden=true;const old=best;if(points>best){best=points;try{localStorage.setItem('morpho-tower',points)}catch{}}end.querySelector('h1').textContent=points+(points===1?' point':' points');over.new=points>old&&old;tally();end.hidden=false;hud.hidden=true};
 const step=dt=>{T+=dt;world.step(dt,10,8);if(clock>0){clock-=dt;if(clock<=0)streak=0}watch();
  if(live){const u=topOf(),k=1-Math.exp(-dt*9);live.y+=(u.y-live.y)*k;live.z+=(u.z+G-live.z)*k;live.in=Math.min(1,live.in+dt/.4);const w=swing(),r=live.rel;if(live.in>=1)live.s+=dt*w.beat;live.rel=w.amp*Math.sin(live.s)+live.dir*(1-live.in)**2*1700;live.v+=((live.rel-r)/dt-live.v)*Math.min(1,dt*14)}
@@ -93,6 +93,11 @@ const loop=now=>{const raw=(now-then)/1000;then=now;left=Math.min(.12,left+Math.
  render(list,view,true);fill.style.transform=`scaleX(${Math.max(0,clock/4.2)})`;bar.classList.toggle('on',clock>0);
  const d=Math.min(.05,Math.max(0,raw));for(let q=motes.length-1;q>=0;q--){const m=motes[q];m.t+=d;m.v[2]-=700*d;m.p=m.p.map((a,i)=>a+m.v[i]*d);if(m.t>.55){m.e.remove();motes.splice(q,1);continue}const[x,y]=spot(m.p);m.e.setAttribute('transform',`translate(${x} ${y}) scale(${(1-m.t/.55)*1.1}) rotate(${m.t*500})`)}
  requestAnimationFrame(loop)};
+/* no internet: the game says so, and once the connection is back it offers the way to the page that was asked for */
+if(OFF){document.body.classList.add('offline');document.title='No internet, but there is Morpho Tower';
+ first.querySelector('h1').textContent='Your internet fell over';first.querySelector('p').innerHTML='See if you can do better. Tap to stop each <b class="mo">Morpho</b>, as straight as you can. Three Perfects win you a life.';
+ const back=()=>fetch('/robots.txt?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok||back.done)return;back.done=true;for(const c of[first,end]){const a=document.createElement('a');a.className='text back';a.href=/^\/play/.test(location.pathname)?'/':location.pathname+location.search+location.hash;a.textContent='Internet is back';a.onclick=e=>{e.preventDefault();location.href===a.href?location.reload():location.assign(a.href)};c.querySelector('.do').append(a)}if(state==='over')tally()}).catch(()=>{});
+ addEventListener('online',()=>setTimeout(back,800));setInterval(()=>back.done||document.hidden||back(),20000)}
 stage.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&state==='play'){e.preventDefault();tap()}});
 for(const b of document.querySelectorAll('.go'))b.onclick=()=>{b.blur();start()};

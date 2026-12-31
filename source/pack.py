@@ -78,4 +78,19 @@ Z='/mnt/user-data/outputs/bijutsow_site.zip'
 with zipfile.ZipFile(Z,'w',zipfile.ZIP_DEFLATED) as z:
     for a,_,L in os.walk(D):
         for f in L: z.write(os.path.join(a,f),os.path.relpath(os.path.join(a,f),D))
+# ---- the game without internet: the worker, its list, and the way to the home screen
+import hashlib,json as _j,subprocess as _s
+g=open(D+'play.html').read(); FILES=['/play','/game.js','/morpho3d.json','/logo.png','/icon.svg','/favicon.ico','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/play.webmanifest','/fonts/exo-latin-500.woff2','/fonts/caveat-latin-600.woff2']
+g=g.replace('<link rel="apple-touch-icon"','<link rel="manifest" href="play.webmanifest">\n<meta name="apple-mobile-web-app-title" content="Morpho Tower">\n<link rel="apple-touch-icon"',1)
+_j.dump({'name':'Morpho Tower','short_name':'Morpho Tower','description':GX,'id':'/play','start_url':'/play','scope':'/','display':'fullscreen','background_color':'#f3e4cb','theme_color':'#f3e4cb','icons':[{'src':'/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/icon-512.png','sizes':'512x512','type':'image/png','purpose':'any'},{'src':'/icon-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open(D+'play.webmanifest','w'))
+for n in(192,512): shutil.copy(f'icon-{n}.png',D)
+REG="<script>if('serviceWorker'in navigator)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}),WAIT))</script>\n</body>"
+open(D+'play.html','w').write(g)
+for f,w in(('index.html',4000),('configure.html',4000),('privacy.html',1000),('play.html',300)):
+    t=open(D+f).read(); assert t.count('</body>')==1,f; open(D+f,'w').write(t.replace('</body>',REG.replace('WAIT',str(w))))
+h=hashlib.sha256(); [h.update(open(D+(x[1:] if x!='/play' else 'play.html'),'rb').read()) for x in FILES]
+open(D+'sw.js','w').write(open('sw.js').read().replace('VERSION',h.hexdigest()[:10]).replace('LIST',_j.dumps(FILES)))
+H=open(D+'_headers').read()
+if '/sw.js' not in H: open(D+'_headers','w').write(H.rstrip()+'\n/sw.js\n  Cache-Control: no-cache\n')
+print('without internet:',sum(os.path.getsize(D+(x[1:] if x!='/play' else 'play.html')) for x in FILES)//1024,'kB')
 print(len(zipfile.ZipFile(Z).namelist()),'files',os.path.getsize(Z)//1000,'kB; ids',[x in s for x in('id="who"','id="talk"')], 'outside',set(re.findall(r'(?:src|href)="(https?://[^"]+)',s)))
