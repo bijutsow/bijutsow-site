@@ -95,7 +95,7 @@ const loop=now=>{const raw=(now-then)/1000;then=now;left=Math.min(.12,left+Math.
  requestAnimationFrame(loop)};
 /* no internet: the game says so, and once the connection is back it offers the way to the page that was asked for */
 if(OFF){document.body.classList.add('offline');document.title='No internet, but there is Morpho Tower';
- first.querySelector('h1').textContent='Your internet fell over';first.querySelector('p').innerHTML='See if you can do better. Tap to stop each <b class="mo">Morpho</b>, as straight as you can. Three Perfects win you a life.';
+ first.querySelector('h1').textContent='Your internet fell over';first.querySelector('p').innerHTML='Don’t let your tower do the same. Tap to stop each <b class="mo">Morpho</b>, as straight as you can. Three Perfects win you a life.';
  const back=()=>fetch('/robots.txt?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok||back.done)return;back.done=true;for(const c of[first,end]){const a=document.createElement('a');a.className='text back';a.href=/^\/play/.test(location.pathname)?'/':location.pathname+location.search+location.hash;a.textContent='Internet is back';a.onclick=e=>{e.preventDefault();location.href===a.href?location.reload():location.assign(a.href)};c.querySelector('.do').append(a)}if(state==='over')tally()}).catch(()=>{});
  addEventListener('online',()=>setTimeout(back,800));setInterval(()=>back.done||document.hidden||back(),20000)}
 stage.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
