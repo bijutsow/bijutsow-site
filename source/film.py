@@ -25,7 +25,7 @@ JS='''()=>{window.requestAnimationFrame=()=>0;Math.random=(n=>()=>(n=n*16807%214
  const PLAN=[[0,1],[60,1],[0,1],[-300,1]];let side_=0,g=0,now=1e6,k=0,at=-9,pos=[0,0],wait=0,prev=null;then=now;
  window.tick=()=>{now+=1000/30;lean=1;pace=.016;
   if(window.GO){if(!live&&k<PLAN.length&&--wait<0){hang();live.dir=-1;live.s=-Math.PI/2;prev=null}
-   if(live&&live.in>=1&&k<PLAN.length){const x=live.rel;g=PLAN[k][0];if(prev!==null&&(prev-PLAN[k][0])*(x-PLAN[k][0])<=0&&(window.F||0)>0){live.rel=g;const p=spot([237,live.y+g+20,live.z+190]);state='play';lives=9;tap();state='wait';pos=p;at=now;side_=SHIFT;say_.textContent=k===2?'':g===0?'Perfect':g>0?'6 cm out':'Too far';k++;wait=3}prev=x}window.F=(window.F||0)+1}
+   if(live&&live.in>=1&&k<PLAN.length){const x=live.rel;g=PLAN[k][0];if(prev!==null&&(prev-PLAN[k][0])*(x-PLAN[k][0])<=0&&(window.F||0)>0){live.rel=g;const p=spot([237,live.y+g+20,live.z+190]);state='play';lives=9;tap();state='wait';pos=p;at=now;side_=SHIFT;say_.textContent=g===0?'Perfect':g>0?'6 cm out':'Too far';k++;wait=3}prev=x}window.F=(window.F||0)+1}
   loop(now);document.querySelector('.word').style.display='none';document.querySelector('.hud').hidden=true;for(const a of air)if(a.h===2.4)a.g.style.display='none';
   const e=(now-at)/1000,q=Math.min(1,e/.45);ring.style.opacity=e<.45?1-q:0;ring.style.transform=`translate(${pos[0]}px,${pos[1]}px) scale(${.4+q*1.1})`;
   const o=e<0||e>.95?0:Math.min(1,e/.1,(.95-e)/.25);say_.style.opacity=o;say_.style.transform=`translate(${pos[0]+side_}px,${pos[1]-16}px)`};

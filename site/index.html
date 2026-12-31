@@ -165,7 +165,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <main class="sheet">
 
 <style>
-.say{position:relative;height:240px}
+.say{position:relative;z-index:1;height:240px;pointer-events:none}          /* above the next sheet of paper, which on a phone reaches up behind these words */
 /* the letters stand on a line of the paper: --up is the distance from it to the bottom of the section */
 .say h2{--up:60px;--d:-24px;position:absolute;margin:0;left:calc(var(--cx) - var(--wide)/2);bottom:calc(var(--up) - 60px);width:var(--wide);text-align:center;font-weight:500;font-size:72px;line-height:120px;letter-spacing:-.02em;translate:0 var(--d)}
 .mo{font:600 1.36em/0 Caveat,cursive;letter-spacing:0;margin-right:.04em}
@@ -595,12 +595,13 @@ const draw=data=>{
    if(aim!==f){aim=f;if(+pull.value!==v){pull.value=v;if(v>10)take.classList.add('used');ticks();say()}wake()}}tell()};
  const lead=()=>{if(pinned())scrollTo({top:origin()+(pull.value/1000*(1-LEAD-TAIL)+LEAD)*long(),behavior:'instant'})};
  let W_=0,H_=0;const measure=()=>{W_=take.clientWidth;H_=take.clientHeight};
+ const low_=matchMedia('(max-height:620px)');          /* the same question the styles ask, so that the ruler and the drawing always agree */
  const paint=()=>{
   if(!W_)measure();const W=W_,H=H_;
   const S=SEQ[which],a=Math.min(1,t/JOIN),s=1-Math.abs(2*a-1),at_=steps(which),lift=bit(s,at_.lift),open=bit(s,at_.open),pr=at_.pillow,off=Math.min(1,Math.max(0,(s-pr[0])/(pr[1]-pr[0])));
   /* frame: the outermost points of the piece land on vertical lines of the paper and its lowest point on a horizontal one,
      both when it is whole and when it is fully open */
-  const phone=W<=560,{cx,half,wide:beside}=desk_(W),tight=phone&&H<620,low=H-(tight?180:216),room=H-(tight?138:180)-(phone?96:120)-(beside?0:phone?84:96),WW=beside?2*half+120:W;
+  const phone=W<=560,{cx,half,wide:beside}=desk_(W),tight=phone&&low_.matches,low=H-(tight?180:216),room=H-(tight?138:180)-(phone?96:120)-(beside?0:phone?84:96),WW=beside?2*half+120:W;
   const [A,B]=boxes[which],set=(b,side,cell,room)=>{const w=Math.min(WW-side,room*(b[1]-b[0])/(b[3]-b[2])),n=Math.max(2,Math.floor(w/2/cell))*cell*2,z=n/(b[1]-b[0]);return[z,(b[0]+b[1])/2,b[2]]};
   /* open, the measures are gone, so the piece may use their room and hardly has to shrink */
   const deep=phone?low:H-156,a0=set(A,phone?120:120,phone?12:60,room),b0=set(B,phone?30:120,12,phone?room:deep-(beside?84:210));b0[0]=Math.min(a0[0],b0[0]);

@@ -158,7 +158,7 @@ background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:var(
 <main class="sheet">
 
 <style>
-.say{position:relative;height:240px}
+.say{position:relative;z-index:1;height:240px;pointer-events:none}          /* above the next sheet of paper, which on a phone reaches up behind these words */
 /* the letters stand on a line of the paper: --up is the distance from it to the bottom of the section */
 .say h2{--up:60px;--d:-24px;position:absolute;margin:0;left:calc(var(--cx) - var(--wide)/2);bottom:calc(var(--up) - 60px);width:var(--wide);text-align:center;font-weight:500;font-size:72px;line-height:120px;letter-spacing:-.02em;translate:0 var(--d)}
 .mo{font:600 1.36em/0 Caveat,cursive;letter-spacing:0;margin-right:.04em}
